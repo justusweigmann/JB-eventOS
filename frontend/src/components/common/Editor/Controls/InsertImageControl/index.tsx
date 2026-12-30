@@ -4,11 +4,13 @@ import {t} from "@lingui/macro";
 import {IconPhotoPlus} from "@tabler/icons-react";
 import {Button, FileButton, Group, Image, Loader, Modal, Portal, Stack, Tabs, Text, TextInput} from "@mantine/core";
 import {useUploadImage} from "../../../../../mutations/useUploadImage.ts";
+import {extractImageUploadErrors, validateImageFile} from "../../../../../utilites/imageUploadValidation.ts";
 
-export const InsertImageControl = () => {
+export const InsertImageControl = ({uploadOnly = false}: {uploadOnly?: boolean}) => {
     const editor = useRichTextEditorContext();
     const [isModalOpen, setModalOpen] = useState(false);
-    const [tab, setTab] = useState<string>('url');
+    const [tab, setTab] = useState<string>(uploadOnly ? 'upload' : 'url');
+    const [altText, setAltText] = useState('');
     const [imageUrl, setImageUrl] = useState('');
     const [uploadedImageUrl, setUploadedImageUrl] = useState('');
     const [urlError, setUrlError] = useState<string | null>(null);
@@ -37,13 +39,16 @@ export const InsertImageControl = () => {
             }
             await checkImageExists(finalUrl);
             if (editor) {
-                editor.editor!.commands.setImage({src: finalUrl});
+                editor.editor!.commands.setImage({src: finalUrl, alt: altText.trim() || undefined});
             }
             setModalOpen(false);
             resetState();
-        } catch (error) {
-            console.log(error)
-            setUrlError(t`Please enter a valid image URL that points to an image.`);
+        } catch {
+            if (uploadedImageUrl) {
+                setUploadError(t`The uploaded image could not be loaded. Please try uploading it again.`);
+            } else {
+                setUrlError(t`Please enter a valid image URL that points to an image.`);
+            }
         } finally {
             setLoading(false);
         }
@@ -52,6 +57,11 @@ export const InsertImageControl = () => {
     const handleFileUpload = async (file: File) => {
         if (!file) {
             setUploadError(t`Please select an image.`);
+            return;
+        }
+        const validationError = validateImageFile(file);
+        if (validationError) {
+            setUploadError(validationError);
             return;
         }
         setIsUploading(true);
@@ -63,15 +73,15 @@ export const InsertImageControl = () => {
                 setIsUploading(false);
             },
             onError: (error: any) => {
-                const message = error?.response?.data?.message ?? t`Failed to upload image.`;
-                setUploadError(message);
+                setUploadError(extractImageUploadErrors(error).join(" "));
                 setIsUploading(false);
             }
         });
     };
 
     const resetState = () => {
-        setTab('url');
+        setTab(uploadOnly ? 'upload' : 'url');
+        setAltText('');
         setImageUrl('');
         setUploadedImageUrl('');
         setUrlError(null);
@@ -83,8 +93,8 @@ export const InsertImageControl = () => {
         <>
             <RichTextEditor.Control
                 onClick={() => setModalOpen(true)}
-                aria-label="Insert image"
-                title="Insert image"
+                aria-label={t`Insert image`}
+                title={t`Insert image`}
             >
                 <IconPhotoPlus stroke={1.5} size="1rem"/>
             </RichTextEditor.Control>
@@ -98,11 +108,13 @@ export const InsertImageControl = () => {
                     }}
                     title={t`Insert Image`}
                 >
-                    <Tabs value={tab} onChange={setTab} variant="outline">
-                        <Tabs.List grow>
-                            <Tabs.Tab value="url">{t`Paste URL`}</Tabs.Tab>
-                            <Tabs.Tab value="upload">{t`Upload Image`}</Tabs.Tab>
-                        </Tabs.List>
+                    <Tabs value={tab} onChange={(value) => setTab(value ?? 'url')} variant="outline">
+                        {!uploadOnly && (
+                            <Tabs.List grow>
+                                <Tabs.Tab value="url">{t`Paste URL`}</Tabs.Tab>
+                                <Tabs.Tab value="upload">{t`Upload Image`}</Tabs.Tab>
+                            </Tabs.List>
+                        )}
 
                         <Tabs.Panel value="url" pt="md">
                             <Stack>
@@ -135,17 +147,32 @@ export const InsertImageControl = () => {
                                     <>
                                         <Image
                                             src={uploadedImageUrl}
-                                            alt="Uploaded preview"
+                                            alt={altText}
                                             radius="md"
                                         />
+                                        {uploadOnly && (
+                                            <TextInput
+                                                label={t`Image description`}
+                                                description={t`Read aloud to people who can't see images, and shown when images are blocked.`}
+                                                value={altText}
+                                                onChange={event => setAltText(event.currentTarget.value)}
+                                                maxLength={200}
+                                                data-testid="editor-image-alt"
+                                            />
+                                        )}
                                         <Group grow>
-                                            <Button onClick={handleImageInsert} loading={loading}>
+                                            <Button onClick={handleImageInsert} loading={loading} disabled={uploadOnly && !altText.trim()}>
                                                 {t`Insert Image`}
                                             </Button>
                                             <Button variant="outline" color="red" onClick={resetState}>
                                                 {t`Remove`}
                                             </Button>
                                         </Group>
+                                        {uploadError && (
+                                            <Text c="red" size="sm">
+                                                {uploadError}
+                                            </Text>
+                                        )}
                                     </>
                                 ) : (
                                     <>

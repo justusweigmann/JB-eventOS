@@ -11,6 +11,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Organizer\DTO\UpdateOrganizerStatusDTO;
 use HiEvents\Services\Application\Handlers\Organizer\UpdateOrganizerStatusHandler;
+use HiEvents\Services\Domain\Event\EventSpamCheckDispatchService;
 use Illuminate\Database\DatabaseManager;
 use Mockery as m;
 use Psr\Log\LoggerInterface;
@@ -19,8 +20,13 @@ use Tests\TestCase;
 class UpdateOrganizerStatusHandlerTest extends TestCase
 {
     private OrganizerRepositoryInterface $organizerRepository;
+
     private AccountRepositoryInterface $accountRepository;
+
     private EventRepositoryInterface $eventRepository;
+
+    private EventSpamCheckDispatchService $eventSpamCheckDispatchService;
+
     private UpdateOrganizerStatusHandler $handler;
 
     protected function setUp(): void
@@ -30,11 +36,12 @@ class UpdateOrganizerStatusHandlerTest extends TestCase
         $this->organizerRepository = m::mock(OrganizerRepositoryInterface::class);
         $this->accountRepository = m::mock(AccountRepositoryInterface::class);
         $this->eventRepository = m::mock(EventRepositoryInterface::class);
+        $this->eventSpamCheckDispatchService = m::mock(EventSpamCheckDispatchService::class);
         $logger = m::mock(LoggerInterface::class);
         $databaseManager = m::mock(DatabaseManager::class);
 
         $databaseManager->shouldReceive('transaction')
-            ->andReturnUsing(fn($callback) => $callback());
+            ->andReturnUsing(fn ($callback) => $callback());
 
         $logger->shouldReceive('info')->byDefault();
 
@@ -44,10 +51,11 @@ class UpdateOrganizerStatusHandlerTest extends TestCase
             $this->eventRepository,
             $logger,
             $databaseManager,
+            $this->eventSpamCheckDispatchService,
         );
     }
 
-    public function testArchiveLastActiveOrganizerFails(): void
+    public function test_archive_last_active_organizer_fails(): void
     {
         $account = m::mock(AccountDomainObject::class);
         $account->shouldReceive('getAccountVerifiedAt')->andReturn('2024-01-01');
@@ -74,7 +82,7 @@ class UpdateOrganizerStatusHandlerTest extends TestCase
         $this->handler->handle($dto);
     }
 
-    public function testArchiveOrganizerSucceedsWhenOtherActiveOrganizersExist(): void
+    public function test_archive_organizer_succeeds_when_other_active_organizers_exist(): void
     {
         $account = m::mock(AccountDomainObject::class);
         $account->shouldReceive('getAccountVerifiedAt')->andReturn('2024-01-01');
@@ -93,8 +101,8 @@ class UpdateOrganizerStatusHandlerTest extends TestCase
         $this->organizerRepository->shouldReceive('updateWhere')
             ->once()
             ->with(
-                m::on(fn($attrs) => $attrs['status'] === OrganizerStatus::ARCHIVED->name),
-                m::on(fn($where) => $where['id'] === 1 && $where['account_id'] === 10),
+                m::on(fn ($attrs) => $attrs['status'] === OrganizerStatus::ARCHIVED->name),
+                m::on(fn ($where) => $where['id'] === 1 && $where['account_id'] === 10),
             )
             ->andReturn(1);
 
@@ -113,9 +121,34 @@ class UpdateOrganizerStatusHandlerTest extends TestCase
             accountId: 10,
         );
 
+        $this->eventSpamCheckDispatchService->shouldNotReceive('dispatchForOrganizer');
+
         $result = $this->handler->handle($dto);
 
         $this->assertSame($updatedOrganizer, $result);
+    }
+
+    public function test_publishing_an_organizer_dispatches_the_spam_check(): void
+    {
+        $this->expectNotToPerformAssertions();
+
+        $account = m::mock(AccountDomainObject::class);
+        $account->shouldReceive('getAccountVerifiedAt')->andReturn('2024-01-01');
+        $this->accountRepository->shouldReceive('findById')->with(10)->andReturn($account);
+
+        $this->organizerRepository->shouldReceive('updateWhere')
+            ->once()
+            ->with(['status' => OrganizerStatus::LIVE->name], ['id' => 1, 'account_id' => 10])
+            ->andReturn(1);
+        $this->organizerRepository->shouldReceive('findFirstWhere')->andReturn(m::mock(OrganizerDomainObject::class));
+
+        $this->eventSpamCheckDispatchService->shouldReceive('dispatchForOrganizer')->once()->with(1);
+
+        $this->handler->handle(new UpdateOrganizerStatusDTO(
+            status: OrganizerStatus::LIVE->name,
+            organizerId: 1,
+            accountId: 10,
+        ));
     }
 
     protected function tearDown(): void

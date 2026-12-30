@@ -37,14 +37,10 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     final public const IS_HIGHLIGHTED = 'is_highlighted';
     final public const HIGHLIGHT_MESSAGE = 'highlight_message';
     final public const WAITLIST_ENABLED = 'waitlist_enabled';
-    final public const REQUIRE_ATTENDEE_DETAILS = 'require_attendee_details';
-    final public const REQUIRE_ATTENDEE_EMAIL = 'require_attendee_email';
-    final public const IS_UPSELL = 'is_upsell';
-    final public const UPSELL_FOR_PRODUCT_IDS = 'upsell_for_product_ids';
-    final public const UPSELL_DISPLAY_TEXT = 'upsell_display_text';
-    final public const ATTENDANCE_MODE = 'attendance_mode';
-    final public const ONLINE_MEETING_URL = 'online_meeting_url';
-    final public const VENUE_INSTRUCTIONS = 'venue_instructions';
+    final public const IS_ADDON_ONLY = 'is_addon_only';
+    final public const SEQUENTIAL_TIER_RELEASE_ENABLED = 'sequential_tier_release_enabled';
+    final public const IS_TRANSFERABLE = 'is_transferable';
+    final public const IS_RESELLABLE = 'is_resellable';
 
     protected int $id;
     protected int $event_id;
@@ -73,14 +69,10 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     protected bool $is_highlighted = false;
     protected ?string $highlight_message = null;
     protected ?bool $waitlist_enabled = null;
-    protected bool $require_attendee_details = true;
-    protected bool $require_attendee_email = true;
-    protected bool $is_upsell = false;
-    protected array|string|null $upsell_for_product_ids = null;
-    protected ?string $upsell_display_text = null;
-    protected string $attendance_mode = 'IN_PERSON';
-    protected ?string $online_meeting_url = null;
-    protected ?string $venue_instructions = null;
+    protected bool $is_addon_only = false;
+    protected bool $sequential_tier_release_enabled = false;
+    protected bool $is_transferable = true;
+    protected bool $is_resellable = true;
 
     public function toArray(): array
     {
@@ -112,14 +104,10 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
                     'is_highlighted' => $this->is_highlighted ?? null,
                     'highlight_message' => $this->highlight_message ?? null,
                     'waitlist_enabled' => $this->waitlist_enabled ?? null,
-                    'require_attendee_details' => $this->require_attendee_details ?? null,
-                    'require_attendee_email' => $this->require_attendee_email ?? null,
-                    'is_upsell' => $this->is_upsell ?? null,
-                    'upsell_for_product_ids' => $this->upsell_for_product_ids ?? null,
-                    'upsell_display_text' => $this->upsell_display_text ?? null,
-                    'attendance_mode' => $this->attendance_mode ?? null,
-                    'online_meeting_url' => $this->online_meeting_url ?? null,
-                    'venue_instructions' => $this->venue_instructions ?? null,
+                    'is_addon_only' => $this->is_addon_only ?? null,
+                    'sequential_tier_release_enabled' => $this->sequential_tier_release_enabled ?? null,
+                    'is_transferable' => $this->is_transferable ?? null,
+                    'is_resellable' => $this->is_resellable ?? null,
                 ];
     }
 
@@ -420,91 +408,47 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
         return $this->waitlist_enabled;
     }
 
-    public function setRequireAttendeeDetails(bool $require_attendee_details): self
+    public function setIsAddonOnly(bool $is_addon_only): self
     {
-        $this->require_attendee_details = $require_attendee_details;
+        $this->is_addon_only = $is_addon_only;
         return $this;
     }
 
-    public function getRequireAttendeeDetails(): bool
+    public function getIsAddonOnly(): bool
     {
-        return $this->require_attendee_details;
+        return $this->is_addon_only;
     }
 
-    public function setRequireAttendeeEmail(bool $require_attendee_email): self
+    public function setSequentialTierReleaseEnabled(bool $sequential_tier_release_enabled): self
     {
-        $this->require_attendee_email = $require_attendee_email;
+        $this->sequential_tier_release_enabled = $sequential_tier_release_enabled;
         return $this;
     }
 
-    public function getRequireAttendeeEmail(): bool
+    public function getSequentialTierReleaseEnabled(): bool
     {
-        return $this->require_attendee_email;
+        return $this->sequential_tier_release_enabled;
     }
 
-    public function setIsUpsell(bool $is_upsell): self
+    public function setIsTransferable(bool $is_transferable): self
     {
-        $this->is_upsell = $is_upsell;
+        $this->is_transferable = $is_transferable;
         return $this;
     }
 
-    public function getIsUpsell(): bool
+    public function getIsTransferable(): bool
     {
-        return $this->is_upsell;
+        return $this->is_transferable;
     }
 
-    public function setUpsellForProductIds(array|string|null $upsell_for_product_ids): self
+    public function setIsResellable(bool $is_resellable): self
     {
-        $this->upsell_for_product_ids = $upsell_for_product_ids;
+        $this->is_resellable = $is_resellable;
         return $this;
     }
 
-    public function getUpsellForProductIds(): array|string|null
+    public function getIsResellable(): bool
     {
-        return $this->upsell_for_product_ids;
-    }
-
-    public function setUpsellDisplayText(?string $upsell_display_text): self
-    {
-        $this->upsell_display_text = $upsell_display_text;
-        return $this;
-    }
-
-    public function getUpsellDisplayText(): ?string
-    {
-        return $this->upsell_display_text;
-    }
-
-    public function setAttendanceMode(string $attendance_mode): self
-    {
-        $this->attendance_mode = $attendance_mode;
-        return $this;
-    }
-
-    public function getAttendanceMode(): string
-    {
-        return $this->attendance_mode;
-    }
-
-    public function setOnlineMeetingUrl(?string $online_meeting_url): self
-    {
-        $this->online_meeting_url = $online_meeting_url;
-        return $this;
-    }
-
-    public function getOnlineMeetingUrl(): ?string
-    {
-        return $this->online_meeting_url;
-    }
-
-    public function setVenueInstructions(?string $venue_instructions): self
-    {
-        $this->venue_instructions = $venue_instructions;
-        return $this;
-    }
-
-    public function getVenueInstructions(): ?string
-    {
-        return $this->venue_instructions;
+        return $this->is_resellable;
     }
 }

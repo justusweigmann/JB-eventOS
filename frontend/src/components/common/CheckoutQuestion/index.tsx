@@ -1,15 +1,25 @@
 import {Product, Question, QuestionType} from "../../../types.ts";
 import {UseFormReturnType} from "@mantine/form";
-import {Box, Checkbox, ComboboxItem, Group, NativeSelect, Radio, Select, Textarea, TextInput} from "@mantine/core";
+import {Box, Checkbox, ComboboxItem, Group, MultiSelect, NativeSelect, Radio, Select, Textarea, TextInput} from "@mantine/core";
+import {IconCircleX} from "@tabler/icons-react";
+import {ReactNode} from "react";
 import {t} from "@lingui/macro";
-import countries from "../../../../data/countries.json";
+import {getCountryOptions} from "../../../utilites/localizedNames.ts";
 import {InputGroup} from "../InputGroup";
 import classes from "./CheckoutQuestion.module.scss";
 import {UserGeneratedContent} from "../UserGeneratedContent";
+import {
+    AnswerMap,
+    answersByQuestionId,
+    indexQuestions,
+    isDisqualifyingAnswer,
+    isQuestionShown,
+} from "../../../utilites/questionLogic.ts";
 
 interface CheckoutQuestionProps {
     questions: Question[],
     form: UseFormReturnType<any, any>;
+    allQuestions?: Question[];
 }
 
 interface QuestionInputProps {
@@ -23,6 +33,8 @@ interface CheckoutProductQuestionProps {
     form: UseFormReturnType<any, any>;
     product: Product,
     index: number,
+    allQuestions?: Question[];
+    orderAnswers?: AnswerMap;
 }
 
 const DropDownInput = ({question, name, form}: QuestionInputProps) => {
@@ -48,6 +60,37 @@ const DropDownInput = ({question, name, form}: QuestionInputProps) => {
     );
 }
 
+const MultiSelectDropDownInput = ({question, name, form}: QuestionInputProps) => {
+    return (
+        <MultiSelect
+            classNames={{
+                description: classes.descriptionWithNoStyle,
+            }}
+            description={(<UserGeneratedContent dangerouslySetInnerHTML={{__html: question.description || ''}}/>)}
+            {...form.getInputProps(`${name}.answer`)}
+            data={question.options ?? []}
+            label={question.title}
+            withAsterisk={question.required}
+        />
+    );
+}
+
+const PhoneInput = ({question, name, form}: QuestionInputProps) => {
+    return (
+        <TextInput
+            classNames={{
+                description: classes.descriptionWithNoStyle,
+            }}
+            type="tel"
+            autoComplete="tel"
+            {...form.getInputProps(`${name}.answer`)}
+            withAsterisk={question.required}
+            label={question.title}
+            description={(<UserGeneratedContent dangerouslySetInnerHTML={{__html: question.description || ''}}/>)}
+        />
+    );
+}
+
 const MultiLineTextInput = ({question, name, form}: QuestionInputProps) => {
     return (
         <>
@@ -57,11 +100,7 @@ const MultiLineTextInput = ({question, name, form}: QuestionInputProps) => {
                 }}
                 description={(<UserGeneratedContent dangerouslySetInnerHTML={{__html: question.description || ''}}/>)}
                 {...form.getInputProps(`${name}.answer`)} withAsterisk={question.required}
-                label={question.title}
-                placeholder={question.validation_rules?.placeholder}
-                minLength={question.validation_rules?.min_length}
-                maxLength={question.validation_rules?.max_length}
-            />
+                label={question.title}/>
         </>
     );
 }
@@ -91,9 +130,6 @@ const SingleLineTextInput = ({question, name, form}: QuestionInputProps) => {
                 withAsterisk={question.required}
                 label={question.title}
                 description={(<UserGeneratedContent dangerouslySetInnerHTML={{__html: question.description || ''}}/>)}
-                placeholder={question.validation_rules?.placeholder}
-                minLength={question.validation_rules?.min_length}
-                maxLength={question.validation_rules?.max_length}
             />
         </>
     );
@@ -176,7 +212,7 @@ const AddressInput = ({question, name, form}: QuestionInputProps) => {
                            {...form.getInputProps(`${name}.zip_or_postal_code`)}
                            label={t`Zip or Postal Code`}/>
                 <NativeSelect withAsterisk={question.required}
-                              data={countries}
+                              data={getCountryOptions()}
                               {...form.getInputProps(`${name}.country`)}
                               label={t`Country`}/>
             </InputGroup>
@@ -205,8 +241,14 @@ export const QuestionInput = ({question, name, form}: QuestionInputProps) => {
         case QuestionType.SINGLE_LINE_TEXT:
             input = <SingleLineTextInput question={question} name={name} form={form}/>;
             break;
+        case QuestionType.MULTI_SELECT_DROPDOWN:
+            input = <MultiSelectDropDownInput question={question} name={name} form={form}/>;
+            break;
         case QuestionType.DATE:
             input = <DateInput question={question} name={name} form={form}/>;
+            break;
+        case QuestionType.PHONE:
+            input = <PhoneInput question={question} name={name} form={form}/>;
             break;
     }
 
@@ -217,29 +259,58 @@ export const QuestionInput = ({question, name, form}: QuestionInputProps) => {
     )
 };
 
-export const CheckoutOrderQuestions = ({questions, form}: CheckoutQuestionProps) => {
-    const questionIdToIndex = new Map<number, number>();
-    questions.forEach((q, i) => questionIdToIndex.set(Number(q.id), i));
+export const LockedFields = ({locked, children}: { locked: boolean, children: ReactNode }) => {
+    if (!locked) {
+        return <>{children}</>;
+    }
 
-    let questionIndex = 0;
+    return (
+        <fieldset disabled className={classes.lockedFields}>
+            {children}
+        </fieldset>
+    );
+};
+
+export const EligibilityNotice = ({question, answer}: { question: Partial<Question>, answer: unknown }) => {
+    if (!isDisqualifyingAnswer(question as Question, answer)) {
+        return null;
+    }
+
+    return (
+        <div className={classes.eligibilityNotice} role="alert" data-testid="question-ineligible-notice">
+            <IconCircleX size={20} className={classes.eligibilityNoticeIcon} aria-hidden/>
+            <div>
+                <p className={classes.eligibilityNoticeTitle}>{t`You can't register for this event`}</p>
+                <p className={classes.eligibilityNoticeText}>
+                    {question.disqualification_message || t`This answer means you can't register for this event.`}
+                </p>
+            </div>
+        </div>
+    );
+};
+
+export const CheckoutOrderQuestions = ({questions, form, allQuestions = questions}: CheckoutQuestionProps) => {
+    const questionsById = indexQuestions(allQuestions);
+    const orderAnswers = answersByQuestionId(form.values.order?.questions);
+    let isAfterIneligibleAnswer = false;
+
     return (
         <>
             {questions.map((question, index) => {
-                const name = `order.questions.${questionIndex++}.response`;
-
-                if (question.conditions?.parent_question_id) {
-                    const parentIdx = questionIdToIndex.get(question.conditions.parent_question_id);
-                    if (parentIdx !== undefined) {
-                        const parentAnswer = form.values.order?.questions?.[parentIdx]?.response?.answer;
-                        const conditionValue = question.conditions.condition_value;
-                        const matches = Array.isArray(parentAnswer)
-                            ? parentAnswer.includes(conditionValue)
-                            : parentAnswer === conditionValue;
-                        if (!matches) return null;
-                    }
+                if (!isQuestionShown(question, questionsById, orderAnswers)) {
+                    return null;
                 }
 
-                return <QuestionInput key={`${index}-question`} question={question} name={name} form={form}/>
+                const answer = orderAnswers[Number(question.id)];
+                const locked = isAfterIneligibleAnswer;
+                isAfterIneligibleAnswer = isAfterIneligibleAnswer || isDisqualifyingAnswer(question, answer);
+
+                return (
+                    <LockedFields key={`${question.id}-question`} locked={locked}>
+                        <QuestionInput question={question} name={`order.questions.${index}.response`} form={form}/>
+                        {!locked && <EligibilityNotice question={question} answer={answer}/>}
+                    </LockedFields>
+                );
             })}
         </>
     )
@@ -249,41 +320,40 @@ export const CheckoutProductQuestions = ({
                                              questions,
                                              form,
                                              product,
-                                             index: productIndex
+                                             index: productIndex,
+                                             allQuestions = questions,
+                                             orderAnswers,
                                          }: CheckoutProductQuestionProps) => {
-    const questionIdToIndex = new Map<number, number>();
-    let idx = 0;
-    questions.forEach(q => {
-        if (q.product_ids?.includes(Number(product.id))) {
-            questionIdToIndex.set(Number(q.id), idx++);
-        }
-    });
-
+    const questionsById = indexQuestions(allQuestions);
+    const attendeeAnswers = answersByQuestionId(form.values.products?.[productIndex]?.questions);
+    const resolvedOrderAnswers = orderAnswers ?? answersByQuestionId(form.values.order?.questions);
     let questionIndex = 0;
+    let isAfterIneligibleAnswer = false;
+
     return (
         <>
-            {questions.map((question, index) => {
+            {questions.map((question) => {
                 if (!question.product_ids?.includes(Number(product.id))) {
-                    return;
+                    return null;
                 }
 
                 const name = `products.${productIndex}.questions.${questionIndex++}.response`;
 
-                if (question.conditions?.parent_question_id) {
-                    const parentIdx = questionIdToIndex.get(question.conditions.parent_question_id);
-                    if (parentIdx !== undefined) {
-                        const parentAnswer = form.values.products?.[productIndex]?.questions?.[parentIdx]?.response?.answer;
-                        const conditionValue = question.conditions.condition_value;
-                        const matches = Array.isArray(parentAnswer)
-                            ? parentAnswer.includes(conditionValue)
-                            : parentAnswer === conditionValue;
-                        if (!matches) return null;
-                    }
+                if (!isQuestionShown(question, questionsById, resolvedOrderAnswers, attendeeAnswers, Number(product.id))) {
+                    return null;
                 }
 
-                return <QuestionInput key={`${index}-product`} question={question} name={name} form={form}/>
+                const answer = attendeeAnswers[Number(question.id)];
+                const locked = isAfterIneligibleAnswer;
+                isAfterIneligibleAnswer = isAfterIneligibleAnswer || isDisqualifyingAnswer(question, answer);
+
+                return (
+                    <LockedFields key={`${question.id}-product`} locked={locked}>
+                        <QuestionInput question={question} name={name} form={form}/>
+                        {!locked && <EligibilityNotice question={question} answer={answer}/>}
+                    </LockedFields>
+                );
             })}
         </>
     )
 }
-

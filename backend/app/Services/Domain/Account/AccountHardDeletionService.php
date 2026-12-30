@@ -5,6 +5,7 @@ namespace HiEvents\Services\Domain\Account;
 use HiEvents\Models\User;
 use HiEvents\Services\Domain\Account\Anonymization\AccountDataResolver;
 use HiEvents\Services\Domain\Account\Anonymization\AnonymizationContext;
+use HiEvents\Services\Domain\Account\Anonymization\Anonymizers\CrmAnonymizer;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Facades\Storage;
 use Psr\Log\LoggerInterface;
@@ -69,6 +70,14 @@ class AccountHardDeletionService
                 ->whereIn('order_id', $context->orderIds)
                 ->delete();
 
+            $manifest['ticket_transfers'] = $connection->table('ticket_transfers')
+                ->whereIn('order_id', $context->orderIds)
+                ->delete();
+
+            $manifest['ticket_resale_listings'] = $connection->table('ticket_resale_listings')
+                ->whereIn('order_id', $context->orderIds)
+                ->delete();
+
             $manifest['orders'] = $connection->table('orders')
                 ->whereIn('id', $context->orderIds)
                 ->delete();
@@ -91,7 +100,26 @@ class AccountHardDeletionService
                 ->whereIn('event_id', $context->eventIds)
                 ->delete();
 
+            $boxOfficeIds = $connection->table('box_offices')
+                ->whereIn('event_id', $context->eventIds)
+                ->pluck('id')
+                ->all();
+
+            if ($boxOfficeIds !== []) {
+                $manifest['product_box_offices'] = $connection->table('product_box_offices')
+                    ->whereIn('box_office_id', $boxOfficeIds)
+                    ->delete();
+            }
+
+            $manifest['box_offices'] = $connection->table('box_offices')
+                ->whereIn('event_id', $context->eventIds)
+                ->delete();
+
             $manifest['questions'] = $connection->table('questions')
+                ->whereIn('event_id', $context->eventIds)
+                ->delete();
+
+            $manifest['event_spam_checks'] = $connection->table('event_spam_checks')
                 ->whereIn('event_id', $context->eventIds)
                 ->delete();
 
@@ -111,11 +139,54 @@ class AccountHardDeletionService
                 ->delete();
         }
 
+        foreach ($context->organizerIds === [] ? [] : CrmAnonymizer::ORGANIZER_TABLES as $crmTable) {
+            $manifest[$crmTable] = $connection->table($crmTable)
+                ->whereIn('organizer_id', $context->organizerIds)
+                ->delete();
+        }
+
+        foreach (CrmAnonymizer::ACCOUNT_TABLES as $crmTable) {
+            $manifest[$crmTable] = $connection->table($crmTable)
+                ->where('account_id', $context->accountId)
+                ->delete();
+        }
+
         if ($context->organizerIds !== []) {
+            $manifest['organizer_spam_checks'] = $connection->table('organizer_spam_checks')
+                ->whereIn('organizer_id', $context->organizerIds)
+                ->delete();
+
             $manifest['organizers'] = $connection->table('organizers')
                 ->whereIn('id', $context->organizerIds)
                 ->delete();
         }
+
+        $ssoConnectionIds = $connection->table('account_sso_connections')
+            ->where('account_id', $context->accountId)
+            ->pluck('id')
+            ->all();
+
+        if ($ssoConnectionIds !== []) {
+            $manifest['user_identities'] = $connection->table('user_identities')
+                ->whereIn('account_sso_connection_id', $ssoConnectionIds)
+                ->delete();
+        }
+
+        $manifest['account_sso_domains'] = $connection->table('account_sso_domains')
+            ->where('account_id', $context->accountId)
+            ->delete();
+
+        $manifest['account_sso_connections'] = $connection->table('account_sso_connections')
+            ->where('account_id', $context->accountId)
+            ->delete();
+
+        $manifest['oauth_connections'] = $connection->table('oauth_connections')
+            ->where('account_id', $context->accountId)
+            ->delete();
+
+        $manifest['api_keys'] = $connection->table('personal_access_tokens')
+            ->where('account_id', $context->accountId)
+            ->delete();
 
         $manifest['roles'] = $connection->table('roles')
             ->where('account_id', $context->accountId)
@@ -142,6 +213,10 @@ class AccountHardDeletionService
         }
 
         if ($context->soleUserIds !== []) {
+            $manifest['user_oauth_connections'] = $connection->table('oauth_connections')
+                ->whereIn('user_id', $context->soleUserIds)
+                ->delete();
+
             $manifest['personal_access_tokens'] = $connection->table('personal_access_tokens')
                 ->where('tokenable_type', User::class)
                 ->whereIn('tokenable_id', $context->soleUserIds)
@@ -150,7 +225,19 @@ class AccountHardDeletionService
             $manifest['event_logs'] = $connection->table('event_logs')
                 ->whereIn('user_id', $context->soleUserIds)
                 ->delete();
+
+            $manifest['event_spam_check_reviewers'] = $connection->table('event_spam_checks')
+                ->whereIn('reviewed_by_user_id', $context->soleUserIds)
+                ->update(['reviewed_by_user_id' => null]);
+
+            $manifest['organizer_spam_check_reviewers'] = $connection->table('organizer_spam_checks')
+                ->whereIn('reviewed_by_user_id', $context->soleUserIds)
+                ->update(['reviewed_by_user_id' => null]);
         }
+
+        $manifest['account_subscriptions'] = $connection->table('account_subscriptions')
+            ->where('account_id', $context->accountId)
+            ->delete();
 
         $manifest['accounts'] = $connection->table('accounts')
             ->where('id', $context->accountId)

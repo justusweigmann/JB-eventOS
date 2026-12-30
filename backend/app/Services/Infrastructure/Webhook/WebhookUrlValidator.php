@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace HiEvents\Services\Infrastructure\Webhook;
 
 use HiEvents\Exceptions\UnsafeWebhookUrlException;
+use HiEvents\Services\Infrastructure\Network\HostAddressLookup;
+use HiEvents\Services\Infrastructure\Network\PublicIpAddress;
 use HiEvents\Services\Infrastructure\Webhook\DTO\WebhookTargetDTO;
 use Illuminate\Support\Facades\Config;
 
@@ -34,6 +36,10 @@ class WebhookUrlValidator
         'metadata.goog',
     ];
 
+    public function __construct(
+        private readonly HostAddressLookup $hostAddressLookup,
+    ) {}
+
     /**
      * @throws UnsafeWebhookUrlException
      */
@@ -54,11 +60,13 @@ class WebhookUrlValidator
         $host = $this->unwrapIpv6Literal(strtolower($parsedUrl['host']));
         $port = $parsedUrl['port'] ?? self::DEFAULT_PORTS[$scheme];
 
-        if ($this->isWhitelistedHost($host)) {
+        $allowedInternalAddresses = $this->allowedInternalAddresses($host);
+
+        if ($allowedInternalAddresses !== []) {
             return new WebhookTargetDTO(
                 host: $host,
                 port: $port,
-                ipAddresses: $this->resolveHostAddresses($host),
+                ipAddresses: $allowedInternalAddresses,
             );
         }
 
@@ -98,27 +106,13 @@ class WebhookUrlValidator
      */
     private function resolveHostAddresses(string $host): array
     {
-        if (filter_var($host, FILTER_VALIDATE_IP)) {
-            return [$host];
-        }
-
-        $records = @dns_get_record($host, DNS_A | DNS_AAAA) ?: [];
-
-        $addresses = [];
-
-        foreach ($records as $record) {
-            $address = $record['ip'] ?? $record['ipv6'] ?? null;
-
-            if ($address !== null && filter_var($address, FILTER_VALIDATE_IP)) {
-                $addresses[] = $address;
-            }
-        }
+        $addresses = $this->hostAddressLookup->lookup($host);
 
         if ($addresses === []) {
             throw new UnsafeWebhookUrlException(__('The :attribute could not be resolved to a public address.'));
         }
 
-        return array_values(array_unique($addresses));
+        return $addresses;
     }
 
     private function isPubliclyRoutable(string $ipAddress): bool
@@ -133,25 +127,7 @@ class WebhookUrlValidator
             return false;
         }
 
-        if (str_starts_with($normalised, '169.254.')) {
-            return false;
-        }
-
-        $binary = @inet_pton($normalised);
-
-        if ($binary !== false && strlen($binary) === 16) {
-            $firstByte = ord($binary[0]);
-
-            if (($firstByte & 0xFE) === 0xFC) {
-                return false;
-            }
-
-            if ($firstByte === 0xFE && (ord($binary[1]) & 0xC0) === 0x80) {
-                return false;
-            }
-        }
-
-        return true;
+        return PublicIpAddress::isPublic($normalised);
     }
 
     private function normaliseToRoutableIp(string $ipAddress): string
@@ -224,22 +200,23 @@ class WebhookUrlValidator
         return false;
     }
 
-    private function isWhitelistedHost(string $host): bool
+    /**
+     * @return array<int, string>
+     *
+     * @throws UnsafeWebhookUrlException
+     */
+    private function allowedInternalAddresses(string $host): array
     {
-        $whitelistedHosts = Config::string('app.allowed_internal_webhook_hosts');
+        $allowedHosts = array_filter(array_map('trim', explode(',', Config::string('app.allowed_internal_webhook_hosts'))));
 
-        if (empty($whitelistedHosts)) {
-            return false;
+        if ($allowedHosts === []) {
+            return [];
         }
 
-        $allowedList = array_filter(array_map('trim', explode(',', $whitelistedHosts)));
-
-        if (in_array($host, $allowedList, true)) {
-            return true;
+        if (in_array($host, $allowedHosts, true)) {
+            return $this->resolveHostAddresses($host);
         }
 
-        $resolved = gethostbyname($host);
-
-        return $resolved !== $host && in_array($resolved, $allowedList, true);
+        return array_values(array_intersect($this->hostAddressLookup->lookup($host), $allowedHosts));
     }
 }

@@ -18,4 +18,21 @@ interface AttendeeRepositoryInterface extends RepositoryInterface
     public function findByEventIdForExport(int $eventId): Collection;
 
     public function getAttendeesByCheckInShortId(string $shortId, QueryParamsDTO $params): Paginator;
+
+    /**
+     * @return Collection<int, AttendeeDomainObject>
+     */
+    public function findGuestTicketsByEmail(string $email): Collection;
+
+    public function findByIdLocked(int $id): AttendeeDomainObject;
+
+    /**
+     * @return array<int, int> product_price_id => quantity
+     */
+    public function getSoldQuantitiesByPriceForOccurrence(int $occurrenceId): array;
+
+    /**
+     * @return array<int, int> product_price_id => highest quantity sold on any single occurrence
+     */
+    public function getMaxSoldPerOccurrenceByPrice(array $productPriceIds): array;
 }

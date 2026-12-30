@@ -49,6 +49,13 @@
             }
         }
     </style>
+@if(($mailBranding ?? null)?->linkColor)
+    <style>
+        .content-cell a:not(.button) {
+            color: {{ $mailBranding->linkColor }};
+        }
+    </style>
+@endif
 </head>
 
 <body style="box-sizing: border-box; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f4f2f7; color: #56506a; height: 100%; line-height: 1.65; margin: 0; padding: 0; width: 100% !important;">

@@ -26,10 +26,10 @@ export class MailpitClient {
   constructor(private readonly request: APIRequestContext) {}
 
   async search(toAddress: string): Promise<MailpitSummary[]> {
-    const response = await this.request.get(
-      `${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:"${toAddress}"`)}`,
-    );
-    if (!response.ok()) return [];
+    const response = await this.request
+      .get(`${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:"${toAddress}"`)}`)
+      .catch(() => null);
+    if (!response?.ok()) return [];
     const body = (await response.json()) as { messages?: MailpitSummary[] };
     return body.messages ?? [];
   }
@@ -88,6 +88,16 @@ export class MailpitClient {
       );
     }
     return new URL(href);
+  }
+
+  async waitForSelfServiceCode(toAddress: string, opts: { timeoutMs?: number } = {}): Promise<string> {
+    const summary = await this.waitForMessage(toAddress, { ...opts, subjectContains: 'Your verification code' });
+    const message = await this.getMessage(summary.ID);
+    const match = message.Text.match(/\b(\d{6})\b/);
+    if (!match) {
+      throw new Error(`Could not find a 6-digit verification code in the email to ${toAddress}`);
+    }
+    return match[1];
   }
 
   async waitForVerificationCode(toAddress: string, opts: { timeoutMs?: number } = {}): Promise<string> {

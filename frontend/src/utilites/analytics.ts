@@ -1,16 +1,17 @@
+import {getConfig} from './config.ts';
+
 declare global {
     interface Window {
         fathom?: {
             trackEvent: (eventName: string, options?: { _value?: number }) => void;
             trackPageview: () => void;
         };
-        fbq?: (...args: any[]) => void;
+        gtag?: (...args: unknown[]) => void;
     }
 }
 
 interface TrackEventOptions {
     value?: number;
-    currency?: string;
 }
 
 export const AnalyticsEvents = {
@@ -26,76 +27,41 @@ export const AnalyticsEvents = {
 
 export type AnalyticsEventName = typeof AnalyticsEvents[keyof typeof AnalyticsEvents];
 
-let metaPixelInitialized = false;
+function getGoogleAdsConversionLabels(): Record<string, string> {
+    const raw = getConfig('VITE_GOOGLE_ADS_CONVERSION_LABELS');
+    if (!raw) {
+        return {};
+    }
 
-export function initMetaPixel(pixelId: string): void {
-    if (typeof window === 'undefined' || metaPixelInitialized) {
+    return raw.split(',').reduce<Record<string, string>>((labels, pair) => {
+        const [eventName, label] = pair.split(':').map((part) => part.trim());
+        if (eventName && label) {
+            labels[eventName] = label;
+        }
+        return labels;
+    }, {});
+}
+
+function trackGoogleAdsConversion(eventName: string): void {
+    const conversionId = getConfig('VITE_GOOGLE_ADS_CONVERSION_ID');
+    const label = getGoogleAdsConversionLabels()[eventName];
+
+    if (!conversionId || !label || !window.gtag) {
         return;
     }
 
-    // Validate pixel ID is numeric only
-    if (!/^\d+$/.test(pixelId)) {
-        return;
-    }
-
-    metaPixelInitialized = true;
-
-    // Initialize fbq
-    const f = window as any;
-    const n = f.fbq = function (...args: any[]) {
-        n.callMethod ? n.callMethod(...args) : n.queue.push(args);
-    };
-    if (!f._fbq) f._fbq = n;
-    n.push = n;
-    n.loaded = true;
-    n.version = '2.0';
-    n.queue = [];
-
-    // Load the pixel script
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    const firstScript = document.getElementsByTagName('script')[0];
-    firstScript?.parentNode?.insertBefore(script, firstScript);
-
-    // Initialize with pixel ID
-    window.fbq?.('init', pixelId);
-    window.fbq?.('track', 'PageView');
+    window.gtag('event', 'conversion', {send_to: `${conversionId}/${label}`});
 }
 
 export function trackEvent(eventName: AnalyticsEventName | string, options?: TrackEventOptions): void {
     if (typeof window === 'undefined') {
         return;
     }
-    // Fathom Analytics
+
     if (window.fathom?.trackEvent) {
         const fathomOptions = options?.value ? { _value: options.value } : undefined;
         window.fathom.trackEvent(eventName, fathomOptions);
     }
 
-    // Meta Pixel
-    if (window.fbq) {
-        const metaEventMap: Record<string, string> = {
-            [AnalyticsEvents.PURCHASE_COMPLETED_PAID]: 'Purchase',
-            [AnalyticsEvents.PURCHASE_COMPLETED_OFFLINE]: 'Purchase',
-            [AnalyticsEvents.PURCHASE_COMPLETED_FREE]: 'Purchase',
-        };
-
-        const metaEvent = metaEventMap[eventName];
-        if (metaEvent) {
-            const metaParams: Record<string, any> = {};
-            if (options?.value) {
-                metaParams.value = options.value / 100; // Convert cents to dollars
-                metaParams.currency = options.currency || 'USD';
-            }
-            window.fbq('track', metaEvent, metaParams);
-        }
-    }
-
-    // Future: Google Analytics 4
-    // if (window.gtag) {
-    //     window.gtag('event', eventName, {
-    //         value: options?.value ? options.value / 100 : undefined,
-    //     });
-    // }
+    trackGoogleAdsConversion(eventName);
 }

@@ -3,13 +3,17 @@
 namespace HiEvents\Http\Actions\Reports;
 
 use HiEvents\DomainObjects\Enums\OrganizerReportTypes;
+use HiEvents\DomainObjects\Enums\Permission;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\Report\GetOrganizerReportRequest;
 use HiEvents\Services\Application\Handlers\Reports\DTO\GetOrganizerReportDTO;
 use HiEvents\Services\Application\Handlers\Reports\GetOrganizerReportHandler;
+use HiEvents\Services\Domain\Auth\AuthUserService;
 use HiEvents\Services\Domain\Report\DTO\PaginatedReportDTO;
+use HiEvents\Services\Infrastructure\Export\SpreadsheetFormulaEscaper;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\App;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -18,9 +22,15 @@ class ExportOrganizerReportAction extends BaseAction
 {
     private const MAX_EXPORT_ROWS = 15000;
 
-    public function __construct(private readonly GetOrganizerReportHandler $reportHandler)
-    {
-    }
+    private const API_LOCALE = 'en';
+
+    private const API_APP_NAME = 'Hi.Events';
+
+    public function __construct(
+        private readonly GetOrganizerReportHandler $reportHandler,
+        private readonly SpreadsheetFormulaEscaper $formulaEscaper,
+        private readonly AuthUserService $authUserService,
+    ) {}
 
     /**
      * @throws ValidationException
@@ -31,8 +41,12 @@ class ExportOrganizerReportAction extends BaseAction
 
         $this->validateDateRange($request);
 
-        if (!in_array($reportType, OrganizerReportTypes::valuesArray(), true)) {
+        if (! in_array($reportType, OrganizerReportTypes::valuesArray(), true)) {
             throw new BadRequestHttpException(__('Invalid report type.'));
+        }
+
+        if (OrganizerReportTypes::from($reportType)->isFinancial()) {
+            $this->requirePermission(Permission::VIEW_FINANCIALS);
         }
 
         $reportData = $this->reportHandler->handle(
@@ -52,7 +66,11 @@ class ExportOrganizerReportAction extends BaseAction
             ? $reportData->data
             : $reportData;
 
-        $filename = $reportType . '_' . date('Y-m-d_H-i-s') . '.csv';
+        if ($this->authUserService->isApiKeyRequest()) {
+            App::setLocale(self::API_LOCALE);
+        }
+
+        $filename = $this->getFileBaseName($reportType).'_'.date('Y-m-d_H-i-s').'.csv';
 
         return new StreamedResponse(function () use ($data, $reportType) {
             $handle = fopen('php://output', 'w');
@@ -62,7 +80,7 @@ class ExportOrganizerReportAction extends BaseAction
 
             foreach ($data as $row) {
                 $csvRow = $this->formatRowForReportType($row, $reportType);
-                fputcsv($handle, $csvRow);
+                fputcsv($handle, $this->formulaEscaper->escapeRow($csvRow));
             }
 
             fclose($handle);
@@ -75,76 +93,77 @@ class ExportOrganizerReportAction extends BaseAction
         ]);
     }
 
+    private function getFileBaseName(string $reportType): string
+    {
+        return match ($reportType) {
+            OrganizerReportTypes::PLATFORM_FEES->value => __('platform_fees'),
+            OrganizerReportTypes::REVENUE_SUMMARY->value => __('revenue_summary'),
+            OrganizerReportTypes::EVENTS_PERFORMANCE->value => __('events_performance'),
+            OrganizerReportTypes::TAX_SUMMARY->value => __('tax_summary'),
+            OrganizerReportTypes::CHECK_IN_SUMMARY->value => __('check_in_summary'),
+            default => $reportType,
+        };
+    }
+
     private function getHeadersForReportType(string $reportType): array
     {
         return match ($reportType) {
             OrganizerReportTypes::PLATFORM_FEES->value => [
-                'Event',
-                'Payment Date',
-                'Order Reference',
-                'Amount Paid',
-                'Hi.Events Fee',
-                'VAT Rate',
-                'VAT on Fee',
-                'Total Fee',
-                'Currency',
-                'Stripe Payment ID',
+                __('Event'),
+                __('Payment Date'),
+                __('Order Reference'),
+                __('Amount Paid'),
+                __(':appName Fee', ['appName' => $this->authUserService->isApiKeyRequest() ? self::API_APP_NAME : config('app.name')]),
+                __('VAT Rate'),
+                __('VAT on Fee'),
+                __('Total Fee'),
+                __('Currency'),
+                __('Stripe Payment ID'),
             ],
             OrganizerReportTypes::REVENUE_SUMMARY->value => [
-                'Date',
-                'Gross Sales',
-                'Net Revenue',
-                'Total Refunded',
-                'Total Tax',
-                'Total Fee',
-                'Order Count',
+                __('Date'),
+                __('Gross Sales'),
+                __('Net Revenue'),
+                __('Total Refunded'),
+                __('Total Tax'),
+                __('Total Fee'),
+                __('Order Count'),
             ],
             OrganizerReportTypes::EVENTS_PERFORMANCE->value => [
-                'Event ID',
-                'Event Name',
-                'Currency',
-                'Start Date',
-                'End Date',
-                'Status',
-                'Event State',
-                'Products Sold',
-                'Gross Revenue',
-                'Total Refunded',
-                'Net Revenue',
-                'Total Tax',
-                'Total Fee',
-                'Total Orders',
-                'Unique Customers',
-                'Page Views',
+                __('Event ID'),
+                __('Event Name'),
+                __('Currency'),
+                __('Start Date'),
+                __('End Date'),
+                __('Status'),
+                __('Event State'),
+                __('Products Sold'),
+                __('Gross Revenue'),
+                __('Total Refunded'),
+                __('Net Revenue'),
+                __('Total Tax'),
+                __('Total Fee'),
+                __('Total Orders'),
+                __('Unique Customers'),
+                __('Page Views'),
             ],
             OrganizerReportTypes::TAX_SUMMARY->value => [
-                'Event ID',
-                'Event Name',
-                'Currency',
-                'Tax Name',
-                'Tax Rate',
-                'Total Collected',
-                'Order Count',
+                __('Event ID'),
+                __('Event Name'),
+                __('Currency'),
+                __('Tax Name'),
+                __('Tax Rate'),
+                __('Total Collected'),
+                __('Order Count'),
             ],
             OrganizerReportTypes::CHECK_IN_SUMMARY->value => [
-                'Event ID',
-                'Event Name',
-                'Start Date',
-                'Total Attendees',
-                'Total Checked In',
-                'Check-in Rate (%)',
-                'Check-in Lists Count',
-            ],
-            OrganizerReportTypes::AFFILIATE_PAYOUT->value => [
-                'Affiliate ID',
-                'Affiliate Name',
-                'Affiliate Code',
-                'Event Name',
-                'Total Orders',
-                'Total Revenue',
-                'Commission Rate (%)',
-                'Commission Earned',
-                'Currency',
+                __('Event ID'),
+                __('Event Name'),
+                __('Start Date'),
+                __('Total Attendees'),
+                __('Total Checked In'),
+                __('Check-in Rate (%)'),
+                __('Check-in Lists Count'),
             ],
             default => [],
         };
@@ -159,7 +178,7 @@ class ExportOrganizerReportAction extends BaseAction
                 $row->order_reference ?? '',
                 $row->amount_paid ?? 0,
                 $row->fee_amount ?? 0,
-                $row->vat_rate !== null ? ($row->vat_rate * 100) . '%' : '',
+                $row->vat_rate !== null ? ($row->vat_rate * 100).'%' : '',
                 $row->vat_amount ?? 0,
                 $row->total_fee ?? 0,
                 $row->currency ?? '',
@@ -197,7 +216,7 @@ class ExportOrganizerReportAction extends BaseAction
                 $row->event_name ?? '',
                 $row->event_currency ?? '',
                 $row->tax_name ?? '',
-                $row->tax_rate ? ($row->tax_rate * 100) . '%' : '',
+                $row->tax_rate !== null ? ((float) $row->tax_rate).'%' : '',
                 $row->total_collected ?? 0,
                 $row->order_count ?? 0,
             ],
@@ -209,17 +228,6 @@ class ExportOrganizerReportAction extends BaseAction
                 $row->total_checked_in ?? 0,
                 $row->check_in_rate ?? 0,
                 $row->check_in_lists_count ?? 0,
-            ],
-            OrganizerReportTypes::AFFILIATE_PAYOUT->value => [
-                $row->affiliate_id ?? '',
-                $row->affiliate_name ?? '',
-                $row->affiliate_code ?? '',
-                $row->event_name ?? '',
-                $row->total_orders ?? 0,
-                $row->total_revenue ?? 0,
-                $row->commission_rate ?? 0,
-                $row->commission_earned ?? 0,
-                $row->currency ?? '',
             ],
             default => [],
         };
@@ -233,7 +241,7 @@ class ExportOrganizerReportAction extends BaseAction
         $startDate = $request->validated('start_date');
         $endDate = $request->validated('end_date');
 
-        if (!$startDate || !$endDate) {
+        if (! $startDate || ! $endDate) {
             return;
         }
 

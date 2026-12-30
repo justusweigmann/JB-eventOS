@@ -11,14 +11,14 @@ import {
     TextInput,
     Tooltip
 } from "@mantine/core";
-import {IconArrowRight, IconCheck, IconCircleCheck, IconClock} from "@tabler/icons-react";
+import {IconArrowRight, IconCheck, IconCircleCheck, IconCircleX, IconClock} from "@tabler/icons-react";
 import {t, Trans} from "@lingui/macro";
 import {useForm} from "@mantine/form";
 import {notifications} from "@mantine/notifications";
 import {useGetOrderPublic} from "../../../../queries/useGetOrderPublic.ts";
 import {useGetEventPublic} from "../../../../queries/useGetEventPublic.ts";
 import {useGetEventQuestionsPublic} from "../../../../queries/useGetEventQuestionsPublic.ts";
-import {CheckoutOrderQuestions, CheckoutProductQuestions} from "../../../common/CheckoutQuestion";
+import {CheckoutOrderQuestions, CheckoutProductQuestions, LockedFields} from "../../../common/CheckoutQuestion";
 import {Event, IdParam, Question} from "../../../../types.ts";
 import {useEffect, useState} from "react";
 import {InputGroup} from "../../../common/InputGroup";
@@ -31,11 +31,16 @@ import {InlineOrderSummary} from "../../../common/InlineOrderSummary";
 import {eventCheckoutPath, eventHomepagePath} from "../../../../utilites/urlHelper.ts";
 import {showInfo} from "../../../../utilites/notifications.tsx";
 import {getEmbedMode} from "../../../../utilites/iframeResize.ts";
-import countries from "../../../../../data/countries.json";
+import {getCountryOptions} from "../../../../utilites/localizedNames.ts";
 import classes from "./CollectInformation.module.scss";
 import {trackEvent, AnalyticsEvents} from "../../../../utilites/analytics.ts";
 import {clearWaitlistJoinedForEvent} from "../../../../hooks/useWaitlistJoined.ts";
 import {useCheckoutPrefill, CheckoutPrefill} from "../../../../hooks/useCheckoutPrefill.ts";
+import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
+import {PhoneNumberInput} from "../../../common/PhoneNumberInput";
+import {isValidPhoneNumber} from "libphonenumber-js";
+import {getSmsConsentTerms, isInTextMessageCountry} from "../../../../utilites/phoneNumber.ts";
+import {answersByQuestionId, findDisqualifyingQuestion, indexQuestions} from "../../../../utilites/questionLogic.ts";
 
 const LoadingSkeleton = () =>
     (
@@ -45,6 +50,11 @@ const LoadingSkeleton = () =>
             <Skeleton mb={20} height={200}/>
         </CheckoutContent>
     );
+
+interface IneligibleAnswer {
+    question: Question;
+    scope: 'order' | number;
+}
 
 export const CollectInformation = () => {
     const {eventId, orderShortId} = useParams();
@@ -81,6 +91,10 @@ export const CollectInformation = () => {
     const requireBillingAddress = event?.settings?.require_billing_address;
     const isPerOrderCollection = event?.settings?.attendee_details_collection_method === 'PER_ORDER';
     const allowCopyToAllAttendees = event?.settings?.allow_copy_details_to_all_attendees ?? true;
+    const phoneCollection = event?.settings?.phone_collection ?? 'OFF';
+    const collectsPhone = phoneCollection !== 'OFF';
+    const asksForSmsConsent = collectsPhone && !!event?.settings?.show_sms_opt_in;
+    const organizerName = event?.organizer?.name || t`this organizer`;
     const [copyOption, setCopyOption] = useState<'none' | 'first' | 'all'>('none');
 
     const isEmailValid = (email: string) => {
@@ -101,9 +115,11 @@ export const CollectInformation = () => {
                 last_name: "",
                 email: "",
                 email_confirmation: "",
-                address: {country: "DE",},
+                phone: "",
+                address: {country: "DE"},
                 questions: {},
                 opted_into_marketing: false,
+                sms_opted_in: false,
             },
             products: [{
                 first_name: "",
@@ -119,6 +135,15 @@ export const CollectInformation = () => {
             order: {
                 email_confirmation: (value, values) =>
                     value !== values.order.email ? t`Email addresses do not match` : null,
+                phone: (value) => {
+                    if (!collectsPhone) {
+                        return null;
+                    }
+                    if (!value) {
+                        return phoneCollection === 'REQUIRED' ? t`Mobile number is required` : null;
+                    }
+                    return isValidPhoneNumber(value) ? null : t`Enter a valid mobile number`;
+                },
             },
             products: {
                 email_confirmation: (value, values, path) => {
@@ -133,6 +158,14 @@ export const CollectInformation = () => {
         },
         validateInputOnBlur: true,
     });
+
+    const offersSmsOptIn = asksForSmsConsent && isInTextMessageCountry(form.values.order.phone);
+
+    useEffect(() => {
+        if (!offersSmsOptIn && form.values.order.sms_opted_in) {
+            form.setFieldValue('order.sms_opted_in', false);
+        }
+    }, [offersSmsOptIn]);
 
     const getTicketAttendeeIndices = (): number[] => {
         if (!products || !form.values.products) return [];
@@ -202,7 +235,6 @@ export const CollectInformation = () => {
     const handleCopyOptionChange = (value: string) => {
         const option = value as 'none' | 'first' | 'all';
 
-        // Only allow copying if order details are complete
         if (option !== 'none' && !areOrderDetailsComplete()) {
             return;
         }
@@ -211,7 +243,6 @@ export const CollectInformation = () => {
         copyDetailsToAttendees(option);
     };
 
-    // Reset copy option if order details become incomplete
     useEffect(() => {
         if (copyOption !== 'none' && !areOrderDetailsComplete()) {
             setCopyOption('none');
@@ -238,7 +269,6 @@ export const CollectInformation = () => {
                     message: error?.response?.data?.message,
                 });
 
-                // if it's a 409, we need to redirect to the event page as the order is no longer valid
                 if (error.response.status === 409 && getEmbedMode() !== 'modal') {
                     navigate(eventHomepagePath(event as Event));
                 }
@@ -262,14 +292,18 @@ export const CollectInformation = () => {
         return productIdToQuestionMap;
     }
 
+    const seatsForItem = (orderItemId?: number) =>
+        (order?.seats ?? []).filter(seat => seat.order_item_id === orderItemId);
+
     const createProductsAndQuestions = (productIdToQuestionMap: Map<number, Question[]>) => {
         const products: any = [];
 
         orderItems?.forEach(orderItem => {
-            Array.from(Array(orderItem?.quantity)).map(() => {
+            Array.from(Array(orderItem?.quantity)).map((_, ticketIndex) => {
                 products.push({
                     product_price_id: orderItem?.product_price_id,
                     product_id: orderItem?.product_id,
+                    seat_uid: seatsForItem(orderItem?.id)[ticketIndex]?.seat_uid,
                     first_name: "",
                     last_name: "",
                     email: "",
@@ -300,6 +334,34 @@ export const CollectInformation = () => {
         return formOrderQuestions;
     }
 
+    const findIneligibleAnswer = (): IneligibleAnswer | undefined => {
+        const questionsById = indexQuestions(questions ?? []);
+        const orderAnswers = answersByQuestionId(form.values.order?.questions);
+        const ineligibleOrderQuestion = findDisqualifyingQuestion(orderQuestions ?? [], questionsById, orderAnswers);
+
+        if (ineligibleOrderQuestion) {
+            return {question: ineligibleOrderQuestion, scope: 'order'};
+        }
+
+        const entries: { product_id?: number | string; questions?: unknown }[] = form.values.products ?? [];
+
+        for (const [index, entry] of entries.entries()) {
+            const question = findDisqualifyingQuestion(
+                (productQuestions ?? []).filter(candidate => candidate.product_ids?.includes(Number(entry.product_id))),
+                questionsById,
+                orderAnswers,
+                answersByQuestionId(entry.questions),
+                Number(entry.product_id),
+            );
+
+            if (question) {
+                return {question, scope: index};
+            }
+        }
+
+        return undefined;
+    };
+
     const handleSubmit = (values: any) => {
         mutation.mutate(values);
     };
@@ -313,6 +375,10 @@ export const CollectInformation = () => {
                 ...(prefill.first_name !== undefined && {first_name: prefill.first_name}),
                 ...(prefill.last_name !== undefined && {last_name: prefill.last_name}),
                 ...(prefill.email !== undefined && {email: prefill.email, email_confirmation: prefill.email}),
+            };
+            const buyerPrefill = {
+                ...orderPrefill,
+                ...(prefill.phone !== undefined && {phone: prefill.phone}),
             };
 
             const ticketProductIds = new Set(
@@ -332,13 +398,18 @@ export const CollectInformation = () => {
                 products: prefilledProducts,
                 order: {
                     ...form.values.order,
-                    ...orderPrefill,
+                    ...buyerPrefill,
                     questions: formOrderQuestions,
                 },
             });
         }
-        // prefill/lock intentionally omitted: they're memoized off query params that don't change during the page's lifetime
     }, [isEventFetched, isOrderFetched, isQuestionsFetched]);
+
+    useEffect(() => {
+        if (order?.status === 'RESERVED' && order.payment_link_created_at && !order.is_expired) {
+            navigate(eventCheckoutPath(eventId, order.short_id, 'payment'), {replace: true});
+        }
+    }, [order?.status, order?.payment_link_created_at]);
 
     useEffect(() => {
         if ((order && event) && order?.is_expired && getEmbedMode() !== 'modal') {
@@ -426,6 +497,10 @@ export const CollectInformation = () => {
         return product?.product_type === 'TICKET';
     });
 
+    const ineligibleAnswer = findIneligibleAnswer();
+    const isAttendeeLocked = (attendeeIndex: number) => ineligibleAnswer !== undefined
+        && (ineligibleAnswer.scope === 'order' || attendeeIndex > ineligibleAnswer.scope);
+
     return (
         <form onSubmit={form.onSubmit(handleSubmit)}>
 
@@ -503,13 +578,23 @@ export const CollectInformation = () => {
                         />
                     </InputGroup>
 
+                    {collectsPhone && (
+                        <PhoneNumberInput
+                            label={t`Mobile Number`}
+                            withAsterisk={phoneCollection === 'REQUIRED'}
+                            disabled={isLocked('phone')}
+                            defaultCountry={event?.event_location?.location?.structured_address?.country}
+                            {...form.getInputProps("order.phone")}
+                        />
+                    )}
+
                     {orderRequiresAttendeeDetails && !isPerOrderCollection && totalTicketAttendees > 0 && !lock && (
                         <div className={classes.copyDetailsSection}>
                             {totalTicketAttendees === 1 ? (
                                 <Tooltip
                                     label={t`Fill in your details above first`}
                                     disabled={areOrderDetailsComplete()}
-                                    position="right"
+                                    position="top-start"
                                     withArrow
                                 >
                                     <div style={{display: 'inline-block'}}>
@@ -587,10 +672,18 @@ export const CollectInformation = () => {
                                     placeholder={t`State or Region`}
                                     {...form.getInputProps("order.address.state_or_region")}
                                 />
+                            </InputGroup>
+
+                            <InputGroup>
+                                <TextInput
+                                    label={t`ZIP / Postal Code`}
+                                    placeholder={t`ZIP or Postal Code`}
+                                    {...form.getInputProps("order.address.zip_or_postal_code")}
+                                />
                                 <NativeSelect
                                     withAsterisk
                                     label={t`Country`}
-                                    data={countries}
+                                    data={getCountryOptions()}
                                     {...form.getInputProps("order.address.country")}
                                 />
                             </InputGroup>
@@ -598,15 +691,31 @@ export const CollectInformation = () => {
 
                     )}
 
-                    {orderQuestions && <CheckoutOrderQuestions form={form} questions={orderQuestions}/>}
+                    {orderQuestions && <CheckoutOrderQuestions form={form} questions={orderQuestions} allQuestions={questions}/>}
 
                     {event?.settings?.show_marketing_opt_in && (
-                        <Checkbox
-                            label={t`Marketing Opt-In`}
-                            mt="md"
-                            label={t`Keep me updated on news and events from ${event?.organizer?.name || t`this organizer`}`}
-                            {...form.getInputProps('order.opted_into_marketing', {type: 'checkbox'})}
-                        />
+                        <LockedFields locked={ineligibleAnswer?.scope === 'order'}>
+                            <Checkbox
+                                mt="md"
+                                label={asksForSmsConsent
+                                    ? t`Email me news and updates from ${organizerName}`
+                                    : t`Keep me updated on news and events from ${event?.organizer?.name || t`this organizer`}`}
+                                {...form.getInputProps('order.opted_into_marketing', {type: 'checkbox'})}
+                            />
+                        </LockedFields>
+                    )}
+
+                    {offersSmsOptIn && (
+                        <LockedFields locked={ineligibleAnswer?.scope === 'order'}>
+                            <Checkbox
+                                mt="md"
+                                label={t`Text me news and updates from ${organizerName}`}
+                                description={getSmsConsentTerms(form.values.order.phone)}
+                                styles={{description: {color: 'var(--checkout-text-primary, var(--mantine-color-gray-7))'}}}
+                                data-testid="checkout-sms-opt-in"
+                                {...form.getInputProps('order.sms_opted_in', {type: 'checkbox'})}
+                            />
+                        </LockedFields>
                     )}
                 </Card>
 
@@ -620,8 +729,6 @@ export const CollectInformation = () => {
                     }
 
                     if (!productRequiresDetails && !productHasQuestions) {
-                        // Still increment productIndex for each item in the quantity
-                        // to maintain correct form field indices
                         productIndex += orderItem.quantity ?? 0;
                         return null;
                     }
@@ -645,90 +752,92 @@ export const CollectInformation = () => {
                                     copyOption === 'all' || (copyOption === 'first' && isFirstTicketAttendee)
                                 );
 
-                                // Check if current values still match the order details
                                 const currentProduct = form.values.products[currentProductIndex];
                                 const valuesMatchOrder = currentProduct &&
                                     currentProduct.first_name === form.values.order.first_name &&
                                     currentProduct.last_name === form.values.order.last_name &&
                                     currentProduct.email === form.values.order.email;
 
-                                // Only show badge if copied AND values still match
                                 const showCopiedBadge = isCopied && productRequiresDetails && valuesMatchOrder;
 
                                 const productInputs = (
-                                    <Card key={`${orderItem.id} ${index}`} className={classes.attendeeCard}>
-                                        <div className={classes.attendeeCardHeader}>
-                                            <div className={classes.attendeeHeaderLeft}>
-                                                <div className={classes.attendeeNumber}>
-                                                    {index + 1}
+                                    <LockedFields key={`${orderItem.id} ${index}`} locked={isAttendeeLocked(currentProductIndex)}>
+                                        <Card className={classes.attendeeCard}>
+                                            <div className={classes.attendeeCardHeader}>
+                                                <div className={classes.attendeeHeaderLeft}>
+                                                    <div className={classes.attendeeNumber}>
+                                                        {index + 1}
+                                                    </div>
+                                                    <div className={classes.attendeeInfo}>
+                                                        <h4>
+                                                            {product.product_type === 'TICKET' ? t`Attendee` : t`Item`} {index + 1}
+                                                        </h4>
+                                                        <span className={classes.attendeeTicketType}>
+                                                            {[orderItem?.item_name, seatsForItem(orderItem?.id)[index]?.seat_label]
+                                                                .filter(Boolean).join(' · ')}
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div className={classes.attendeeInfo}>
-                                                    <h4>
-                                                        {product.product_type === 'TICKET' ? t`Attendee` : t`Item`} {index + 1}
-                                                    </h4>
-                                                    <span className={classes.attendeeTicketType}>
-                                                        {orderItem?.item_name}
+                                                {showCopiedBadge && (
+                                                    <span className={classes.copiedBadge}>
+                                                        {t`Copied from above`}
                                                     </span>
-                                                </div>
+                                                )}
                                             </div>
-                                            {showCopiedBadge && (
-                                                <span className={classes.copiedBadge}>
-                                                    {t`Copied from above`}
-                                                </span>
+
+                                            {productRequiresDetails && (
+                                                <>
+                                                    <InputGroup>
+                                                        <TextInput
+                                                            withAsterisk
+                                                            label={t`First Name`}
+                                                            placeholder={t`First name`}
+                                                            disabled={isLocked('first_name')}
+                                                            {...form.getInputProps(`products.${currentProductIndex}.first_name`)}
+                                                        />
+                                                        <TextInput
+                                                            withAsterisk
+                                                            label={t`Last Name`}
+                                                            placeholder={t`Last Name`}
+                                                            disabled={isLocked('last_name')}
+                                                            {...form.getInputProps(`products.${currentProductIndex}.last_name`)}
+                                                        />
+                                                    </InputGroup>
+
+                                                    <InputGroup>
+                                                        <TextInput
+                                                            withAsterisk
+                                                            type={"email"}
+                                                            label={t`Email Address`}
+                                                            placeholder={t`Email Address`}
+                                                            disabled={isLocked('email')}
+                                                            rightSection={isEmailValid(form.values.products[currentProductIndex]?.email || '') ?
+                                                                <EmailCheckIcon/> : null}
+                                                            {...form.getInputProps(`products.${currentProductIndex}.email`)}
+                                                        />
+                                                        <TextInput
+                                                            withAsterisk
+                                                            type={"email"}
+                                                            label={t`Confirm Email Address`}
+                                                            placeholder={t`Confirm Email Address`}
+                                                            disabled={isLocked('email')}
+                                                            rightSection={isEmailValid(form.values.products[currentProductIndex]?.email_confirmation || '') ?
+                                                                <EmailCheckIcon/> : null}
+                                                            {...form.getInputProps(`products.${currentProductIndex}.email_confirmation`)}
+                                                        />
+                                                    </InputGroup>
+                                                </>
                                             )}
-                                        </div>
 
-                                        {productRequiresDetails && (
-                                            <>
-                                                <InputGroup>
-                                                    <TextInput
-                                                        withAsterisk
-                                                        label={t`First Name`}
-                                                        placeholder={t`First name`}
-                                                        disabled={isLocked('first_name')}
-                                                        {...form.getInputProps(`products.${currentProductIndex}.first_name`)}
-                                                    />
-                                                    <TextInput
-                                                        withAsterisk
-                                                        label={t`Last Name`}
-                                                        placeholder={t`Last Name`}
-                                                        disabled={isLocked('last_name')}
-                                                        {...form.getInputProps(`products.${currentProductIndex}.last_name`)}
-                                                    />
-                                                </InputGroup>
-
-                                                <InputGroup>
-                                                    <TextInput
-                                                        withAsterisk
-                                                        type={"email"}
-                                                        label={t`Email Address`}
-                                                        placeholder={t`Email Address`}
-                                                        disabled={isLocked('email')}
-                                                        rightSection={isEmailValid(form.values.products[currentProductIndex]?.email || '') ?
-                                                            <EmailCheckIcon/> : null}
-                                                        {...form.getInputProps(`products.${currentProductIndex}.email`)}
-                                                    />
-                                                    <TextInput
-                                                        withAsterisk
-                                                        type={"email"}
-                                                        label={t`Confirm Email Address`}
-                                                        placeholder={t`Confirm Email Address`}
-                                                        disabled={isLocked('email')}
-                                                        rightSection={isEmailValid(form.values.products[currentProductIndex]?.email_confirmation || '') ?
-                                                            <EmailCheckIcon/> : null}
-                                                        {...form.getInputProps(`products.${currentProductIndex}.email_confirmation`)}
-                                                    />
-                                                </InputGroup>
-                                            </>
-                                        )}
-
-                                        {productQuestions &&
-                                            <CheckoutProductQuestions
-                                                index={currentProductIndex}
-                                                product={product}
-                                                form={form}
-                                                questions={productQuestions}/>}
-                                    </Card>
+                                            {productQuestions &&
+                                                <CheckoutProductQuestions
+                                                    index={currentProductIndex}
+                                                    product={product}
+                                                    form={form}
+                                                    questions={productQuestions}
+                                                    allQuestions={questions}/>}
+                                        </Card>
+                                    </LockedFields>
                                 );
 
                                 productIndex++;
@@ -741,7 +850,7 @@ export const CollectInformation = () => {
 
                 {!!event?.settings?.pre_checkout_message && (
                     <Card>
-                        <div dangerouslySetInnerHTML={{__html: event?.settings?.pre_checkout_message}}/>
+                        <UserGeneratedContent html={event?.settings?.pre_checkout_message}/>
                     </Card>
                 )}
 
@@ -749,12 +858,31 @@ export const CollectInformation = () => {
                     <Button
                         className={classes.continueButton}
                         loading={mutation.isPending}
+                        disabled={!!ineligibleAnswer}
                         type="submit"
                         rightSection={order?.is_payment_required ? <IconArrowRight size={18}/> : undefined}
                         leftSection={!order?.is_payment_required ? <IconCheck size={18}/> : undefined}
                     >
                         {order?.is_payment_required ? t`Continue to Payment` : t`Complete Order`}
                     </Button>
+                    {ineligibleAnswer && (
+                        <div className={classes.ineligibleHint} data-testid="checkout-ineligible-hint">
+                            <IconCircleX size={18} className={classes.ineligibleHintIcon} aria-hidden/>
+                            <p className={classes.ineligibleHintText}>
+                                {ineligibleAnswer.question.disqualification_message
+                                    || t`This answer means you can't register for this event.`}
+                                {getEmbedMode() !== 'modal' && (
+                                    <button
+                                        type="button"
+                                        className={classes.ineligibleHintAction}
+                                        onClick={() => navigate(eventHomepagePath(event as Event))}
+                                    >
+                                        {t`Leave checkout`}
+                                    </button>
+                                )}
+                            </p>
+                        </div>
+                    )}
                     {!!getConfig('VITE_TOS_URL') && (
                         <p className={classes.tosNotice}>
                             <Trans>

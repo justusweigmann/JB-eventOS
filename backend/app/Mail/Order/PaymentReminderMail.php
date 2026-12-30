@@ -7,15 +7,18 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\Mail\BaseMail;
-use Illuminate\Mail\Mailables\Address;
+use HiEvents\Mail\Concerns\ContainsEventContent;
+use HiEvents\Mail\Concerns\ProvidesEventContent;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
 /**
  * @uses /backend/resources/views/emails/orders/payment-reminder.blade.php
  */
-class PaymentReminderMail extends BaseMail
+class PaymentReminderMail extends BaseMail implements ContainsEventContent
 {
+    use ProvidesEventContent;
+
     public function __construct(
         private readonly OrderDomainObject $order,
         private readonly EventDomainObject $event,
@@ -34,10 +37,6 @@ class PaymentReminderMail extends BaseMail
             : __('URGENT: Payment due in 24 hours for :eventTitle', ['eventTitle' => $this->event->getTitle()]);
 
         return new Envelope(
-            from: new Address(
-                address: (string) config('mail.from.address'),
-                name: $this->getFromName($this->organizer, $this->event),
-            ),
             replyTo: $this->eventSettings->getSupportEmail(),
             subject: $subject,
         );
@@ -48,7 +47,6 @@ class PaymentReminderMail extends BaseMail
         return new Content(
             markdown: 'emails.orders.payment-reminder',
             with: [
-                ...$this->getMailHeaderData($this->organizer),
                 'event'             => $this->event,
                 'order'             => $this->order,
                 'organizer'         => $this->organizer,

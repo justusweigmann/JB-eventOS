@@ -1,16 +1,17 @@
 import {useParams} from "react-router";
+import {CreateButton} from "../../common/CreateButton";
 import {useGetAttendees} from "../../../queries/useGetAttendees.ts";
 import {PageTitle} from "../../common/PageTitle";
 import {PageBody} from "../../common/PageBody";
 import {AttendeeTable} from "../../common/AttendeeTable";
 import {SearchBarWrapper} from "../../common/SearchBar";
-import {Pagination} from "../../common/Pagination";
+import {TableCard, TableCardFooter, TableCardSkeleton} from "../../common/TableCard";
+import {tableSortFromQuery} from "../../common/TanStackTable/sorting.tsx";
 import {Button} from "@mantine/core";
-import {IconDownload, IconPlus, IconQrcode} from "@tabler/icons-react";
-import {ToolBar} from "../../common/ToolBar";
-import {TableSkeleton} from "../../common/TableSkeleton";
+import {IconDownload, IconPlus} from "@tabler/icons-react";
+import {ToolBar, ToolBarSlot} from "../../common/ToolBar";
 import {useFilterQueryParamSync} from "../../../hooks/useFilterQueryParamSync.ts";
-import {IdParam, ProductType, QueryFilterOperator, QueryFilters} from "../../../types.ts";
+import {EventType, IdParam, ProductType, QueryFilterOperator, QueryFilters} from "../../../types.ts";
 import {useDisclosure} from "@mantine/hooks";
 import {CreateAttendeeModal} from "../../modals/CreateAttendeeModal";
 import {downloadBinary} from "../../../utilites/download.ts";
@@ -21,16 +22,13 @@ import {withLoadingNotification} from "../../../utilites/withLoadingNotification
 import {FilterModal, FilterOption} from "../../common/FilterModal";
 import {useGetEvent} from "../../../queries/useGetEvent.ts";
 import {getProductsFromEvent} from "../../../utilites/helpers.ts";
+import {useGetEventOccurrences} from "../../../queries/useGetEventOccurrences.ts";
+import {OccurrenceSelect} from "../../common/OccurrenceSelect";
 
-const attendeeStatuses = [
+const getAttendeeStatuses = () => [
     {label: t`Active`, value: 'ACTIVE'},
     {label: t`Cancelled`, value: 'CANCELLED'},
     {label: t`Awaiting Payment`, value: 'AWAITING_PAYMENT'},
-];
-
-const checkInStatuses = [
-    {label: t`Checked In`, value: 'checked_in'},
-    {label: t`Not Checked In`, value: 'not_checked_in'},
 ];
 
 const Attendees = () => {
@@ -41,7 +39,14 @@ const Attendees = () => {
     const pagination = attendeesQuery?.data?.meta;
     const [createModalOpen, {open: openCreateModal, close: closeCreateModal}] = useDisclosure(false);
     const [downloadPending, setDownloadPending] = useState(false);
+    const [columnToggleSlot, setColumnToggleSlot] = useState<HTMLDivElement | null>(null);
     const {data: event} = useGetEvent(eventId);
+    const isRecurring = event?.type === EventType.RECURRING;
+    const {data: occurrencesData} = useGetEventOccurrences(eventId, {pageNumber: 1, perPage: 100} as QueryFilters, isRecurring);
+
+    const occurrences = occurrencesData?.data || [];
+    const occurrenceFilter = searchParams.filterFields?.event_occurrence_id;
+    const selectedOccurrenceId = (occurrenceFilter && !Array.isArray(occurrenceFilter) ? String(occurrenceFilter.value) : null);
 
     const productOptions = getProductsFromEvent(event)
         ?.filter(product => product.product_type === ProductType.Ticket)
@@ -76,18 +81,30 @@ const Attendees = () => {
             field: 'status',
             label: t`Attendee Status`,
             type: 'multi-select',
-            options: attendeeStatuses
-        },
-        {
-            field: 'checked_in',
-            label: t`Check-In Status`,
-            type: 'single-select',
-            options: checkInStatuses
+            options: getAttendeeStatuses()
         }
     ];
 
+    const handleOccurrenceChange = (value: string | null) => {
+        const filterFields = {...(searchParams.filterFields || {})};
+        if (value) {
+            filterFields.event_occurrence_id = {operator: QueryFilterOperator.Equals, value};
+        } else {
+            delete filterFields.event_occurrence_id;
+        }
+        setSearchParams({
+            ...searchParams,
+            filterFields,
+            pageNumber: 1,
+        } as QueryFilters, true);
+    };
+
     const handleFilterChange = (values: Record<string, any>) => {
         const filterFields: any = {};
+
+        if (selectedOccurrenceId) {
+            filterFields.event_occurrence_id = {operator: QueryFilterOperator.Equals, value: selectedOccurrenceId};
+        }
 
         if (values.product_id?.length > 0) {
             const productIds: string[] = [];
@@ -111,11 +128,6 @@ const Attendees = () => {
         if (values.status?.length > 0) {
             filterFields.status = {operator: QueryFilterOperator.In, value: values.status};
         }
-        if (values.checked_in) {
-            filterFields.checked_in_at = values.checked_in === 'checked_in'
-                ? {operator: QueryFilterOperator.NotEquals, value: 'null'}
-                : {operator: QueryFilterOperator.Equals, value: 'null'};
-        }
 
         setSearchParams({
             ...searchParams,
@@ -125,18 +137,23 @@ const Attendees = () => {
     };
 
     const handleResetFilters = () => {
+        const filterFields: any = {};
+        if (selectedOccurrenceId) {
+            filterFields.event_occurrence_id = {operator: QueryFilterOperator.Equals, value: selectedOccurrenceId};
+        }
         setSearchParams({
             ...searchParams,
-            filterFields: {},
+            filterFields,
             pageNumber: 1
         } as QueryFilters, true);
     };
 
     const handleExport = async (eventId: IdParam) => {
+        const occurrenceId = selectedOccurrenceId ? Number(selectedOccurrenceId) : null;
         await withLoadingNotification(async () => {
                 setDownloadPending(true);
-                const blob = await attendeesClient.export(eventId);
-                downloadBinary(blob, 'attendees.xlsx');
+                const blob = await attendeesClient.export(eventId, occurrenceId);
+                downloadBinary(blob, `${t({message: "attendees", context: "Export file name"})}.xlsx`);
             },
             {
                 loading: {
@@ -177,7 +194,7 @@ const Attendees = () => {
 
     const currentFilters = {
         product_id: getProductFilterValues(),
-        status: getFilterValue(searchParams.filterFields?.status)
+        status: getFilterValue(searchParams.filterFields?.status),
     };
 
     return (
@@ -189,57 +206,75 @@ const Attendees = () => {
                     {t`Attendees`}
                 </PageTitle>
 
-                <ToolBar
-                    filterComponent={
-                        <FilterModal
-                            filters={filterOptions}
-                            activeFilters={currentFilters}
-                            onChange={handleFilterChange}
-                            onReset={handleResetFilters}
-                            title={t`Filter Attendees`}
-                        />
-                    }
-                    searchComponent={() => (
-                        <SearchBarWrapper
-                            placeholder={t`Search by attendee name, email or order #...`}
-                            setSearchParams={setSearchParams}
-                            searchParams={searchParams}
-                            pagination={pagination}
-                        />
-                    )}
-                >
-                    <Button color={'green'} size={'sm'} onClick={openCreateModal} rightSection={<IconPlus/>}>
-                        {t`Create`}
-                    </Button>
-
-                    <Button color={'green'}
-                            size={'sm'}
-                            onClick={() => window?.open(`/manage/event/${eventId}/attendees/print-qr`, '_blank')}
-                            rightSection={<IconQrcode/>}
+                <TableCard>
+                    <ToolBar
+                        embedded
+                        searchComponent={() => (
+                            <SearchBarWrapper
+                                placeholder={t`Search by attendee name, email or order #...`}
+                                setSearchParams={setSearchParams}
+                                searchParams={searchParams}
+                            />
+                        )}
+                        filterComponent={
+                            <>
+                                {isRecurring && occurrences.length > 0 && event?.timezone && (
+                                    <OccurrenceSelect
+                                        occurrences={occurrences}
+                                        timezone={event.timezone}
+                                        value={selectedOccurrenceId}
+                                        onChange={handleOccurrenceChange}
+                                        placeholder={t`All Dates`}
+                                        clearable
+                                        size="sm"
+                                    />
+                                )}
+                                <FilterModal
+                                    filters={filterOptions}
+                                    activeFilters={currentFilters}
+                                    onChange={handleFilterChange}
+                                    onReset={handleResetFilters}
+                                    title={t`Filter Attendees`}
+                                />
+                            </>
+                        }
                     >
-                        {t`Print QR Codes`}
-                    </Button>
-
-                    <Button color={'green'}
-                            size={'sm'}
+                        <ToolBarSlot ref={setColumnToggleSlot}/>
+                        <Button
+                            variant="default"
                             loading={downloadPending}
                             onClick={() => handleExport(eventId)}
-                            rightSection={<IconDownload/>}
-                    >
-                        {t`Export`}
-                    </Button>
-                </ToolBar>
+                            leftSection={<IconDownload size={16}/>}
+                        >
+                            {t`Export`}
+                        </Button>
+                        <CreateButton color="green" data-testid="attendee-create-button" onClick={openCreateModal} leftSection={<IconPlus size={16}/>}>
+                            {t`Create`}
+                        </CreateButton>
+                    </ToolBar>
 
-                <TableSkeleton isVisible={!attendees || attendeesQuery.isFetching}/>
+                    {!attendees && <TableCardSkeleton/>}
 
-                {(!!attendees) && <AttendeeTable openCreateModal={openCreateModal}
-                                                 attendees={attendees}
-                />}
+                    {attendees && (
+                        <AttendeeTable
+                            openCreateModal={openCreateModal}
+                            attendees={attendees}
+                            embedded
+                            isRefreshing={attendeesQuery.isFetching}
+                            sort={tableSortFromQuery(searchParams, setSearchParams, pagination)}
+                            columnToggleSlot={columnToggleSlot}
+                            occurrenceId={selectedOccurrenceId ?? undefined}
+                        />
+                    )}
 
-                {!!attendees?.length
-                    && <Pagination value={searchParams.pageNumber}
-                                   onChange={(value) => setSearchParams({pageNumber: value})}
-                                   total={Number(pagination?.last_page)}/>}
+                    {!!attendees?.length && (
+                        <TableCardFooter
+                            pagination={pagination}
+                            page={searchParams.pageNumber}
+                            onPageChange={(value) => setSearchParams({pageNumber: value})}
+                        />
+                    )}
+                </TableCard>
             </PageBody>
             {createModalOpen && <CreateAttendeeModal onClose={closeCreateModal} isOpen={createModalOpen}/>}
         </>

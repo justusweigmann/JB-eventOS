@@ -9,4 +9,5 @@ use HiEvents\DomainObjects\QuestionAnswerDomainObject;
  */
 interface QuestionAnswerRepositoryInterface extends RepositoryInterface
 {
+    public function forceDeleteForAttendee(int $attendeeId): int;
 }

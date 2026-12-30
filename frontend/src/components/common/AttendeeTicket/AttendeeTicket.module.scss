@@ -441,6 +441,13 @@
   color: var(--mantine-color-red-7);
 }
 
+.codeMessageTitle {
+  margin-bottom: -6px;
+  color: var(--ticket-text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
 .ticketId {
   text-align: center;
   display: flex;

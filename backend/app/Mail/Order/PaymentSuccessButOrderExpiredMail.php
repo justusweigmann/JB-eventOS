@@ -7,33 +7,30 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\Mail\BaseMail;
-use HiEvents\Helper\Url;
-use Illuminate\Mail\Mailables\Address;
+use HiEvents\Mail\Concerns\ContainsEventContent;
+use HiEvents\Mail\Concerns\ProvidesEventContent;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
 /**
  * @uses /backend/resources/views/emails/orders/payment-success-but-order-expired.blade.php
  */
-class PaymentSuccessButOrderExpiredMail extends BaseMail
+class PaymentSuccessButOrderExpiredMail extends BaseMail implements ContainsEventContent
 {
+    use ProvidesEventContent;
+
     public function __construct(
-        private readonly OrderDomainObject        $order,
-        private readonly EventDomainObject        $event,
+        private readonly OrderDomainObject $order,
+        private readonly EventDomainObject $event,
         private readonly EventSettingDomainObject $eventSettings,
-        private readonly OrganizerDomainObject    $organizer,
-    )
-    {
+        private readonly OrganizerDomainObject $organizer,
+    ) {
         parent::__construct();
     }
 
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address(
-                address: (string) config('mail.from.address'),
-                name: $this->getFromName($this->organizer, $this->event),
-            ),
             replyTo: $this->eventSettings->getSupportEmail(),
             subject: __('We were unable to process your order'),
         );
@@ -44,12 +41,11 @@ class PaymentSuccessButOrderExpiredMail extends BaseMail
         return new Content(
             markdown: 'emails.orders.payment-success-but-order-expired',
             with: [
-                ...$this->getMailHeaderData($this->organizer),
-                'event'         => $this->event,
-                'order'         => $this->order,
-                'organizer'     => $this->organizer,
+                'event' => $this->event,
+                'order' => $this->order,
+                'organizer' => $this->organizer,
                 'eventSettings' => $this->eventSettings,
-            ],
+            ]
         );
     }
 }

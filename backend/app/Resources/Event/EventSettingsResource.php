@@ -58,6 +58,10 @@ class EventSettingsResource extends JsonResource
             'payment_providers' => $this->getPaymentProviders(),
             'offline_payment_instructions' => $this->getOfflinePaymentInstructions(),
             'allow_orders_awaiting_offline_payment_to_check_in' => $this->getAllowOrdersAwaitingOfflinePaymentToCheckIn(),
+            'offline_payment_reporting_enabled' => $this->getOfflinePaymentReportingEnabled(),
+            'offline_payment_order_reference_enabled' => $this->getOfflinePaymentOrderReferenceEnabled(),
+            'payment_links_enabled' => $this->getPaymentLinksEnabled(),
+            'payment_link_expiry_hours' => $this->getPaymentLinkExpiryHours(),
 
             // Invoice settings
             'enable_invoicing' => $this->getEnableInvoicing(),
@@ -73,15 +77,24 @@ class EventSettingsResource extends JsonResource
 
             // Marketing settings
             'show_marketing_opt_in' => $this->getShowMarketingOptIn(),
+            /** @var 'OFF'|'OPTIONAL'|'REQUIRED' */
+            'phone_collection' => $this->getPhoneCollection(),
+            'show_sms_opt_in' => $this->getShowSmsOptIn(),
 
             // Platform fee settings
             'pass_platform_fee_to_buyer' => $this->getPassPlatformFeeToBuyer(),
 
             // Homepage theme settings
             'homepage_theme_settings' => $this->getHomepageThemeSettings(),
+            'homepage_sections' => $this->getHomepageSections(),
 
             // Self-service settings
             'allow_attendee_self_edit' => $this->getAllowAttendeeSelfEdit(),
+            'allow_ticket_transfer' => $this->getAllowTicketTransfer(),
+            'ticket_transfer_cutoff_minutes' => $this->getTicketTransferCutoffMinutes(),
+            'max_transfers_per_ticket' => $this->getMaxTransfersPerTicket(),
+            'allow_ticket_resale' => $this->getAllowTicketResale(),
+            'ticket_resale_cutoff_minutes' => $this->getTicketResaleCutoffMinutes(),
 
             // Waitlist settings
             'waitlist_auto_process' => $this->getWaitlistAutoProcess(),

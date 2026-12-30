@@ -9,7 +9,7 @@ const DefaultLayout = () => {
         <>
             <ImpersonationBanner />
             <Header rightContent={<GlobalMenu/>}/>
-            <Container>
+            <Container size="xl">
                 <Outlet/>
             </Container>
         </>

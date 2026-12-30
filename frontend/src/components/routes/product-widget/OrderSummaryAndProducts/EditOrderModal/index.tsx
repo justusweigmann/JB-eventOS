@@ -1,16 +1,20 @@
 import {t} from "@lingui/macro";
-import {Alert, Button, Group, Modal, Text, TextInput} from "@mantine/core";
+import {Button, Group, Modal, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
-import {IconInfoCircle} from "@tabler/icons-react";
-import {Order} from "../../../../../types";
+import {Order, PhoneCollection} from "../../../../../types";
 import classes from "./EditOrderModal.module.scss";
 import {InputGroup} from "../../../../common/InputGroup";
+import {Callout} from "../../../../common/Callout";
+import {PhoneNumberInput} from "../../../../common/PhoneNumberInput";
+import {isValidPhoneNumber} from "libphonenumber-js";
 
 interface EditOrderModalProps {
     opened: boolean;
     onClose: () => void;
     order: Order;
     onSuccess: (values: any) => void;
+    phoneCollection: PhoneCollection;
+    defaultCountry?: string | null;
 }
 
 export const EditOrderModal = ({
@@ -18,25 +22,35 @@ export const EditOrderModal = ({
                                    onClose,
                                    order,
                                    onSuccess,
+                                   phoneCollection,
+                                   defaultCountry,
                                }: EditOrderModalProps) => {
+    const emailRequired = !!order.email;
+    const showPhone = phoneCollection !== 'OFF' || !!order.phone;
+
     const form = useForm({
         initialValues: {
             first_name: order.first_name,
             last_name: order.last_name,
-            email: order.email,
+            email: order.email ?? "",
+            phone: order.phone ?? "",
         },
         validate: {
             first_name: (value) => !value ? t`First name is required` : null,
             last_name: (value) => !value ? t`Last name is required` : null,
             email: (value) => {
-                if (!value) return t`Email is required`;
+                if (!value) return emailRequired ? t`Email is required` : null;
                 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return t`Invalid email`;
                 return null;
+            },
+            phone: (value) => {
+                if (!value) return phoneCollection === 'REQUIRED' ? t`Mobile number is required` : null;
+                return isValidPhoneNumber(value) ? null : t`Enter a valid mobile number`;
             },
         },
     });
 
-    const emailChanged = form.values.email !== order.email;
+    const emailChanged = form.values.email !== (order.email ?? "");
 
     return (
         <Modal
@@ -67,17 +81,24 @@ export const EditOrderModal = ({
                     <TextInput
                         label={t`Email`}
                         placeholder={t`Enter email`}
-                        required
+                        required={emailRequired}
                         type="email"
                         {...form.getInputProps('email')}
                     />
 
+                    {showPhone && (
+                        <PhoneNumberInput
+                            label={t`Mobile Number`}
+                            withAsterisk={phoneCollection === 'REQUIRED'}
+                            defaultCountry={defaultCountry}
+                            {...form.getInputProps('phone')}
+                        />
+                    )}
+
                     {emailChanged && (
-                        <Alert mb={20} icon={<IconInfoCircle size={16}/>} color="orange">
-                            <Text size="sm" fw={500}>
-                                {t`Important: Changing your email address will update the link to access this order. You will be redirected to the new order link after saving.`}
-                            </Text>
-                        </Alert>
+                        <Callout variant="tip">
+                            {t`Important: Changing your email address will update the link to access this order. You will be redirected to the new order link after saving.`}
+                        </Callout>
                     )}
 
                     <Group justify="flex-end" gap="sm" mt="md">

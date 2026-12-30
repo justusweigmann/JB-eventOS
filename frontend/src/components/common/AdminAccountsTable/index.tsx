@@ -1,5 +1,6 @@
-import {Badge, Button, Stack, Text} from "@mantine/core";
+import {Badge, Button, Group, Stack, Text} from "@mantine/core";
 import {t} from "@lingui/macro";
+import {adminRoleLabel} from "../TeamAccessFields";
 import {AdminAccount} from "../../../api/admin.client";
 import {IconCalendar, IconWorld, IconBuildingBank, IconUsers, IconEye, IconMessage} from "@tabler/icons-react";
 import classes from "./AdminAccountsTable.module.scss";
@@ -61,7 +62,10 @@ const AdminAccountsTable = ({accounts, onImpersonate, isLoading}: AdminAccountsT
                 <div key={account.id} className={classes.accountCard}>
                     <div className={classes.cardHeader}>
                         <div className={classes.accountInfo}>
-                            <h3 className={classes.accountName}>{account.name}</h3>
+                            <Group gap="xs">
+                                <h3 className={classes.accountName}>{account.name}</h3>
+                                {account.suspended_at && <Badge size="sm" color="red">{t`Suspended`}</Badge>}
+                            </Group>
                             <span className={classes.accountEmail}>{account.email}</span>
                         </div>
                         <Button
@@ -120,7 +124,7 @@ const AdminAccountsTable = ({accounts, onImpersonate, isLoading}: AdminAccountsT
                                                     color={getRoleBadgeColor(user.role)}
                                                     mt={4}
                                                 >
-                                                    {user.role}
+                                                    {adminRoleLabel(user.role)}
                                                 </Badge>
                                             </div>
                                             {canImpersonate(user.role) && (

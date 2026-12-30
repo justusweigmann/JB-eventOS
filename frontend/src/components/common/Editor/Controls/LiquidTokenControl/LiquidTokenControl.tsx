@@ -7,11 +7,25 @@ import {t, Trans} from '@lingui/macro';
 
 export interface LiquidTokenControlProps {
     templateType: EmailTemplateType;
+    excludeTokens?: string[];
 }
 
-export const LiquidTokenControl = ({templateType}: LiquidTokenControlProps) => {
+export interface LiquidTokenMenuProps {
+    tokens?: EmailTemplateToken[];
+}
+
+export const LiquidTokenControl = ({templateType, excludeTokens = []}: LiquidTokenControlProps) => {
+    const {data: tokensData} = useGetEmailTemplateTokens(templateType);
+
+    const tokens = tokensData?.tokens.filter(token =>
+        !token.token.startsWith('{% if') && !excludeTokens.includes(token.token)
+    );
+
+    return <LiquidTokenMenu tokens={tokens}/>;
+};
+
+export const LiquidTokenMenu = ({tokens}: LiquidTokenMenuProps) => {
     const {editor} = useRichTextEditorContext();
-    const {data: tokensData, isLoading} = useGetEmailTemplateTokens(templateType);
 
     const insertToken = (token: EmailTemplateToken) => {
         if (editor) {
@@ -19,7 +33,7 @@ export const LiquidTokenControl = ({templateType}: LiquidTokenControlProps) => {
         }
     };
 
-    if (isLoading || !tokensData?.tokens) {
+    if (!tokens) {
         return (
             <RichTextEditor.Control
                 title={t`Loading tokens...`}
@@ -31,10 +45,8 @@ export const LiquidTokenControl = ({templateType}: LiquidTokenControlProps) => {
         );
     }
 
-    const tokens = tokensData.tokens.filter(token => !token.token.startsWith('{% if'));
-
     return (
-        <Menu shadow="md" width={380} position="bottom-start" withinPortal>
+        <Menu shadow="md" position="bottom-start" withinPortal styles={{dropdown: {width: 'min(380px, calc(100vw - 16px))'}}}>
             <Menu.Target>
                 <RichTextEditor.Control
                     title={t`Insert Liquid Token`}
@@ -49,7 +61,7 @@ export const LiquidTokenControl = ({templateType}: LiquidTokenControlProps) => {
                     <Trans>Available Tokens</Trans>
                 </Menu.Label>
 
-                <ScrollArea h={400}>
+                <ScrollArea.Autosize mah={400}>
                     {tokens.map((token, index) => (
                         <Menu.Item
                             key={index}
@@ -61,6 +73,8 @@ export const LiquidTokenControl = ({templateType}: LiquidTokenControlProps) => {
                                     size="xs"
                                     variant="light"
                                     color="blue"
+                                    tt="none"
+                                    maw="100%"
                                     style={{fontFamily: 'monospace', marginBottom: '4px'}}
                                 >
                                     {token.token}
@@ -74,7 +88,7 @@ export const LiquidTokenControl = ({templateType}: LiquidTokenControlProps) => {
                             </div>
                         </Menu.Item>
                     ))}
-                </ScrollArea>
+                </ScrollArea.Autosize>
             </Menu.Dropdown>
         </Menu>
     );

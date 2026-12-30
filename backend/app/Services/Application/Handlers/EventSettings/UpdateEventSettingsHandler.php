@@ -7,6 +7,8 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\Events\CapacityChangedEvent;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Services\Application\Handlers\EventSettings\DTO\UpdateEventSettingsDTO;
+use HiEvents\Services\Domain\Event\EventSpamCheckDispatchService;
+use HiEvents\Services\Domain\Event\HomepageSectionsSanitizer;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
 use Illuminate\Database\DatabaseManager;
 use Throwable;
@@ -15,11 +17,11 @@ class UpdateEventSettingsHandler
 {
     public function __construct(
         private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
-        private readonly HtmlPurifierService              $purifier,
-        private readonly DatabaseManager                  $databaseManager,
-    )
-    {
-    }
+        private readonly HtmlPurifierService $purifier,
+        private readonly DatabaseManager $databaseManager,
+        private readonly EventSpamCheckDispatchService $eventSpamCheckDispatchService,
+        private readonly HomepageSectionsSanitizer $homepageSectionsSanitizer,
+    ) {}
 
     /**
      * @throws Throwable
@@ -42,6 +44,9 @@ class UpdateEventSettingsHandler
                     'require_attendee_details' => $settings->require_attendee_details,
                     'attendee_details_collection_method' => $settings->attendee_details_collection_method->name,
                     'continue_button_text' => trim($settings->continue_button_text),
+                    'get_tickets_button_text' => $settings->get_tickets_button_text === null
+                        ? null
+                        : trim($settings->get_tickets_button_text),
 
                     'homepage_background_color' => $settings->homepage_background_color,
                     'homepage_primary_color' => $settings->homepage_primary_color,
@@ -54,10 +59,6 @@ class UpdateEventSettingsHandler
                     'order_timeout_in_minutes' => $settings->order_timeout_in_minutes,
                     'website_url' => trim($settings->website_url),
                     'maps_url' => trim($settings->maps_url),
-                    'location_details' => $settings->location_details?->toArray(),
-                    'is_online_event' => $settings->is_online_event,
-                    'event_location_type' => $settings->event_location_type,
-                    'online_event_connection_details' => $this->purifier->purify($settings->online_event_connection_details),
 
                     'seo_title' => $settings->seo_title,
                     'seo_description' => $settings->seo_description,
@@ -65,12 +66,15 @@ class UpdateEventSettingsHandler
                     'allow_search_engine_indexing' => $settings->allow_search_engine_indexing,
                     'notify_organizer_of_new_orders' => $settings->notify_organizer_of_new_orders,
                     'price_display_mode' => $settings->price_display_mode->name,
-                    'hide_getting_started_page' => $settings->hide_getting_started_page,
 
                     // Payment settings
                     'payment_providers' => $settings->payment_providers,
                     'offline_payment_instructions' => $this->purifier->purify($settings->offline_payment_instructions),
                     'allow_orders_awaiting_offline_payment_to_check_in' => $settings->allow_orders_awaiting_offline_payment_to_check_in,
+                    'offline_payment_reporting_enabled' => $settings->offline_payment_reporting_enabled,
+                    'offline_payment_order_reference_enabled' => $settings->offline_payment_order_reference_enabled,
+                    'payment_links_enabled' => $settings->payment_links_enabled,
+                    'payment_link_expiry_hours' => $settings->payment_link_expiry_hours,
 
                     // Invoice settings
                     'enable_invoicing' => $settings->enable_invoicing,
@@ -89,46 +93,36 @@ class UpdateEventSettingsHandler
 
                     // Marketing settings
                     'show_marketing_opt_in' => $settings->show_marketing_opt_in,
+                    'phone_collection' => $settings->phone_collection->value,
+                    'show_sms_opt_in' => $settings->show_sms_opt_in,
+
+                    // Attendee detail copy control
+                    'allow_copy_details_to_all_attendees' => $settings->allow_copy_details_to_all_attendees,
 
                     // Platform fee settings
                     'pass_platform_fee_to_buyer' => $settings->pass_platform_fee_to_buyer,
 
                     // Homepage theme settings
                     'homepage_theme_settings' => $settings->homepage_theme_settings,
+                    'homepage_sections' => $settings->homepage_sections === null
+                        ? null
+                        : $this->homepageSectionsSanitizer->sanitizeForEvent($settings->homepage_sections, $settings->event_id),
 
                     // Self-service settings
                     'allow_attendee_self_edit' => $settings->allow_attendee_self_edit,
+                    'allow_ticket_transfer' => $settings->allow_ticket_transfer,
+                    'ticket_transfer_cutoff_minutes' => $settings->ticket_transfer_cutoff_minutes,
+                    'max_transfers_per_ticket' => $settings->max_transfers_per_ticket,
+                    'allow_ticket_resale' => $settings->allow_ticket_resale,
+                    'ticket_resale_cutoff_minutes' => $settings->ticket_resale_cutoff_minutes,
+
+                    // Occurrence display
+                    'show_available_occurrence_capacity' => $settings->show_available_occurrence_capacity,
+                    'hide_sold_out_occurrences' => $settings->hide_sold_out_occurrences,
 
                     // Waitlist settings
                     'waitlist_auto_process' => $settings->waitlist_auto_process,
                     'waitlist_offer_timeout_minutes' => $settings->waitlist_offer_timeout_minutes,
-
-                    // Social media settings
-                    'social_media_handles' => $settings->social_media_handles ? array_filter($settings->social_media_handles) : null,
-                    'show_social_media_handles' => $settings->show_social_media_handles,
-
-                    // Access control settings
-                    'event_password' => $settings->event_password,
-
-                    // Payment settings
-                    'stripe_payment_method_order' => $settings->stripe_payment_method_order,
-
-                    // Order approval settings
-                    'require_order_approval' => $settings->require_order_approval,
-            'external_ticket_url' => $settings->external_ticket_url,
-
-                    // Order-level ticket quantity limits
-                    'order_min_tickets' => $settings->order_min_tickets,
-                    'order_max_tickets' => $settings->order_max_tickets,
-
-                    // Checkout validation webhook
-                    'checkout_validation_webhook_url' => $settings->checkout_validation_webhook_url,
-
-                    // Attendee name requirement
-                    'require_attendee_name' => $settings->require_attendee_name,
-
-                    // Free ticket expiration
-                    'free_ticket_expiration_minutes' => $settings->free_ticket_expiration_minutes,
                 ],
                 where: [
                     'event_id' => $settings->event_id,
@@ -141,7 +135,9 @@ class UpdateEventSettingsHandler
                 ]);
         });
 
-        if ($settings->waitlist_auto_process && !$wasAutoProcessEnabled) {
+        $this->eventSpamCheckDispatchService->dispatchForEvent($settings->event_id);
+
+        if ($settings->waitlist_auto_process && ! $wasAutoProcessEnabled) {
             event(new CapacityChangedEvent(
                 eventId: $settings->event_id,
                 direction: CapacityChangeDirection::INCREASED,

@@ -1,43 +1,43 @@
 import React from "react";
-import {Card} from "../Card";
+import classNames from "classnames";
 import classes from './ToolBar.module.scss';
-import {Group} from '@mantine/core';
 
 interface ToolBarProps {
     children?: React.ReactNode[] | React.ReactNode;
     searchComponent?: () => React.ReactNode;
     filterComponent?: React.ReactNode;
     className?: string;
+    embedded?: boolean;
 }
 
+export const ToolBarSlot = ({ref}: { ref: React.Ref<HTMLDivElement> }) => <div className={classes.slot} ref={ref}/>;
+
 export const ToolBar: React.FC<ToolBarProps> = ({
-                                                    searchComponent,
-                                                    filterComponent,
-                                                    children,
-                                                    className,
-                                                }) => {
+    searchComponent,
+    filterComponent,
+    children,
+    className,
+    embedded = false,
+}) => {
     return (
-        <Card className={`${classes.card} ${className || ''}`}>
-            <div className={classes.wrapper}>
+        <div className={classNames(classes.toolbar, embedded && classes.embedded, className)}>
+            <div className={classes.bar}>
                 {searchComponent && (
-                    <div className={classes.searchBar}>
+                    <div className={classes.searchSlot}>
                         {searchComponent()}
                     </div>
                 )}
-
-                <Group className={classes.filterAndActions} gap="sm">
-                    {filterComponent && (
-                        <div className={classes.filter}>
-                            {filterComponent}
-                        </div>
-                    )}
-                    {children && (
-                        <div className={classes.actions}>
-                            {children}
-                        </div>
-                    )}
-                </Group>
+                {filterComponent && (
+                    <div className={classes.filterSlot}>
+                        {filterComponent}
+                    </div>
+                )}
+                {children && (
+                    <div className={classes.actions}>
+                        {children}
+                    </div>
+                )}
             </div>
-        </Card>
+        </div>
     );
 };

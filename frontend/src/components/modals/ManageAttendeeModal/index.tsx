@@ -11,10 +11,15 @@ import {useAttendeeActions} from "../../../hooks/useAttendeeActions.tsx";
 import {QuestionList} from "../../common/QuestionAndAnswerList";
 import {ManageOrderModal} from "../ManageOrderModal";
 import {AttendeeTicket} from "../../common/AttendeeTicket";
+import {TicketHistory} from "../../common/TicketHistory";
+import {useGetAttendeeHistory} from "../../../queries/useGetTicketHistory.ts";
 import {getInitials} from "../../../utilites/helpers.ts";
 import {t} from "@lingui/macro";
 import classes from './ManageAttendeeModal.module.scss';
-import {useEffect, useState} from "react";
+import {useEffect, useMemo, useState} from "react";
+import {AttendeeSeatField} from "../../../ee/seating/components/AttendeeSeatField";
+import {indexLayout, bandOf} from "../../../ee/seating/components/lib/layoutIndex.ts";
+import {useGetEventSeatMap} from "../../../ee/seating/queries/useGetEventSeatMap.ts";
 import {showSuccess} from "../../../utilites/notifications.tsx";
 import {ProductSelector} from "../../common/ProductSelector";
 import {GenericModalProps, IdParam, Product, ProductCategory, ProductType, QuestionAnswer} from "../../../types.ts";
@@ -46,6 +51,17 @@ export const ManageAttendeeModal = ({onClose, attendeeId}: ManageAttendeeModalPr
     const {data: attendee, refetch: refetchAttendee} = useGetAttendee(eventId, attendeeId);
     const {data: order} = useGetOrder(eventId, attendee?.order_id);
     const {data: event} = useGetEvent(eventId);
+    const {data: history = []} = useGetAttendeeHistory(eventId, attendeeId);
+    const seatMap = useGetEventSeatMap(eventId, !!event?.has_seat_map && !!attendee?.seat_uid).data;
+    const seatBandProductIds = useMemo(() => {
+        if (!seatMap || !attendee?.seat_uid) {
+            return null;
+        }
+        const band = bandOf(indexLayout(seatMap.layout), attendee.seat_uid);
+        return new Set(seatMap.band_products
+            .filter(link => link.band_key === band)
+            .flatMap(band => band.products.map(link => link.product_id)));
+    }, [seatMap, attendee?.seat_uid]);
     const errorHandler = useFormErrorResponseHandler();
     const mutation = useUpdateAttendee();
     const {getAttendeeActions, attendeeActionModals} = useAttendeeActions({
@@ -65,14 +81,14 @@ export const ManageAttendeeModal = ({onClose, attendeeId}: ManageAttendeeModalPr
     });
 
     const [isEditing, setIsEditing] = useState(false);
-    const [showOrder, setShowOrder] = useState(false);
+    const [shownOrderId, setShownOrderId] = useState<IdParam>();
 
     useEffect(() => {
         if (attendee) {
             form.initialize({
                 first_name: attendee.first_name,
                 last_name: attendee.last_name,
-                email: attendee.email,
+                email: attendee.email ?? "",
                 notes: attendee.notes || "",
                 product_id: String(attendee.product_id),
                 product_price_id: attendee.product_price_id ? String(attendee.product_price_id) : "",
@@ -120,6 +136,11 @@ export const ManageAttendeeModal = ({onClose, attendeeId}: ManageAttendeeModalPr
         setIsEditing(false);
     };
 
+    const productCategories = (event.product_categories ?? []).map(category => seatBandProductIds ? {
+        ...category,
+        products: category.products?.filter(product => seatBandProductIds.has(Number(product.id))),
+    } : category) as ProductCategory[];
+
     const fullName = `${attendee.first_name} ${attendee.last_name}`;
     const questionAnswers = attendee.question_answers ?? [];
     const checkIns = attendee.check_ins ?? [];
@@ -140,17 +161,37 @@ export const ManageAttendeeModal = ({onClose, attendeeId}: ManageAttendeeModalPr
         {
             label: t`Order`,
             value: (
-                <Anchor className={classes.reference} onClick={() => setShowOrder(true)}>
+                <Anchor className={classes.reference} onClick={() => setShownOrderId(attendee.order_id)}>
                     {order.public_id}
                 </Anchor>
             ),
         },
     ];
 
+    const replacementOrderId = attendee.resale?.status === 'SOLD' ? attendee.resale.sold_order_id : null;
+
     const fields: DrawerStat[] = [
+        ...(attendee.seat_uid ? [{
+            label: t`Seat`,
+            value: <AttendeeSeatField eventId={eventId} attendee={attendee}/>,
+        }] : []),
+        ...(replacementOrderId ? [{
+            label: t`Replacement order`,
+            value: (
+                <Anchor
+                    className={classes.reference}
+                    data-testid="attendee-replacement-order-link"
+                    onClick={() => setShownOrderId(replacementOrderId)}
+                >
+                    {attendee.resale?.sold_order_public_id}
+                </Anchor>
+            ),
+        }] : []),
         {
             label: t`Email`,
-            value: <Anchor href={'mailto:' + attendee.email} target="_blank">{attendee.email}</Anchor>,
+            value: attendee.email
+                ? <Anchor href={'mailto:' + attendee.email} target="_blank">{attendee.email}</Anchor>
+                : t`No email provided`,
         },
         {
             label: t`Language`,
@@ -174,7 +215,7 @@ export const ManageAttendeeModal = ({onClose, attendeeId}: ManageAttendeeModalPr
                 </Avatar>
             )}
             title={<span>{fullName}</span>}
-            subtitle={<span>{attendee.email}</span>}
+            subtitle={attendee.email ? <span>{attendee.email}</span> : null}
         />
     );
 
@@ -202,16 +243,16 @@ export const ManageAttendeeModal = ({onClose, attendeeId}: ManageAttendeeModalPr
                         <TextInput {...form.getInputProps("first_name")} label={t`First name`}
                                    placeholder={t`Homer`} required/>
                         <TextInput {...form.getInputProps("last_name")} label={t`Last name`}
-                                   placeholder={t`Simpson`} required/>
+                                   placeholder={t`Simpson`} required={!order.box_office_id}/>
                     </InputGroup>
                     <InputGroup>
                         <TextInput {...form.getInputProps("email")} label={t`Email address`}
-                                   placeholder="homer@simpson.com" required/>
-                        {event?.product_categories && event.product_categories.length > 0 && (
+                                   placeholder="homer@simpson.com" required={!order.box_office_id}/>
+                        {productCategories.length > 0 && (
                             <ProductSelector
                                 placeholder={t`Select Product`}
                                 label={t`Product`}
-                                productCategories={event.product_categories as ProductCategory[]}
+                                productCategories={productCategories}
                                 form={form}
                                 productFieldName={"product_id"}
                                 includedProductTypes={[ProductType.Ticket]}
@@ -264,13 +305,19 @@ export const ManageAttendeeModal = ({onClose, attendeeId}: ManageAttendeeModalPr
                             />
                         </SideDrawerSection>
                     )}
+
+                    {history.length > 0 && (
+                        <SideDrawerSection title={t`History`} count={history.length}>
+                            <TicketHistory entries={history} timezone={event.timezone}/>
+                        </SideDrawerSection>
+                    )}
                 </>
             )}
 
             {attendeeActionModals}
 
-            {showOrder && (
-                <ManageOrderModal orderId={attendee.order_id} onClose={() => setShowOrder(false)}/>
+            {shownOrderId && (
+                <ManageOrderModal orderId={shownOrderId} onClose={() => setShownOrderId(undefined)}/>
             )}
         </SideDrawer>
     );

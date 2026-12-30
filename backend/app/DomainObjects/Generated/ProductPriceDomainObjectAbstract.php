@@ -25,6 +25,7 @@ abstract class ProductPriceDomainObjectAbstract extends \HiEvents\DomainObjects\
     final public const IS_HIDDEN_WITHOUT_PROMO_CODE = 'is_hidden_without_promo_code';
     final public const ORDER = 'order';
     final public const QUANTITY_AVAILABLE = 'quantity_available';
+    final public const QUANTITY_APPLIES_TO = 'quantity_applies_to';
 
     protected int $id;
     protected int $product_id;
@@ -41,6 +42,7 @@ abstract class ProductPriceDomainObjectAbstract extends \HiEvents\DomainObjects\
     protected ?bool $is_hidden_without_promo_code = false;
     protected int $order = 1;
     protected ?int $quantity_available = null;
+    protected string $quantity_applies_to = 'OCCURRENCE';
 
     public function toArray(): array
     {
@@ -60,6 +62,7 @@ abstract class ProductPriceDomainObjectAbstract extends \HiEvents\DomainObjects\
                     'is_hidden_without_promo_code' => $this->is_hidden_without_promo_code ?? null,
                     'order' => $this->order ?? null,
                     'quantity_available' => $this->quantity_available ?? null,
+                    'quantity_applies_to' => $this->quantity_applies_to ?? null,
                 ];
     }
 
@@ -226,5 +229,16 @@ abstract class ProductPriceDomainObjectAbstract extends \HiEvents\DomainObjects\
     public function getQuantityAvailable(): ?int
     {
         return $this->quantity_available;
+    }
+
+    public function setQuantityAppliesTo(string $quantity_applies_to): self
+    {
+        $this->quantity_applies_to = $quantity_applies_to;
+        return $this;
+    }
+
+    public function getQuantityAppliesTo(): string
+    {
+        return $this->quantity_applies_to;
     }
 }

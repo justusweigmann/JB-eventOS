@@ -8,12 +8,13 @@ use Illuminate\Support\Carbon;
 
 class PromoCodesReport extends AbstractReportService
 {
-    protected function getSqlQuery(Carbon $startDate, Carbon $endDate): string
+    protected function getSqlQuery(Carbon $startDate, Carbon $endDate, ?int $occurrenceId = null): string
     {
-        $startDateString = $startDate->format('Y-m-d H:i:s');
-        $endDateString = $endDate->format('Y-m-d H:i:s');
         $reservedString = OrderStatus::RESERVED->name;
         $completedStatus = OrderStatus::COMPLETED->name;
+        $occurrenceFilter = $occurrenceId !== null
+            ? 'AND oi.event_occurrence_id = :occurrence_id'
+            : '';
 
         $translatedStringMap = [
             'Expired' => __('Expired'),
@@ -28,8 +29,8 @@ class PromoCodesReport extends AbstractReportService
                         o.id as order_id,
                         o.promo_code_id,
                         o.promo_code,
-                        SUM(oi.price * oi.quantity) as original_total,
-                        SUM(oi.price_before_discount * oi.quantity) as discounted_total,
+                        SUM(COALESCE(oi.price_before_discount, oi.price) * oi.quantity) as original_total,
+                        SUM(oi.price * oi.quantity) as discounted_total,
                         o.total_gross,
                         o.email,
                         o.created_at
@@ -39,8 +40,9 @@ class PromoCodesReport extends AbstractReportService
                         o.deleted_at IS NULL
                       AND o.status IN ('$completedStatus')
                       AND o.event_id = :event_id
-                      AND o.created_at >= '$startDateString'
-                      AND o.created_at <= '$endDateString'
+                      AND o.created_at >= :start_at
+                      AND o.created_at <= :end_at
+                      $occurrenceFilter
 
                     GROUP BY
                         o.id,
@@ -108,5 +110,10 @@ class PromoCodesReport extends AbstractReportService
             total_gross_sales DESC,
             promo_code;
         SQL;
+    }
+
+    protected function getAdditionalBindings(Carbon $startDate, Carbon $endDate): array
+    {
+        return $this->utcRangeBindings($startDate, $endDate);
     }
 }

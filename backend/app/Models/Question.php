@@ -14,8 +14,8 @@ class Question extends BaseModel
     {
         return [
             QuestionDomainObjectAbstract::OPTIONS => 'array',
-            QuestionDomainObjectAbstract::CONDITIONS => 'array',
-            QuestionDomainObjectAbstract::VALIDATION_RULES => 'array',
+            QuestionDomainObjectAbstract::CONDITION_VALUES => 'array',
+            QuestionDomainObjectAbstract::DISQUALIFYING_OPTIONS => 'array',
         ];
     }
 

@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\Access\Authorizable;
 use Illuminate\Notifications\Notifiable;
 use Lab404\Impersonate\Models\Impersonate;
+use Laravel\Sanctum\HasApiTokens;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 use RuntimeException;
 
@@ -29,22 +30,18 @@ use RuntimeException;
  */
 class User extends BaseModel implements AuthenticatableContract, AuthorizableContract, CanResetPasswordContract, JWTSubject
 {
-    use SoftDeletes;
-    use Notifiable;
     use Authenticatable;
     use Authorizable;
     use CanResetPassword;
-    use MustVerifyEmail;
+    use HasApiTokens;
     use HasFactory;
     use Impersonate;
+    use MustVerifyEmail;
+    use Notifiable;
+    use SoftDeletes;
 
     /** @var array */
     protected $guarded = [];
-
-    protected $casts = [
-        'mfa_enabled' => 'boolean',
-        'passkey_enabled' => 'boolean',
-    ];
 
     protected static ?int $currentAccountId;
 
@@ -79,6 +76,11 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
             ->withTimestamps();
     }
 
+    public function identities(): HasMany
+    {
+        return $this->hasMany(UserIdentity::class);
+    }
+
     public function currentAccount(): HasOneThrough
     {
         return $this->hasOneThrough(
@@ -106,15 +108,5 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
     public function canBeImpersonated(): bool
     {
         return $this->currentAccountUser->role !== Role::SUPERADMIN->name;
-    }
-
-    public function webAuthnCredentials(): HasMany
-    {
-        return $this->hasMany(WebAuthnCredential::class);
-    }
-
-    public function mfaAuditLogs(): HasMany
-    {
-        return $this->hasMany(MfaAuditLog::class);
     }
 }

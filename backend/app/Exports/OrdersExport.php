@@ -67,7 +67,16 @@ class OrdersExport implements FromCollection, WithHeadings, WithMapping, WithSty
             __('Notes'),
             __('Promo Code'),
             __('Opted In To Marketing'),
-        ], $questionTitles);
+        ], $questionTitles, [
+            __('Sales Channel'),
+            __('Tender'),
+            __('Operator'),
+            __('Amount Tendered'),
+            __('Change Due'),
+            __('Reference'),
+            __('Mobile Number'),
+            __('Opted In To Text Messages'),
+        ]);
     }
 
     /**
@@ -110,8 +119,17 @@ class OrdersExport implements FromCollection, WithHeadings, WithMapping, WithSty
             $order->getBillingAddressString(),
             $order->getNotes(),
             $order->getPromoCode(),
-            $order->getOptedIntoMarketingAt() ? 'Yes' : 'No',
-        ], $answers->toArray());
+            $order->getOptedIntoMarketingAt() ? __('Yes') : __('No'),
+        ], $answers->toArray(), [
+            $order->isBoxOfficeOrder() ? __('Box Office') : __('Online'),
+            $order->getBoxOfficeTender(),
+            $order->getBoxOfficeOperatorName(),
+            $order->getBoxOfficeAmountTendered(),
+            $order->getBoxOfficeChangeDue(),
+            $order->getBoxOfficeReference(),
+            $order->getPhone(),
+            $order->getSmsOptedInAt() ? __('Yes') : __('No'),
+        ]);
     }
 
     public function styles(Worksheet $sheet): array

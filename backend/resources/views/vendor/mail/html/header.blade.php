@@ -1,6 +1,7 @@
 @props(['url'])
 <tr>
     <td class="header">
+@if($url)
         <a href="{{ $url }}" style="display: inline-block;">
             @if (trim($slot) === 'Laravel')
                 <img src="https://laravel.com/img/notification-logo.png" class="logo" alt="Laravel Logo">
@@ -8,5 +9,8 @@
                 {{ $slot }}
             @endif
         </a>
+@else
+        {{ $slot }}
+@endif
     </td>
 </tr>

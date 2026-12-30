@@ -17,7 +17,7 @@ test.describe('message lifecycle', () => {
     await mailpit.waitForMessage(event.attendeeEmail, { subjectContains: subject });
   });
 
-  test('the recipients view of a sent message lists the attendee email', async ({ authedPage, api, account }) => {
+  test('the recipients view of a sent message lists the attendee email and its delivery status', async ({ authedPage, api, account }) => {
     const event = await createEventWithAttendee(api, account.organizerId);
     const subject = uniqueName('Parking info');
 
@@ -25,10 +25,11 @@ test.describe('message lifecycle', () => {
     await messages.goto(event.eventId);
     await messages.sendToAllAttendees(subject, 'Parking is available on Level 2.');
 
-    await expect(messages.listItem(subject).getByText('SENT', { exact: true })).toBeVisible();
+    await expect(messages.listItem(subject).getByText('Sent', { exact: true })).toBeVisible();
     await messages.openSentMessageRecipients();
 
     await expect(authedPage.getByText(event.attendeeEmail)).toBeVisible();
+    await expect(messages.recipientStatus(event.attendeeEmail)).toHaveText('Sent');
   });
 
   test('a scheduled message shows as scheduled and can be cancelled', async ({ authedPage, api, account }) => {
@@ -40,10 +41,10 @@ test.describe('message lifecycle', () => {
     await messages.goto(event.eventId);
     await messages.scheduleToAllAttendees(subject, 'The event starts soon!', scheduledAt);
 
-    await expect(messages.listItem(subject).getByText('SCHEDULED', { exact: true })).toBeVisible();
+    await expect(messages.listItem(subject).getByText('Scheduled', { exact: true })).toBeVisible();
 
     await messages.cancelScheduledMessage();
 
-    await expect(messages.listItem(subject).getByText('CANCELLED', { exact: true })).toBeVisible();
+    await expect(messages.listItem(subject).getByText('Cancelled', { exact: true })).toBeVisible();
   });
 });

@@ -2,17 +2,26 @@
 
 namespace HiEvents\Repository\Interfaces;
 
+use Carbon\CarbonInterface;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
-use Illuminate\Support\Collection;
+use HiEvents\Http\DTO\QueryParamsDTO;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * @extends RepositoryInterface<EventOccurrenceDomainObject>
  */
 interface EventOccurrenceRepositoryInterface extends RepositoryInterface
 {
-    public function findByEventId(int $eventId, ?string $status = null): Collection;
+    public function findByEventId(int $eventId, QueryParamsDTO $params): LengthAwarePaginator;
 
-    public function findUpcomingByEventId(int $eventId, int $limit = 50): Collection;
+    public function findByIdLocked(int $id): ?EventOccurrenceDomainObject;
 
-    public function incrementTicketsSold(int $occurrenceId, int $quantity = 1): void;
+    /**
+     * @return int[] ids of the event's dates that are not cancelled and end after $endedAfter (default now)
+     */
+    public function findUpcomingIdsForEvent(int $eventId, ?CarbonInterface $endedAfter = null): array;
+
+    public function findNextUnfinishedForEvent(int $eventId): ?EventOccurrenceDomainObject;
+
+    public function hasUpcomingAtCapacityRatio(int $eventId, float $ratio): bool;
 }

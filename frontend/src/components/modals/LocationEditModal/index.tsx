@@ -2,11 +2,11 @@ import {t} from "@lingui/macro";
 import {Select, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {useState} from "react";
-import {Modal} from "../../common/Modal";
+import {Modal, ModalFooter} from "../../common/Modal";
 import {Button} from "../../common/Button";
 import {InputGroup} from "../../common/InputGroup";
 import {AddressAutocomplete} from "../../common/AddressAutocomplete";
-import countries from "../../../../data/countries.json";
+import {getCountryOptions} from "../../../utilites/localizedNames.ts";
 import {GeoPlace, IdParam, Location, VenueAddress} from "../../../types.ts";
 import {useCreateLocation} from "../../../mutations/useCreateLocation.ts";
 import {useUpdateLocation} from "../../../mutations/useUpdateLocation.ts";
@@ -152,15 +152,18 @@ export const LocationEditModal = ({onClose, organizerId, location}: LocationEdit
                     <TextInput {...form.getInputProps("structured_address.zip_or_postal_code")} label={t`Zip or Postal Code`}/>
                     <Select
                         searchable
-                        data={countries}
+                        data={getCountryOptions()}
                         {...form.getInputProps("structured_address.country")}
                         label={t`Country`}
                         placeholder={t`United States`}
                     />
                 </InputGroup>
-                <Button type="submit" fullWidth mt="xl" loading={isPending}>
-                    {isEditing ? t`Save Changes` : t`Add Location`}
-                </Button>
+                <ModalFooter>
+                    <Button variant="default" onClick={onClose}>{t`Cancel`}</Button>
+                    <Button type="submit" loading={isPending}>
+                        {isEditing ? t`Save Changes` : t`Add Location`}
+                    </Button>
+                </ModalFooter>
             </form>
         </Modal>
     );

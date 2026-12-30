@@ -6,6 +6,7 @@ use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\Waitlist\CreateWaitlistEntryRequest;
 use HiEvents\Http\ResponseCodes;
+use HiEvents\Locale;
 use HiEvents\Resources\Waitlist\WaitlistEntryResource;
 use HiEvents\Services\Application\Handlers\Waitlist\CreateWaitlistEntryHandler;
 use HiEvents\Services\Application\Handlers\Waitlist\DTO\CreateWaitlistEntryDTO;
@@ -16,12 +17,12 @@ class CreateWaitlistEntryActionPublic extends BaseAction
 {
     public function __construct(
         private readonly CreateWaitlistEntryHandler $handler,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(CreateWaitlistEntryRequest $request, int $eventId): JsonResponse
     {
+        $locale = $request->input('locale', 'en');
+
         try {
             $entry = $this->handler->handle(new CreateWaitlistEntryDTO(
                 event_id: $eventId,
@@ -29,7 +30,9 @@ class CreateWaitlistEntryActionPublic extends BaseAction
                 email: $request->validated('email'),
                 first_name: $request->validated('first_name'),
                 last_name: $request->validated('last_name'),
-                locale: $request->input('locale', 'en'),
+                locale: Locale::tryFrom((string) $locale)?->value ?? Locale::EN->value,
+                event_occurrence_id: $request->validated('event_occurrence_id'),
+                promo_code: $request->validated('promo_code'),
             ));
         } catch (ResourceConflictException $e) {
             return $this->errorResponse(

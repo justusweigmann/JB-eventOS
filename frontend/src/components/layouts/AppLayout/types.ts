@@ -11,6 +11,8 @@ export interface NavItem {
     onClick?: () => void;
     showWhen?: () => boolean | undefined;
     loading?: boolean;
+    testId?: string;
+    children?: NavItem[];
 }
 
 export interface BreadcrumbItem {
@@ -19,7 +21,7 @@ export interface BreadcrumbItem {
 }
 
 export interface StatusToggleConfig {
-    status: 'DRAFT' | 'LIVE';
+    status: 'DRAFT' | 'LIVE' | 'PENDING_MANUAL_REVIEW';
     onToggle: () => void;
     statusMessages?: {
         draft?: string;

@@ -1,6 +1,8 @@
 import {useState} from 'react';
-import {ActionIcon, Alert, Badge, Button, Group, LoadingOverlay, Modal, Paper, Stack, Text} from '@mantine/core';
-import {IconAlertCircle, IconEdit, IconInfoCircle, IconMail, IconPlus, IconTrash} from '@tabler/icons-react';
+import {CreateButton} from "../CreateButton";
+import {ActionIcon, Badge, Button, Group, LoadingOverlay, Modal, Stack, Text} from '@mantine/core';
+import {IconBrandStripe, IconEdit, IconMail, IconPlus, IconTrash} from '@tabler/icons-react';
+import {Callout} from '../Callout';
 import {t, Trans} from '@lingui/macro';
 import {useDisclosure} from '@mantine/hooks';
 import {EmailTemplateEditor} from '../EmailTemplateEditor';
@@ -11,25 +13,25 @@ import {
     CreateEmailTemplateRequest,
     EmailTemplate,
     EmailTemplateType,
+    EventType,
     UpdateEmailTemplateRequest,
     DefaultEmailTemplate
 } from '../../../types';
-import {Card} from '../Card';
-import {HeadingWithDescription} from '../Card/CardHeading';
+import {SettingsBlock, SettingsSection} from '../SettingsPage';
+import classes from './EmailTemplateSettings.module.scss';
 import {useGetAccount} from '../../../queries/useGetAccount';
-import {StripeConnectButton} from '../StripeConnectButton';
+import {NavLink} from 'react-router';
+import {useGetEvent} from '../../../queries/useGetEvent';
 
 interface EmailTemplateSettingsBaseProps {
-    // Context 
     contextId: string | number;
     contextType: 'event' | 'organizer';
+    sectionTitle?: string;
     
-    // Data
     templates: EmailTemplate[];
     defaultTemplates?: Record<EmailTemplateType, DefaultEmailTemplate>;
     isLoading: boolean;
     
-    // Mutations
     createMutation: {
         mutate: (params: any, options?: any) => void;
         isPending: boolean;
@@ -48,16 +50,17 @@ interface EmailTemplateSettingsBaseProps {
         data?: any;
     };
     
-    // Callbacks
     onCreateTemplate?: (type: EmailTemplateType) => void;
     onSaveSuccess?: () => void;
     onDeleteSuccess?: () => void;
     onError?: (error: any, message: string) => void;
+    eventType?: EventType;
 }
 
 export const EmailTemplateSettingsBase = ({
     contextId,
     contextType,
+    sectionTitle,
     templates,
     defaultTemplates,
     isLoading,
@@ -68,20 +71,25 @@ export const EmailTemplateSettingsBase = ({
     onCreateTemplate,
     onSaveSuccess,
     onDeleteSuccess,
-    onError
+    onError,
+    eventType
 }: EmailTemplateSettingsBaseProps) => {
     const [editorOpened, {open: openEditor, close: closeEditor}] = useDisclosure(false);
     const [editingTemplate, setEditingTemplate] = useState<EmailTemplate | null>(null);
     const [editingType, setEditingType] = useState<EmailTemplateType>('order_confirmation');
     const handleFormError = useFormErrorResponseHandler();
     const {data: account, isFetched: isAccountFetched} = useGetAccount();
+    const eventQuery = useGetEvent(contextType === 'event' ? contextId : undefined);
+    const stripeOrganizerId = contextType === 'organizer'
+        ? contextId
+        : eventQuery.data?.organizer_id;
     const isAccountVerified = isAccountFetched && account?.is_account_email_confirmed;
     const accountRequiresManualVerification = isAccountFetched && account?.requires_manual_verification;
     const isModifyDisabled = !isAccountVerified || accountRequiresManualVerification;
 
     const orderConfirmationTemplate = templates.find(t => t.template_type === 'order_confirmation');
     const attendeeTicketTemplate = templates.find(t => t.template_type === 'attendee_ticket');
-    const orderFailedTemplate = templates.find(t => t.template_type === 'order_failed');
+    const occurrenceCancellationTemplate = templates.find(t => t.template_type === 'occurrence_cancellation');
 
     const handleCreateTemplate = (type: EmailTemplateType) => {
         setEditingTemplate(null);
@@ -139,13 +147,10 @@ export const EmailTemplateSettingsBase = ({
                     if (error.response?.data?.errors && editorForm) {
                         const errors = error.response.data.errors;
                         
-                        // Check if body field has syntax error
                         if (errors.body) {
-                            // Set form error for the body field and show specific message
                             editorForm.setFieldError('body', t`Invalid Liquid syntax. Please correct it and try again.`);
                             showError(t`The template body contains invalid Liquid syntax. Please correct it and try again.`);
                         } else {
-                            // Handle other field errors normally
                             handleFormError(editorForm, error, t`Failed to save template`);
                         }
                     } else {
@@ -170,13 +175,10 @@ export const EmailTemplateSettingsBase = ({
                     if (error.response?.data?.errors && editorForm) {
                         const errors = error.response.data.errors;
                         
-                        // Check if body field has syntax error
                         if (errors.body) {
-                            // Set form error for the body field and show specific message
                             editorForm.setFieldError('body', t`Invalid Liquid syntax. Please correct it and try again.`);
                             showError(t`The template body contains invalid Liquid syntax. Please correct it and try again.`);
                         } else {
-                            // Handle other field errors normally
                             handleFormError(editorForm, error, t`Failed to save template`);
                         }
                     } else {
@@ -200,13 +202,13 @@ export const EmailTemplateSettingsBase = ({
     const templateTypeLabels: Record<EmailTemplateType, string> = {
         'order_confirmation': t`Order Confirmation`,
         'attendee_ticket': t`Attendee Ticket`,
-        'order_failed': t`Order Failed`,
+        'occurrence_cancellation': t`Date Cancellation`,
     };
 
     const templateDescriptions: Record<EmailTemplateType, string> = {
         'order_confirmation': t`Sent to customers when they place an order`,
         'attendee_ticket': t`Sent to each attendee with their ticket details`,
-        'order_failed': t`Sent to the customer when their order is not successful`,
+        'occurrence_cancellation': t`Sent to attendees when a scheduled date is cancelled`,
     };
 
     const getTemplateStatusBadge = (template?: EmailTemplate) => {
@@ -239,20 +241,20 @@ export const EmailTemplateSettingsBase = ({
         label: string;
         description: string;
     }) => (
-        <Paper p="md" withBorder>
-            <Group justify="space-between" align="flex-start">
-                <div style={{flex: 1}}>
-                    <Group gap="xs" mb="xs">
+        <SettingsBlock>
+            <Group justify="space-between" align="flex-start" data-testid="email-template-card">
+                <div className={classes.templateText}>
+                    <Group gap="xs" mb={4}>
                         <IconMail size={16}/>
-                        <Text fw={600}>{label}</Text>
+                        <Text size="sm" fw={600}>{label}</Text>
                         {getTemplateStatusBadge(template)}
                     </Group>
-                    <Text size="sm" c="dimmed" mb="md">
+                    <Text size="sm" c="dimmed">
                         {description}
                     </Text>
 
                     {template && (
-                        <Stack gap="xs">
+                        <Stack gap="xs" mt="sm">
                             <div>
                                 <Text size="sm" fw={500}>
                                     <Trans>Subject:</Trans>
@@ -295,26 +297,20 @@ export const EmailTemplateSettingsBase = ({
                             </ActionIcon>
                         </>
                     ) : (
-                        <Button
+                        <CreateButton
                             size="xs"
                             leftSection={<IconPlus size={16}/>}
+                            data-testid="email-template-create-button"
                             onClick={() => handleCreateTemplate(type)}
                             disabled={isModifyDisabled}
                         >
                             <Trans>Create Custom Template</Trans>
-                        </Button>
+                        </CreateButton>
                     )}
                 </Group>
             </Group>
-        </Paper>
+        </SettingsBlock>
     );
-
-    const getHeadingDescription = () => {
-        if (contextType === 'event') {
-            return t`Create custom email templates for this event that override the organizer defaults`;
-        }
-        return t`Customize the emails sent to your customers using Liquid templating. These templates will be used as defaults for all events in your organization.`;
-    };
 
     const getAlertMessage = () => {
         if (contextType === 'event') {
@@ -334,41 +330,41 @@ export const EmailTemplateSettingsBase = ({
     };
 
     return (
-        <Card>
-            <HeadingWithDescription
-                heading={t`Email Templates`}
-                description={getHeadingDescription()}
-            />
+        <>
+            <SettingsSection title={sectionTitle}>
+                <div className={classes.templates}>
+                    <LoadingOverlay visible={isLoading}/>
 
-            {(!isAccountVerified && isAccountFetched) && (
-                <Alert icon={<IconAlertCircle size={16}/>} variant="light" mb="lg" color="orange">
-                    <Text size="sm">
-                        {t`You need to verify your account email before you can modify email templates.`}
-                    </Text>
-                </Alert>
-            )}
+                    <SettingsBlock>
+                        {(!isAccountVerified && isAccountFetched) && (
+                            <Callout variant="tip">
+                                {t`You need to verify your account email before you can modify email templates.`}
+                            </Callout>
+                        )}
 
-            {accountRequiresManualVerification && (
-                <Alert icon={<IconAlertCircle size={16}/>} variant="light" mb="lg" color="orange" title={t`Connect Stripe to enable email template editing`}>
-                    <Text size="sm">
-                        {t`Due to the high risk of spam, you must connect a Stripe account before you can modify email templates. This is to ensure that all event organizers are verified and accountable.`}
-                    </Text>
-                    <div style={{marginTop: '0.75rem'}}>
-                        <StripeConnectButton/>
-                    </div>
-                </Alert>
-            )}
+                        {accountRequiresManualVerification && (
+                            <Callout variant="tip" title={t`Connect Stripe to enable email template editing`}>
+                                {t`Due to the high risk of spam, you must connect a Stripe account before you can modify email templates. This is to ensure that all event organizers are verified and accountable.`}
+                                {stripeOrganizerId && (
+                                    <div className={classes.calloutAction}>
+                                        <Button
+                                            component={NavLink}
+                                            to={`/manage/organizer/${stripeOrganizerId}/settings/payouts`}
+                                            leftSection={<IconBrandStripe size={16}/>}
+                                            variant="light"
+                                        >
+                                            {t`Connect Stripe`}
+                                        </Button>
+                                    </div>
+                                )}
+                            </Callout>
+                        )}
 
-            <Alert icon={<IconInfoCircle size={16}/>} variant="light" mb="lg">
-                <Text size="sm">
-                    {getAlertMessage()}
-                </Text>
-            </Alert>
+                        <Callout variant="info" className={classes.lastCallout}>
+                            {getAlertMessage()}
+                        </Callout>
+                    </SettingsBlock>
 
-            <div style={{position: 'relative'}}>
-                <LoadingOverlay visible={isLoading}/>
-
-                <Stack gap="md">
                     <TemplateCard
                         type="order_confirmation"
                         template={orderConfirmationTemplate}
@@ -383,14 +379,16 @@ export const EmailTemplateSettingsBase = ({
                         description={templateDescriptions.attendee_ticket}
                     />
 
-                    <TemplateCard
-                        type="order_failed"
-                        template={orderFailedTemplate}
-                        label={templateTypeLabels.order_failed}
-                        description={templateDescriptions.order_failed}
-                    />
-                </Stack>
-            </div>
+                    {(contextType === 'organizer' || eventType === EventType.RECURRING) && (
+                        <TemplateCard
+                            type="occurrence_cancellation"
+                            template={occurrenceCancellationTemplate}
+                            label={templateTypeLabels.occurrence_cancellation}
+                            description={templateDescriptions.occurrence_cancellation}
+                        />
+                    )}
+                </div>
+            </SettingsSection>
 
             <Modal
                 opened={editorOpened}
@@ -411,6 +409,6 @@ export const EmailTemplateSettingsBase = ({
                     previewData={previewMutation.data}
                 />
             </Modal>
-        </Card>
+        </>
     );
 };

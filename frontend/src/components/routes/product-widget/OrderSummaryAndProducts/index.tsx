@@ -8,25 +8,28 @@ import {
     IconCash,
     IconCheck,
     IconClock,
+    IconDeviceMobile,
     IconEdit,
+    IconArrowsExchange,
     IconExternalLink,
     IconId,
     IconMail,
     IconMapPin,
     IconMenuOrder,
     IconPrinter,
+    IconReceiptRefund,
     IconSend,
     IconTicket,
-    IconUser,
-    IconX,
+    IconUser
 } from "@tabler/icons-react";
 import {useEffect, useState} from "react";
 import {useQueryClient} from "@tanstack/react-query";
 
 import {useGetOrderPublic, GET_ORDER_PUBLIC_QUERY_KEY} from "../../../../queries/useGetOrderPublic.ts";
 import {eventCheckoutPath} from "../../../../utilites/urlHelper.ts";
-import {dateToBrowserTz} from "../../../../utilites/dates.ts";
+import {dateToBrowserTz, prettyDate} from "../../../../utilites/dates.ts";
 import {formatAddress} from "../../../../utilites/addressUtilities.ts";
+import {getEventLocationDisplay, resolveEventLocation} from "../../../../utilites/effectiveLocation.ts";
 import {getAttendeeProductTitle} from "../../../../utilites/products.ts";
 import {showSuccess, showError} from "../../../../utilites/notifications.tsx";
 
@@ -39,18 +42,36 @@ import {OnlineEventDetails} from "../../../common/OnlineEventDetails";
 import {AddToCalendarCTA} from "../../../common/AddToCalendarCTA";
 import {InlineOrderSummary} from "../../../common/InlineOrderSummary";
 import {CheckoutContent} from "../../../layouts/Checkout/CheckoutContent";
+import {CheckoutStepTitle} from "../../../layouts/Checkout/CheckoutStepTitle";
 import {EditAttendeeModal} from "./EditAttendeeModal";
+import {useTicketTransferActions} from "../../../../hooks/useTicketTransferActions.tsx";
+import {TicketTransferPending} from "../../../common/TicketTransfer/TicketTransferPending.tsx";
+import {useTicketResaleActions} from "../../../../hooks/useTicketResaleActions.tsx";
+import {TicketResaleListed} from "../../../common/TicketResale/TicketResaleListed.tsx";
+import {useSelfServiceVerification} from "../../../../hooks/useSelfServiceVerification.tsx";
+import {clearSelfServiceSession, getSelfServiceToken} from "../../../../utilites/selfServiceSession.ts";
+import {ChangeSeatButton} from "../../../../ee/seating/components/ChangeSeatButton";
+import {canAttendeeChangeSeat} from "../../../../ee/seating/components/ChangeSeatButton/canAttendeeChangeSeat.ts";
 import {EditOrderModal} from "./EditOrderModal";
 
 import {useEditAttendeePublic} from "../../../../mutations/useEditAttendeePublic";
 import {useEditOrderPublic} from "../../../../mutations/useEditOrderPublic";
 import {useResendAttendeeTicketPublic} from "../../../../mutations/useResendAttendeeTicketPublic";
 import {useResendOrderConfirmationPublic} from "../../../../mutations/useResendOrderConfirmationPublic";
-import {useCancelOrderPublic} from "../../../../mutations/useCancelOrderPublic";
 
-import {Attendee, Event, Order, Product} from "../../../../types.ts";
+import {Attendee, Event, IdParam, LocationType, Order, Product, TransferredTicket} from "../../../../types.ts";
 import classes from './OrderSummaryAndProducts.module.scss';
 import {clearWaitlistJoinedForEvent} from "../../../../hooks/useWaitlistJoined.ts";
+import {UserGeneratedContent} from "../../../common/UserGeneratedContent";
+import {formatPhoneNumber} from "../../../../utilites/phoneNumber.ts";
+import {OfflinePaymentDetails} from "../../../common/OfflinePaymentDetails";
+import {formatCurrency, plainAmount} from "../../../../utilites/currency.ts";
+import {ReportOfflinePayment} from "./ReportOfflinePayment";
+import {
+    SharePaymentDetailsEntryPoint,
+    SharePaymentDetailsModal,
+    usePaymentLinkModal,
+} from "../Payment/PaymentLink";
 
 const PaymentStatus = ({order}: { order: Order }) => {
     const paymentStatuses: Record<string, string> = {
@@ -78,68 +99,162 @@ const RefundStatusType = ({order}: { order: Order }) => {
 const GuestListItem = ({
     attendee,
     event,
+    orderShortId,
+    canChangeSeat,
     allowSelfEdit,
     onEditClick,
     onResendClick,
+    onTransferClick,
+    onCancelTransferClick,
+    onSellClick,
+    onWithdrawListingClick,
 }: {
     attendee: Attendee;
     event: Event;
+    orderShortId: string;
+    canChangeSeat: boolean;
     allowSelfEdit: boolean;
     onEditClick: () => void;
     onResendClick: () => void;
+    onTransferClick: () => void;
+    onCancelTransferClick: () => void;
+    onSellClick: () => void;
+    onWithdrawListingClick: () => void;
 }) => {
     const productTitle = getAttendeeProductTitle(attendee, attendee.product as Product);
-    const isCancelled = attendee.status === 'CANCELLED';
+    const isListedForResale = attendee.resale?.status === 'LISTED';
+    const isResold = attendee.resale?.status === 'SOLD';
+    const isCancelled = attendee.status === 'CANCELLED' && !isResold;
 
     return (
-        <div className={`${classes.guestItem} ${isCancelled ? classes.guestItemCancelled : ''}`}>
+        <div
+            className={`${classes.guestItem} ${isCancelled || isResold ? classes.guestItemCancelled : ''}`}
+            data-testid="order-guest"
+        >
             <div className={classes.guestInfo}>
                 <div className={classes.guestName}>
-                    {attendee.first_name} {attendee.last_name}
+                    <span className={classes.guestNameText}>{attendee.first_name} {attendee.last_name}</span>
                     {isCancelled && <span className={classes.cancelledBadge}>{t`Cancelled`}</span>}
+                    {isListedForResale && <span className={classes.listedBadge}>{t`Listed for resale`}</span>}
+                    {isResold && <span className={classes.transferredBadge}>{t`Resold`}</span>}
                 </div>
                 <div className={classes.guestDetails}>
-                    <span className={classes.guestEmail}>{attendee.email}</span>
-                    <span className={classes.guestProduct}>{productTitle}</span>
+                    {attendee.email ? <span className={classes.guestEmail}>{attendee.email}</span> : null}
+                    <span className={classes.guestProduct}>
+                        {[productTitle, attendee.seat_label].filter(Boolean).join(' · ')}
+                    </span>
                 </div>
-            </div>
-            <div className={classes.guestActions}>
-                <Tooltip label={t`View Ticket`}>
-                    <ActionIcon
-                        variant="subtle"
-                        onClick={() => window?.open(`/product/${event.id}/${attendee.short_id}`, '_blank')}
-                    >
-                        <IconExternalLink size={18}/>
-                    </ActionIcon>
-                </Tooltip>
-                <Tooltip label={t`Print Ticket`}>
-                    <ActionIcon
-                        variant="subtle"
-                        onClick={() => window?.open(`/product/${event.id}/${attendee.short_id}/print`, '_blank')}
-                    >
-                        <IconPrinter size={18}/>
-                    </ActionIcon>
-                </Tooltip>
-                {allowSelfEdit && !isCancelled && (
-                    <>
-                        <Tooltip label={t`Edit Attendee`}>
-                            <ActionIcon
-                                variant="subtle"
-                                onClick={onEditClick}
-                            >
-                                <IconEdit size={18}/>
-                            </ActionIcon>
-                        </Tooltip>
-                        <Tooltip label={t`Resend Ticket`}>
-                            <ActionIcon
-                                variant="subtle"
-                                onClick={onResendClick}
-                            >
-                                <IconSend size={18}/>
-                            </ActionIcon>
-                        </Tooltip>
-                    </>
+                {attendee.transfer?.pending && (
+                    <TicketTransferPending
+                        pending={attendee.transfer.pending}
+                        timezone={event.timezone}
+                        onCancel={onCancelTransferClick}
+                    />
                 )}
+                {isListedForResale && attendee.resale && (
+                    <TicketResaleListed
+                        resale={attendee.resale}
+                        timezone={event.timezone}
+                        onWithdraw={onWithdrawListingClick}
+                    />
+                )}
+                {isResold && (
+                    <div className={classes.guestNotice}>
+                        {t`Your refund is on its way to the card you paid with.`}
+                    </div>
+                )}
+            </div>
+            {!isListedForResale && !isResold && (
+                <div className={classes.guestActions}>
+                    <Tooltip label={t`View Ticket`}>
+                        <ActionIcon
+                            variant="subtle"
+                            aria-label={t`View Ticket`}
+                            onClick={() => window?.open(`/product/${event.id}/${attendee.short_id}`, '_blank')}
+                        >
+                            <IconExternalLink size={18}/>
+                        </ActionIcon>
+                    </Tooltip>
+                    <Tooltip label={t`Print Ticket`}>
+                        <ActionIcon
+                            variant="subtle"
+                            aria-label={t`Print Ticket`}
+                            onClick={() => window?.open(`/product/${event.id}/${attendee.short_id}/print`, '_blank')}
+                        >
+                            <IconPrinter size={18}/>
+                        </ActionIcon>
+                    </Tooltip>
+                    {canChangeSeat && (
+                        <ChangeSeatButton eventId={event.id as IdParam} orderShortId={orderShortId} attendee={attendee}/>
+                    )}
+                    {attendee.transfer?.can_start && (
+                        <Tooltip label={t`Transfer Ticket`}>
+                            <ActionIcon
+                                variant="subtle"
+                                aria-label={t`Transfer Ticket`}
+                                data-testid="ticket-transfer-button"
+                                onClick={onTransferClick}
+                            >
+                                <IconArrowsExchange size={18}/>
+                            </ActionIcon>
+                        </Tooltip>
+                    )}
+                    {attendee.resale?.can_list && (
+                        <Tooltip label={t`Sell this ticket`}>
+                            <ActionIcon
+                                variant="subtle"
+                                aria-label={t`Sell this ticket`}
+                                data-testid="ticket-resale-button"
+                                onClick={onSellClick}
+                            >
+                                <IconReceiptRefund size={18}/>
+                            </ActionIcon>
+                        </Tooltip>
+                    )}
+                    {allowSelfEdit && !isCancelled && (
+                        <>
+                            <Tooltip label={t`Edit Attendee`}>
+                                <ActionIcon
+                                    variant="subtle"
+                                    data-testid="attendee-edit-button"
+                                    onClick={onEditClick}
+                                >
+                                    <IconEdit size={18}/>
+                                </ActionIcon>
+                            </Tooltip>
+                            {attendee.email ? (
+                                <Tooltip label={t`Resend Ticket`}>
+                                    <ActionIcon
+                                        variant="subtle"
+                                        data-testid="resend-ticket-button"
+                                        onClick={onResendClick}
+                                    >
+                                        <IconSend size={18}/>
+                                    </ActionIcon>
+                                </Tooltip>
+                            ) : null}
+                        </>
+                    )}
+                </div>
+            )}
+        </div>
+    );
+};
+
+const TransferredTicketItem = ({ticket, timezone}: { ticket: TransferredTicket; timezone: string }) => {
+    const recipient = ticket.recipient_email;
+    const transferredOn = prettyDate(ticket.transferred_at, timezone);
+
+    return (
+        <div className={`${classes.guestItem} ${classes.guestItemCancelled}`} data-testid="transferred-ticket">
+            <div className={classes.guestInfo}>
+                <div className={classes.guestName}>
+                    {ticket.product_title ?? t`Ticket`}
+                    <span className={classes.transferredBadge}>{t`Transferred`}</span>
+                </div>
+                <div className={classes.guestDetails}>
+                    <span>{t`Now held by ${recipient} since ${transferredOn}. It is no longer part of your order.`}</span>
+                </div>
             </div>
         </div>
     );
@@ -157,17 +272,22 @@ const DetailItem = ({icon: Icon, label, value}: { icon: any, label: string, valu
     </div>
 );
 
-const WelcomeHeader = ({order, event, allowSelfEdit}: { order: Order; event: Event; allowSelfEdit: boolean }) => {
+const WelcomeHeader = ({order, event, allowSelfEdit, isPayer}: {
+    order: Order;
+    event: Event;
+    allowSelfEdit: boolean;
+    isPayer: boolean;
+}) => {
     const isCompleted = order.status === 'COMPLETED';
     const isAwaitingPayment = order.status === 'AWAITING_OFFLINE_PAYMENT';
     const isCancelled = order.status === 'CANCELLED';
+    const registrantName = order.first_name || order.email;
 
     const message = {
-        'COMPLETED': t`You're going to ${event.title}!`,
+        'COMPLETED': isPayer ? t`Payment complete` : t`You're going to ${event.title}!`,
         'CANCELLED': t`Your order has been cancelled`,
         'RESERVED': null,
-        'AWAITING_OFFLINE_PAYMENT': t`Your order is awaiting payment`,
-        'AWAITING_APPROVAL': t`Your order is awaiting approval`,
+        'AWAITING_OFFLINE_PAYMENT': isPayer ? t`Order placed, payment pending` : t`Your order is awaiting payment`,
         'ABANDONED': null,
     }[order.status];
 
@@ -194,17 +314,32 @@ const WelcomeHeader = ({order, event, allowSelfEdit}: { order: Order; event: Eve
                 </div>
             )}
             <div className={classes.welcomeMessage}>{message}</div>
-            {isCompleted && (
+            {isPayer && isCompleted && (
+                <div className={classes.confirmationText}>
+                    {t`Thank you. ${registrantName}'s order is confirmed and their confirmation has been emailed to`} <strong>{order.email}</strong>
+                </div>
+            )}
+            {isPayer && isAwaitingPayment && (
+                <div className={classes.confirmationText}>
+                    {t`Pay using the instructions below. ${registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives.`}
+                </div>
+            )}
+            {!isPayer && isAwaitingPayment && (
+                <div className={classes.confirmationText}>
+                    {t`Your places are reserved. The organizer will confirm your order once your payment arrives.`}
+                </div>
+            )}
+            {!isPayer && isCompleted && order.email && (
                 <div className={classes.confirmationText}>
                     {t`Confirmation sent to`} <strong>{order.email}</strong>
                 </div>
             )}
-            {isCompleted && allowSelfEdit && (
+            {isCompleted && allowSelfEdit && !isPayer && (
                 <div className={classes.selfServiceHint}>
                     {t`Bookmark this page to manage your order anytime.`}
                 </div>
             )}
-            {isCancelled && (
+            {isCancelled && order.email && (
                 <div className={classes.confirmationText}>
                     {t`A cancellation notice has been sent to`} <strong>{order.email}</strong>
                 </div>
@@ -236,7 +371,7 @@ const OrderDetails = ({
                         <span>{order.first_name} {order.last_name}</span>
                         {allowSelfEdit && order.status !== 'CANCELLED' && (
                             <Tooltip label={t`Edit`}>
-                                <ActionIcon size="xs" variant="subtle" onClick={onEditClick}>
+                                <ActionIcon size="xs" variant="subtle" data-testid="order-edit-button" onClick={onEditClick}>
                                     <IconEdit size={14}/>
                                 </ActionIcon>
                             </Tooltip>
@@ -249,22 +384,31 @@ const OrderDetails = ({
                 label={t`Order Reference`}
                 value={order.public_id}
             />
-            <DetailItem
-                icon={IconMail}
-                label={t`Email`}
-                value={
-                    <Group gap="xs" wrap="nowrap">
-                        <span style={{wordBreak: 'break-all'}}>{order.email}</span>
-                        {allowSelfEdit && order.status !== 'CANCELLED' && (
-                            <Tooltip label={t`Resend Confirmation`}>
-                                <ActionIcon size="xs" variant="subtle" onClick={onResendClick}>
-                                    <IconSend size={14}/>
-                                </ActionIcon>
-                            </Tooltip>
-                        )}
-                    </Group>
-                }
-            />
+            {order.email ? (
+                <DetailItem
+                    icon={IconMail}
+                    label={t`Email`}
+                    value={
+                        <Group gap="xs" wrap="nowrap">
+                            <span style={{wordBreak: 'break-all'}}>{order.email}</span>
+                            {allowSelfEdit && order.status !== 'CANCELLED' && (
+                                <Tooltip label={t`Resend Confirmation`}>
+                                    <ActionIcon size="xs" variant="subtle" data-testid="resend-confirmation-button" onClick={onResendClick}>
+                                        <IconSend size={14}/>
+                                    </ActionIcon>
+                                </Tooltip>
+                            )}
+                        </Group>
+                    }
+                />
+            ) : null}
+            {order.phone && (
+                <DetailItem
+                    icon={IconDeviceMobile}
+                    label={t`Mobile Number`}
+                    value={formatPhoneNumber(order.phone)}
+                />
+            )}
             <DetailItem
                 icon={IconCalendar}
                 label={t`Order Date`}
@@ -295,11 +439,22 @@ const OrderDetails = ({
     </Card>
 );
 
-const EventDetails = ({event}: { event: Event }) => {
-    const location = event.settings?.location_details ? formatAddress(event.settings.location_details) : null;
-    const venueDetails = event.settings?.location_details?.venue_name
-        ? `${event.settings.location_details.venue_name}${location ? `, ${location}` : ''}`
-        : location;
+const EventDetails = ({event, order}: { event: Event; order: Order }) => {
+    const orderOccurrence = order.order_items?.[0]?.event_occurrence;
+    const effective = resolveEventLocation(event, orderOccurrence);
+    const isInPerson = effective?.type === LocationType.InPerson;
+    const venueName = isInPerson
+        ? (effective.location?.name || effective.location?.structured_address?.venue_name || null)
+        : null;
+    const formattedAddress = isInPerson && effective.location?.structured_address
+        ? formatAddress(effective.location.structured_address)
+        : '';
+    const venueDetails = isInPerson
+        ? (venueName
+            ? `${venueName}${formattedAddress ? `, ${formattedAddress}` : ''}`
+            : formattedAddress || null)
+        : null;
+    const mapsUrl = getEventLocationDisplay(event, orderOccurrence)?.mapsUrl ?? '';
 
     return (
         <Card>
@@ -307,7 +462,14 @@ const EventDetails = ({event}: { event: Event }) => {
                 <DetailItem
                     icon={IconCalendarEvent}
                     label={t`Event Date`}
-                    value={<EventDateRange event={event}/>}
+                    value={
+                        <>
+                            <EventDateRange event={event} occurrence={orderOccurrence}/>
+                            {orderOccurrence?.label && (
+                                <Text size="xs" c="dimmed" mt={2}>{orderOccurrence.label}</Text>
+                            )}
+                        </>
+                    }
                 />
                 {venueDetails && (
                     <DetailItem
@@ -315,7 +477,7 @@ const EventDetails = ({event}: { event: Event }) => {
                         label={t`Location`}
                         value={(
                             <NavLink
-                                to={event.settings?.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event?.settings?.location_details ? formatAddress(event.settings.location_details) : '')}`}
+                                to={mapsUrl}
                                 target="_blank"
                             >
                                 {venueDetails}
@@ -382,23 +544,34 @@ const PostCheckoutMessage = ({ message }: { message: string }) => (
     <div style={{ marginTop: '20px', marginBottom: '40px' }}>
         <h1 className={classes.heading}>{t`Additional Information`}</h1>
         <Card>
-            <div dangerouslySetInnerHTML={{ __html: message }} />
+            <UserGeneratedContent html={message} />
         </Card>
     </div>
 );
 
-const OfflinePaymentInstructions = ({ event }: { event: Event }) => (
-    <div style={{ marginTop: '20px', marginBottom: '40px' }}>
-        <h2>{t`Payment Instructions`}</h2>
-        <Card>
-            <div
-                dangerouslySetInnerHTML={{
-                    __html: event?.settings?.offline_payment_instructions || "",
-                }}
-            />
-        </Card>
-    </div>
-);
+const OfflinePaymentInstructions = ({event, order, canShare}: { event: Event; order: Order; canShare: boolean }) => {
+    const shareModal = usePaymentLinkModal();
+
+    return (
+        <div style={{marginTop: '20px', marginBottom: '40px'}}>
+            <h2>{t`How to pay`}</h2>
+            <Card>
+                <OfflinePaymentDetails
+                    amount={formatCurrency(order.total_gross, order.currency)}
+                    amountToCopy={plainAmount(order.total_gross, order.currency)}
+                    reference={event?.settings?.offline_payment_order_reference_enabled ? order.public_id : null}
+                />
+                <UserGeneratedContent html={event?.settings?.offline_payment_instructions || ""}/>
+            </Card>
+            {canShare && (
+                <>
+                    <SharePaymentDetailsEntryPoint order={order} event={event} onReady={shareModal.open}/>
+                    <SharePaymentDetailsModal opened={shareModal.opened} onClose={shareModal.close} order={order} event={event}/>
+                </>
+            )}
+        </div>
+    );
+};
 
 export const OrderSummaryAndProducts = () => {
     const {eventId, orderShortId} = useParams();
@@ -411,9 +584,10 @@ export const OrderSummaryAndProducts = () => {
 
     const [editingAttendee, setEditingAttendee] = useState<Attendee | null>(null);
     const [editOrderModalOpened, setEditOrderModalOpened] = useState(false);
+    const isPayer = !!order?.is_payment_link_payer;
 
     useEffect(() => {
-        if (eventId && order && (order.status === 'COMPLETED' || order.status === 'AWAITING_OFFLINE_PAYMENT' || order.status === 'AWAITING_APPROVAL')) {
+        if (eventId && order && (order.status === 'COMPLETED' || order.status === 'AWAITING_OFFLINE_PAYMENT')) {
             clearWaitlistJoinedForEvent(eventId);
         }
     }, [eventId, order?.status]);
@@ -422,13 +596,23 @@ export const OrderSummaryAndProducts = () => {
     const editOrderMutation = useEditOrderPublic();
     const resendAttendeeTicketMutation = useResendAttendeeTicketPublic();
     const resendOrderConfirmationMutation = useResendOrderConfirmationPublic();
-    const cancelOrderMutation = useCancelOrderPublic();
 
-    const allowSelfEdit = event?.settings?.allow_attendee_self_edit ?? false;
-    const canSelfCancel = allowSelfEdit
-        && order.status !== 'CANCELLED'
-        && !!event?.start_date
-        && new Date(event.start_date).getTime() > Date.now();
+    const allowSelfEdit = (event?.settings?.allow_attendee_self_edit ?? false) && !isPayer;
+    const selfServiceLink = {eventId: eventId!, orderShortId: orderShortId!};
+    const {requireVerification, startVerification, verificationModal} = useSelfServiceVerification(selfServiceLink);
+    const {openTransfer, cancelTransfer, transferModals} = useTicketTransferActions(selfServiceLink);
+    const {openSell, withdrawListing, resaleModals} = useTicketResaleActions(selfServiceLink, event?.timezone);
+
+    const retryAfterVerification = (error: any, retry: () => void): boolean => {
+        if (error?.response?.status !== 422 || !error?.response?.data?.errors?.email || !getSelfServiceToken(selfServiceLink)) {
+            return false;
+        }
+
+        clearSelfServiceSession(selfServiceLink);
+        startVerification(retry);
+
+        return true;
+    };
 
     const handleEditAttendee = (attendee: Attendee, data: any) => {
         editAttendeeMutation.mutate(
@@ -448,10 +632,13 @@ export const OrderSummaryAndProducts = () => {
                     }
                 },
                 onError: (error: any) => {
+                    if (retryAfterVerification(error, () => handleEditAttendee(attendee, data))) {
+                        return;
+                    }
                     if (error?.response?.status === 429) {
                         showError(t`Rate limit exceeded. Please try again later.`);
                     } else {
-                        showError(error?.response?.data?.message || t`Failed to update attendee`);
+                        showError(error?.response?.data?.errors?.email?.[0] || error?.response?.data?.message || t`Failed to update attendee`);
                     }
                 },
             }
@@ -483,10 +670,13 @@ export const OrderSummaryAndProducts = () => {
                     }
                 },
                 onError: (error: any) => {
+                    if (retryAfterVerification(error, () => handleEditOrder(data))) {
+                        return;
+                    }
                     if (error?.response?.status === 429) {
                         showError(t`Rate limit exceeded. Please try again later.`);
                     } else {
-                        showError(error?.response?.data?.message || t`Failed to update order`);
+                        showError(error?.response?.data?.errors?.email?.[0] || error?.response?.data?.message || t`Failed to update order`);
                     }
                 },
             }
@@ -542,32 +732,6 @@ export const OrderSummaryAndProducts = () => {
         );
     };
 
-    const handleCancelOrder = () => {
-        if (!window.confirm(t`Are you sure you want to cancel this order? This action cannot be undone.`)) {
-            return;
-        }
-
-        cancelOrderMutation.mutate(
-            {
-                eventId: eventId!,
-                orderShortId: orderShortId!,
-            },
-            {
-                onSuccess: (result) => {
-                    queryClient.invalidateQueries({queryKey: [GET_ORDER_PUBLIC_QUERY_KEY]});
-                    showSuccess(result.message || t`Order cancelled successfully`);
-                },
-                onError: (error: any) => {
-                    if (error?.response?.status === 429) {
-                        showError(t`Rate limit exceeded. Please try again later.`);
-                    } else {
-                        showError(error?.response?.data?.message || t`Failed to cancel order`);
-                    }
-                },
-            }
-        );
-    };
-
     if (isError) {
         return (
             <HomepageInfoMessage
@@ -582,19 +746,26 @@ export const OrderSummaryAndProducts = () => {
         return <LoadingMask/>;
     }
 
-    if (window?.location.search.includes('failed') || order?.payment_status === 'PAYMENT_FAILED') {
+    if ((typeof window !== 'undefined' && window.location.search.includes('failed')) || order?.payment_status === 'PAYMENT_FAILED') {
         navigate(eventCheckoutPath(eventId, orderShortId, 'payment') + '?payment_failed=true');
         return;
     }
 
-    if (order?.status !== 'COMPLETED' && order?.status !== 'CANCELLED' && order?.status !== 'AWAITING_OFFLINE_PAYMENT' && order?.status !== 'AWAITING_APPROVAL') {
+    if (order?.status !== 'COMPLETED' && order?.status !== 'CANCELLED' && order?.status !== 'AWAITING_OFFLINE_PAYMENT') {
         return <OrderStatus order={order}/>;
     }
 
     return (
         <>
             <CheckoutContent>
-                <WelcomeHeader order={order} event={event} allowSelfEdit={allowSelfEdit}/>
+                <CheckoutStepTitle title={t`Summary`}/>
+
+                <WelcomeHeader
+                    order={order}
+                    event={event}
+                    allowSelfEdit={allowSelfEdit}
+                    isPayer={isPayer}
+                />
 
                 {emailUpdated && (
                     <Alert
@@ -620,7 +791,18 @@ export const OrderSummaryAndProducts = () => {
                     defaultExpanded={false}
                 />
 
-                {order?.status === 'AWAITING_OFFLINE_PAYMENT' && <OfflinePaymentInstructions event={event}/>}
+                {order?.status === 'AWAITING_OFFLINE_PAYMENT' && <OfflinePaymentInstructions
+                    event={event}
+                    order={order}
+                    canShare={!isPayer
+                        && !!order.is_payment_required
+                        && !!event?.settings?.payment_links_enabled
+                        && !!event?.settings?.payment_providers?.includes('OFFLINE')}
+                />}
+
+                {(order?.status === 'AWAITING_OFFLINE_PAYMENT' && event?.settings?.offline_payment_reporting_enabled) && (
+                    <ReportOfflinePayment order={order} event={event}/>
+                )}
 
                 <h1 className={classes.heading}>{t`Order Details`}</h1>
 
@@ -632,30 +814,16 @@ export const OrderSummaryAndProducts = () => {
                     onResendClick={handleResendOrderConfirmation}
                 />
 
-                {canSelfCancel && (
-                    <Group mb="xl">
-                        <Button
-                            color="red"
-                            variant="light"
-                            leftSection={<IconX size={16}/>}
-                            onClick={handleCancelOrder}
-                            loading={cancelOrderMutation.isPending}
-                        >
-                            {t`Cancel Order`}
-                        </Button>
-                    </Group>
-                )}
-
-                {(['online', 'hybrid'].includes(event?.settings?.event_location_type || '') || event?.settings?.is_online_event) && <OnlineEventDetails eventSettings={event.settings}/>}
+                <OnlineEventDetails event={event} occurrence={order.order_items?.[0]?.event_occurrence ?? null}/>
 
                 {!!event?.settings?.post_checkout_message && <PostCheckoutMessage message={event.settings.post_checkout_message}/>}
 
                 <h1 className={classes.heading}>{t`Event Details`}</h1>
-                <EventDetails event={event}/>
+                <EventDetails event={event} order={order}/>
 
-                {order.status === 'COMPLETED' && <AddToCalendarCTA event={event}/>}
+                {(order.status === 'COMPLETED' && !isPayer) && <AddToCalendarCTA event={event} occurrence={order.order_items?.[0]?.event_occurrence}/>}
 
-                {(order?.attendees && order.attendees.length > 0) && (
+                {(!isPayer && ((order?.attendees?.length ?? 0) > 0 || (order?.transferred_tickets?.length ?? 0) > 0)) && (
                     <>
                         <Group justify="space-between" align="center">
                             <h1 className={classes.heading}>
@@ -664,26 +832,41 @@ export const OrderSummaryAndProducts = () => {
                                     {t`Guests`}
                                 </Group>
                             </h1>
-                            <Button
-                                size="sm"
-                                variant="subtle"
-                                leftSection={<IconPrinter size={16}/>}
-                                onClick={() => window?.open(`/order/${eventId}/${orderShortId}/print`, '_blank')}
-                            >
-                                {t`Print All Tickets`}
-                            </Button>
+                            {(order.attendees?.length ?? 0) > 0 && (
+                                <Button
+                                    size="sm"
+                                    variant="subtle"
+                                    leftSection={<IconPrinter size={16}/>}
+                                    onClick={() => window?.open(`/order/${eventId}/${orderShortId}/print`, '_blank')}
+                                >
+                                    {t`Print All Tickets`}
+                                </Button>
+                            )}
                         </Group>
 
                         <Card>
                             <div className={classes.guestList}>
-                                {order.attendees.map((attendee) => (
+                                {(order.attendees ?? []).map((attendee) => (
                                     <GuestListItem
                                         key={attendee.id}
                                         attendee={attendee}
                                         event={event}
+                                        orderShortId={orderShortId as string}
+                                        canChangeSeat={canAttendeeChangeSeat(attendee, order.status, allowSelfEdit)}
                                         allowSelfEdit={allowSelfEdit}
                                         onEditClick={() => setEditingAttendee(attendee)}
                                         onResendClick={() => handleResendAttendeeTicket(attendee)}
+                                        onTransferClick={() => openTransfer(attendee)}
+                                        onCancelTransferClick={() => cancelTransfer(attendee)}
+                                        onSellClick={() => openSell(attendee)}
+                                        onWithdrawListingClick={() => withdrawListing(attendee)}
+                                    />
+                                ))}
+                                {(order.transferred_tickets ?? []).map((ticket) => (
+                                    <TransferredTicketItem
+                                        key={`${ticket.product_id}-${ticket.transferred_at}-${ticket.recipient_email}`}
+                                        ticket={ticket}
+                                        timezone={event.timezone}
                                     />
                                 ))}
                             </div>
@@ -691,7 +874,7 @@ export const OrderSummaryAndProducts = () => {
                     </>
                 )}
 
-                <PoweredByFooter/>
+                <PoweredByFooter brandingRemoved={event.organizer?.branding_removed}/>
             </CheckoutContent>
 
             {editingAttendee && (
@@ -700,6 +883,10 @@ export const OrderSummaryAndProducts = () => {
                     onClose={() => setEditingAttendee(null)}
                     attendee={editingAttendee}
                     onSuccess={(values: any) => {
+                        if ((values.email ?? '') !== (editingAttendee.email ?? '')) {
+                            requireVerification(() => handleEditAttendee(editingAttendee, values));
+                            return;
+                        }
                         handleEditAttendee(editingAttendee, values);
                     }}
                 />
@@ -710,11 +897,21 @@ export const OrderSummaryAndProducts = () => {
                     opened={editOrderModalOpened}
                     onClose={() => setEditOrderModalOpened(false)}
                     order={order}
+                    phoneCollection={event?.settings?.phone_collection ?? 'OFF'}
+                    defaultCountry={event?.event_location?.location?.structured_address?.country}
                     onSuccess={(values: any) => {
+                        if ((values.email ?? '') !== (order.email ?? '')) {
+                            requireVerification(() => handleEditOrder(values));
+                            return;
+                        }
                         handleEditOrder(values);
                     }}
                 />
             )}
+
+            {verificationModal}
+            {transferModals}
+            {resaleModals}
         </>
     );
 };

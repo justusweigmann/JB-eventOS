@@ -87,6 +87,13 @@ export const SetupChecklist = ({
 
     const steps: Step[] = [
         {
+            key: 'created',
+            title: t`Create your event`,
+            helperIncomplete: event.title,
+            helperComplete: event.title,
+            complete: true,
+        },
+        {
             key: 'tickets',
             title: t`Add tickets`,
             helperIncomplete: t`Set up the tickets you'll sell and their prices`,
@@ -112,8 +119,8 @@ export const SetupChecklist = ({
             key: 'publish',
             title: t`Publish your event`,
             helperIncomplete: t`Make it visible so people can buy tickets`,
-            helperComplete: t`Live`,
-            complete: event.status === 'LIVE',
+            helperComplete: event.status === 'PENDING_MANUAL_REVIEW' ? t`Pending review` : t`Live`,
+            complete: event.status === 'LIVE' || event.status === 'PENDING_MANUAL_REVIEW',
             actionLabel: t`Publish`,
             actionStyle:
                 isRecurring

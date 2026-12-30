@@ -18,8 +18,6 @@ export const ErrorDisplay = () => {
         ? t`The page you are looking for does not exist`
         : t`An error occurred while loading the page`;
 
-    console.log('ErrorDisplay error:', error);
-
     return (
         <>
             <Helmet
@@ -41,7 +39,7 @@ export const ErrorDisplay = () => {
                     <Stack gap="xl" align="center">
                         <Image
                             src={getConfig("VITE_APP_LOGO_DARK", "/logos/hi-events-stacked-light.svg")}
-                            alt={getConfig("VITE_APP_NAME", "Hi.Events") + " Logo"}
+                            alt={t`${getConfig("VITE_APP_NAME", "Hi.Events")} logo`}
                             w={rem(140)}
                             h="auto"
                             fit="contain"

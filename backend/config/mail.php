@@ -64,6 +64,16 @@ return [
             // ],
         ],
 
+        'postmark-broadcast' => [
+            'transport' => 'postmark',
+            'message_stream_id' => env('POSTMARK_BROADCAST_MESSAGE_STREAM_ID', 'broadcast'),
+        ],
+
+        'postmark-campaigns' => [
+            'transport' => 'postmark',
+            'message_stream_id' => env('POSTMARK_CAMPAIGNS_MESSAGE_STREAM_ID', 'broadcast'),
+        ],
+
         'sendmail' => [
             'transport' => 'sendmail',
             'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),
@@ -103,6 +113,30 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Hi.Events'),
     ],
     */
+
+    'campaigns' => [
+        'mailer' => env('MAIL_CAMPAIGNS_MAILER') ?: null,
+        'from' => [
+            'address' => env('MAIL_CAMPAIGNS_FROM_ADDRESS') ?: null,
+            'name' => env('MAIL_CAMPAIGNS_FROM_NAME') ?: env('MAIL_FROM_NAME', 'Hi.Events'),
+        ],
+    ],
+
+    'lifecycle' => [
+        'mailer' => env('MAIL_LIFECYCLE_MAILER'),
+        'from' => [
+            'address' => env('MAIL_LIFECYCLE_FROM_ADDRESS', env('MAIL_FROM_ADDRESS', 'hello@hi.events')),
+            'name' => env('MAIL_LIFECYCLE_FROM_NAME', env('MAIL_FROM_NAME', 'Hi.Events')),
+        ],
+        'reply_to' => [
+            'address' => env('MAIL_LIFECYCLE_REPLY_TO_ADDRESS'),
+            'name' => env('MAIL_LIFECYCLE_REPLY_TO_NAME', env('MAIL_LIFECYCLE_FROM_NAME', env('MAIL_FROM_NAME', 'Hi.Events'))),
+        ],
+        'signature' => [
+            'name' => env('MAIL_LIFECYCLE_SIGNATURE_NAME', 'The Hi.Events team'),
+            'title' => env('MAIL_LIFECYCLE_SIGNATURE_TITLE'),
+        ],
+    ],
 
     /*
     |--------------------------------------------------------------------------

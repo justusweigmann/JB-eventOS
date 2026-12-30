@@ -1,4 +1,5 @@
 import {useParams} from "react-router";
+import {WriteAccess} from "../../common/WriteAccess";
 import {useGetEvent} from "../../../queries/useGetEvent.ts";
 import {useDisclosure} from "@mantine/hooks";
 import {MessageRecipientsModal} from "../../modals/MessageRecipientsModal";
@@ -6,13 +7,15 @@ import {Pagination} from "../../common/Pagination";
 import {ActionIcon, Avatar, Badge, Button, CloseButton, Loader, TextInput, Tooltip} from "@mantine/core";
 import {IconArrowLeft, IconClock, IconMail, IconSearch, IconSend, IconX} from "@tabler/icons-react";
 import {useFilterQueryParamSync} from "../../../hooks/useFilterQueryParamSync.ts";
-import {IdParam, Message, MessageType, QueryFilters} from "../../../types.ts";
+import {IdParam, Message, QueryFilters} from "../../../types.ts";
 import {useGetEventMessages} from "../../../queries/useGetEventMessages.ts";
-import {MessageList, statusBadgeColor, typeLabel} from "../../common/MessageList";
+import {MessageList, messageStatusLabel, recipientLabel, statusBadgeColor} from "../../common/MessageList";
 import {NoResultsSplash} from "../../common/NoResultsSplash";
 import {SendMessageModal} from "../../modals/SendMessageModal";
 import {t} from "@lingui/macro";
-import {useCallback, useEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useMemo, useRef, useState} from "react";
+import {EmailPreview} from "../../common/EmailPreview";
+import {useGetMessagePreview} from "../../../queries/useGetMessagePreview.ts";
 import {dateToBrowserTz, relativeDate} from "../../../utilites/dates.ts";
 import {getInitials} from "../../../utilites/helpers.ts";
 import {useCancelMessage} from "../../../mutations/useCancelMessage.ts";
@@ -22,6 +25,8 @@ import classes from "./messages.module.scss";
 const MessagePreview = ({message, eventId, onBack, eventTimezone}: { message: Message; eventId: string; onBack: () => void; eventTimezone: string }) => {
     const [recipientsOpen, {open: openRecipients, close: closeRecipients}] = useDisclosure(false);
     const cancelMutation = useCancelMessage();
+    const previewDraft = useMemo(() => ({subject: message.subject, message: message.message}), [message.subject, message.message]);
+    const previewQuery = useGetMessagePreview(eventId, previewDraft);
     const senderName = message.sent_by_user
         ? `${message.sent_by_user.first_name} ${message.sent_by_user.last_name}`
         : t`Unknown`;
@@ -67,18 +72,20 @@ const MessagePreview = ({message, eventId, onBack, eventTimezone}: { message: Me
                             </span>
                         )}
                         <Badge size="sm" color={statusBadgeColor(message.status)} variant="outline">
-                            {message.status}
+                            {messageStatusLabel(message.status)}
                         </Badge>
                         {message.status === 'SCHEDULED' && (
-                            <Button
-                                variant="light"
-                                color="red"
-                                size="compact-xs"
-                                onClick={handleCancel}
-                                loading={cancelMutation.isPending}
-                            >
-                                <IconX size={12}/> {t`Cancel`}
-                            </Button>
+                            <WriteAccess>
+                                <Button
+                                    variant="light"
+                                    color="red"
+                                    size="compact-xs"
+                                    onClick={handleCancel}
+                                    loading={cancelMutation.isPending}
+                                >
+                                    <IconX size={12}/> {t`Cancel`}
+                                </Button>
+                            </WriteAccess>
                         )}
                     </div>
                 </div>
@@ -91,10 +98,10 @@ const MessagePreview = ({message, eventId, onBack, eventTimezone}: { message: Me
                         <div className={classes.previewSenderName}>{senderName}</div>
                         <div className={classes.previewRecipientType}>
                             {t`To`}: {message.status === 'SENT' || message.status === 'FAILED' ? (
-                                <span className={classes.recipientLink} onClick={openRecipients} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecipients(); } }}>{typeLabel(message.type)}</span>
+                                <span className={classes.recipientLink} onClick={openRecipients} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecipients(); } }}>{recipientLabel(message)}</span>
                             ) : (
                                 <Tooltip label={t`Recipients are available after the message is sent`} withArrow>
-                                    <span className={classes.recipientLinkDisabled}>{typeLabel(message.type)}</span>
+                                    <span className={classes.recipientLinkDisabled}>{recipientLabel(message)}</span>
                                 </Tooltip>
                             )}
                         </div>
@@ -102,12 +109,15 @@ const MessagePreview = ({message, eventId, onBack, eventTimezone}: { message: Me
                 </div>
             </div>
             <div className={classes.previewBody}>
-                <div className={classes.previewCard}>
-                    <div
-                        className={classes.previewContent}
-                        dangerouslySetInnerHTML={{__html: message.message}}
-                    />
-                </div>
+                <EmailPreview
+                    className={classes.previewCard}
+                    label={t`Preview`}
+                    fromName={previewQuery.data?.from_name ?? ''}
+                    subject={message.subject}
+                    html={previewQuery.data?.html}
+                    isError={previewQuery.isError}
+                    testId="message-preview"
+                />
             </div>
             {recipientsOpen && (
                 <MessageRecipientsModal
@@ -227,14 +237,17 @@ export const Messages = () => {
                                 <span className={classes.messageCount}>{totalMessages}</span>
                             )}
                         </div>
-                        <Button
-                            variant="filled"
-                            size="compact-sm"
-                            onClick={openSendModal}
-                            leftSection={<IconSend size={14}/>}
-                        >
-                            {t`Compose`}
-                        </Button>
+                        <WriteAccess>
+                            <Button
+                                variant="filled"
+                                size="compact-sm"
+                                onClick={openSendModal}
+                                leftSection={<IconSend size={14}/>}
+                                data-testid="message-compose-button"
+                            >
+                                {t`Compose`}
+                            </Button>
+                        </WriteAccess>
                     </div>
 
                     <div className={classes.searchBar}>
@@ -272,14 +285,16 @@ export const Messages = () => {
                                 ))}
                                 <div className={classes.ghostCta}>
                                     <p>{t`Your messages will appear here`}</p>
-                                    <Button
-                                        variant="light"
-                                        size="compact-sm"
-                                        onClick={openSendModal}
-                                        leftSection={<IconSend size={14}/>}
-                                    >
-                                        {t`Compose`}
-                                    </Button>
+                                    <WriteAccess>
+                                        <Button
+                                            variant="light"
+                                            size="compact-sm"
+                                            onClick={openSendModal}
+                                            leftSection={<IconSend size={14}/>}
+                                        >
+                                            {t`Compose`}
+                                        </Button>
+                                    </WriteAccess>
                                 </div>
                             </div>
                         )}
@@ -324,15 +339,17 @@ export const Messages = () => {
                                         <p>{t`Send emails to attendees, ticket holders, or order owners. Messages can be sent immediately or scheduled for later.`}</p>
                                     }
                                 >
-                                    <Button
-                                        variant="filled"
-                                        size="sm"
-                                        onClick={openSendModal}
-                                        leftSection={<IconSend size={16}/>}
-                                        mt={8}
-                                    >
-                                        {t`Send your first message`}
-                                    </Button>
+                                    <WriteAccess>
+                                        <Button
+                                            variant="filled"
+                                            size="sm"
+                                            onClick={openSendModal}
+                                            leftSection={<IconSend size={16}/>}
+                                            mt={8}
+                                        >
+                                            {t`Send your first message`}
+                                        </Button>
+                                    </WriteAccess>
                                 </NoResultsSplash>
                             ) : (
                                 <>
@@ -345,7 +362,7 @@ export const Messages = () => {
                 </div>
             </div>
 
-            {sendModalOpen && <SendMessageModal messageType={MessageType.OrderOwner} onClose={closeSendModal}/>}
+            {sendModalOpen && <SendMessageModal onClose={closeSendModal}/>}
         </>
     );
 };

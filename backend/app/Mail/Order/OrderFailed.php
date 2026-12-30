@@ -8,15 +8,18 @@ use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\Helper\Url;
 use HiEvents\Mail\BaseMail;
-use Illuminate\Mail\Mailables\Address;
+use HiEvents\Mail\Concerns\ContainsEventContent;
+use HiEvents\Mail\Concerns\ProvidesEventContent;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
 /**
  * @uses /backend/resources/views/emails/orders/order-failed.blade.php
  */
-class OrderFailed extends BaseMail
+class OrderFailed extends BaseMail implements ContainsEventContent
 {
+    use ProvidesEventContent;
+
     public function __construct(
         private readonly OrderDomainObject $order,
         private readonly EventDomainObject $event,
@@ -29,10 +32,6 @@ class OrderFailed extends BaseMail
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address(
-                address: (string) config('mail.from.address'),
-                name: $this->getFromName($this->organizer, $this->event),
-            ),
             replyTo: $this->eventSettings->getSupportEmail(),
             subject: __('Your order wasn\'t successful'),
         );
@@ -43,19 +42,17 @@ class OrderFailed extends BaseMail
         return new Content(
             markdown: 'emails.orders.order-failed',
             with: [
-                ...$this->getMailHeaderData($this->organizer),
-                'event'         => $this->event,
-                'order'         => $this->order,
-                'organizer'     => $this->organizer,
+                'event' => $this->event,
+                'order' => $this->order,
+                'organizer' => $this->organizer,
                 'eventSettings' => $this->eventSettings,
-                'supportEmail'  => $this->eventSettings->getSupportEmail()
-                    ?: $this->organizer->getEmail(),
-                'eventUrl'      => sprintf(
+                'supportEmail' => $this->eventSettings->getSupportEmail() ?: $this->organizer->getEmail(),
+                'eventUrl' => sprintf(
                     Url::getFrontEndUrlFromConfig(Url::EVENT_HOMEPAGE),
                     $this->event->getId(),
                     $this->event->getSlug(),
                 ),
-            ],
+            ]
         );
     }
 }

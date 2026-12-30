@@ -5,6 +5,7 @@ namespace HiEvents\Services\Application\Handlers\Product;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
 use HiEvents\Http\DTO\QueryParamsDTO;
+use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Services\Domain\Product\ProductFilterService;
 use Illuminate\Pagination\LengthAwarePaginator;

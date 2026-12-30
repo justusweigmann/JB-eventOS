@@ -5,7 +5,6 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import {EventOccurrence} from "../../../../../types.ts";
-import {Card} from "../../../../common/Card";
 import classes from "./GroupedOccurrenceTable.module.scss";
 
 dayjs.extend(utc);
@@ -13,7 +12,7 @@ dayjs.extend(timezone);
 
 export interface GroupedTableColumn {
     id: string;
-    header: string;
+    header: ReactNode;
     render: (occ: EventOccurrence) => ReactNode;
     headerStyle?: CSSProperties;
     sticky?: 'right';
@@ -32,6 +31,7 @@ interface GroupedOccurrenceTableProps {
     selectedIds: Set<number>;
     onSelectionChange: (ids: Set<number>) => void;
     rowStyle?: (occ: EventOccurrence) => CSSProperties | undefined;
+    selectable?: boolean;
 }
 
 const formatDateHeader = (dateKey: string, eventTimezone: string): string => {
@@ -55,6 +55,7 @@ export const GroupedOccurrenceTable = ({
     selectedIds,
     onSelectionChange,
     rowStyle,
+    selectable = true,
 }: GroupedOccurrenceTableProps) => {
     const groups: DateGroup[] = useMemo(() => {
         const map = new Map<string, EventOccurrence[]>();
@@ -108,24 +109,26 @@ export const GroupedOccurrenceTable = ({
         onSelectionChange(next);
     }, [selectedIds, onSelectionChange]);
 
-    const totalColumns = columns.length + 1;
+    const totalColumns = columns.length + (selectable ? 1 : 0);
 
     return (
         <div className={classes.tableWrapper}>
-            <Card className={classes.card}>
+            <div className={classes.card}>
                 <MantineTable.ScrollContainer minWidth={200} scrollAreaProps={{type: 'hover'}}>
-                    <MantineTable className={classes.table}>
-                        <MantineTable.Thead className={classes.tableHead}>
+                    <MantineTable className={classes.table} data-selecting={selectedIds.size > 0 || undefined}>
+                        <MantineTable.Thead>
                             <MantineTable.Tr>
-                                <MantineTable.Th style={{width: 40, paddingLeft: 20}}>
-                                    <Checkbox
-                                        size="xs"
-                                        checked={allSelected}
-                                        indeterminate={someSelected}
-                                        onChange={toggleAll}
-                                        aria-label={t`Select all`}
-                                    />
-                                </MantineTable.Th>
+                                {selectable && (
+                                    <MantineTable.Th className={classes.selectCell}>
+                                        <Checkbox
+                                            size="xs"
+                                            checked={allSelected}
+                                            indeterminate={someSelected}
+                                            onChange={toggleAll}
+                                            aria-label={t`Select all`}
+                                        />
+                                    </MantineTable.Th>
+                                )}
                                 {columns.map(col => (
                                     <MantineTable.Th
                                         key={col.id}
@@ -147,14 +150,15 @@ export const GroupedOccurrenceTable = ({
                                     <MantineTable.Tr key={`header-${group.dateKey}`} className={classes.dateHeaderRow}>
                                         <MantineTable.Td colSpan={totalColumns}>
                                             <div className={classes.dateHeaderContent}>
-                                                <Checkbox
-                                                    size="xs"
-                                                    className={classes.dateHeaderCheckbox}
-                                                    checked={allGroupSelected}
-                                                    indeterminate={someGroupSelected}
-                                                    onChange={() => toggleGroup(group.occurrences)}
-                                                    aria-label={t`Select all on ${group.label}`}
-                                                />
+                                                {selectable && (
+                                                    <Checkbox
+                                                        size="xs"
+                                                        checked={allGroupSelected}
+                                                        indeterminate={someGroupSelected}
+                                                        onChange={() => toggleGroup(group.occurrences)}
+                                                        aria-label={t`Select all on ${group.label}`}
+                                                    />
+                                                )}
                                                 <span className={classes.dateHeaderLabel}>{group.label}</span>
                                                 {group.occurrences.length > 1 && (
                                                     <span className={classes.dateHeaderBadge}>
@@ -168,17 +172,20 @@ export const GroupedOccurrenceTable = ({
                                         <MantineTable.Tr
                                             key={occ.id}
                                             style={rowStyle?.(occ)}
+                                            data-selected={selectedIds.has(occ.id as number) || undefined}
                                         >
-                                            <MantineTable.Td style={{width: 40, paddingLeft: 20}}>
-                                                <div className={classes.rowCheckbox}>
-                                                    <Checkbox
-                                                        size="xs"
-                                                        checked={selectedIds.has(occ.id as number)}
-                                                        onChange={() => toggleRow(occ.id as number)}
-                                                        aria-label={t`Select date`}
-                                                    />
-                                                </div>
-                                            </MantineTable.Td>
+                                            {selectable && (
+                                                <MantineTable.Td className={classes.selectCell}>
+                                                    <div className={classes.rowCheckbox}>
+                                                        <Checkbox
+                                                            size="xs"
+                                                            checked={selectedIds.has(occ.id as number)}
+                                                            onChange={() => toggleRow(occ.id as number)}
+                                                            aria-label={t`Select date`}
+                                                        />
+                                                    </div>
+                                                </MantineTable.Td>
+                                            )}
                                             {columns.map(col => (
                                                 <MantineTable.Td
                                                     key={col.id}
@@ -194,7 +201,7 @@ export const GroupedOccurrenceTable = ({
                         </MantineTable.Tbody>
                     </MantineTable>
                 </MantineTable.ScrollContainer>
-            </Card>
+            </div>
         </div>
     );
 };

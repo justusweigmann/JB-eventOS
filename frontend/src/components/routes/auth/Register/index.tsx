@@ -1,5 +1,5 @@
-import {Button, Checkbox, PasswordInput, SimpleGrid, TextInput} from "@mantine/core";
-import {hasLength, isEmail, matchesField, useForm} from "@mantine/form";
+import {Button, Checkbox, PasswordInput, TextInput} from "@mantine/core";
+import {hasLength, isEmail, useForm} from "@mantine/form";
 import {RegisterAccountRequest} from "../../../../types.ts";
 import {useFormErrorResponseHandler} from "../../../../hooks/useFormErrorResponseHandler.tsx";
 import {useRegisterAccount} from "../../../../mutations/useRegisterAccount.ts";
@@ -7,10 +7,15 @@ import {NavLink, useLocation, useNavigate} from "react-router";
 import {t, Trans} from "@lingui/macro";
 import classes from "./Register.module.scss";
 import {getClientLocale} from "../../../../locales.ts";
-import {useEffect} from "react";
+import {useEffect, useRef, useState} from "react";
 import {getUserCurrency} from "../../../../utilites/currency.ts";
 import {getConfig} from "../../../../utilites/config.ts";
-import {captureUtmData, getStoredUtmData, clearStoredUtmData} from "../../../../utilites/utm.ts";
+import {getStoredUtmData} from "../../../../utilites/utm.ts";
+import {Turnstile} from "../../../common/Turnstile";
+import {Callout} from "../../../common/Callout";
+import {SsoSection, useSsoOptions} from "../../../common/SsoButtons/SsoSection.tsx";
+
+type RegistrationFormValues = Omit<RegisterAccountRequest, 'password_confirmation'>;
 
 export const Register = () => {
     const navigate = useNavigate();
@@ -23,7 +28,6 @@ export const Register = () => {
             last_name: '',
             email: '',
             password: '',
-            password_confirmation: '',
             timezone: typeof window !== 'undefined'
                 ? Intl.DateTimeFormat().resolvedOptions().timeZone
                 : 'UTC',
@@ -34,31 +38,56 @@ export const Register = () => {
         },
         validate: {
             password: hasLength({min: 8}, t`Password must be at least 8 characters`),
-            password_confirmation: matchesField('password', t`Passwords are not the same`),
             email: isEmail(t`Please check your email is valid`),
         },
     });
     const errorHandler = useFormErrorResponseHandler();
     const mutate = useRegisterAccount();
+    const [turnstileToken, setTurnstileToken] = useState('');
+    const [formError, setFormError] = useState<string | null>(null);
+    const [ssoRequiredEmail, setSsoRequiredEmail] = useState<string | null>(null);
+    const {passwordLoginEnabled, registrationEnabled} = useSsoOptions();
+    const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+    const firstNameRef = useRef<HTMLInputElement>(null);
 
-    const registerUser = (data: RegisterAccountRequest) => {
+    useEffect(() => {
+        firstNameRef.current?.focus({preventScroll: true});
+    }, []);
+
+    const registerUser = (data: RegistrationFormValues) => {
         const utmData = getStoredUtmData();
-        const registrationData = utmData ? {...data, ...utmData} : data;
+        const registrationData = {
+            ...data,
+            password_confirmation: data.password,
+            ...(utmData ?? {}),
+            ...(turnstileToken ? {turnstile_token: turnstileToken} : {}),
+        };
 
         mutate.mutate({registerData: registrationData}, {
             onSuccess: () => {
-                clearStoredUtmData();
                 navigate(`/welcome${location.search}`);
             },
             onError: (error: any) => {
-                errorHandler(form, error, error.response?.data?.message);
+                setTurnstileResetKey((key) => key + 1);
+
+                if (error?.response?.data?.error_code === 'SSO_REQUIRED') {
+                    setSsoRequiredEmail(data.email);
+                    return;
+                }
+
+                if (error?.response?.data?.errors) {
+                    errorHandler(form, error);
+                    return;
+                }
+
+                setFormError(error?.response?.status === 429
+                    ? t`Too many attempts. Please wait a minute and try again.`
+                    : error?.response?.data?.message ?? t`Something went wrong. Please try again.`);
             },
         });
     }
 
     useEffect(() => {
-        captureUtmData();
-
         const searchParams = new URLSearchParams(location.search);
         const token = searchParams.get('invite_token');
 
@@ -70,56 +99,77 @@ export const Register = () => {
     return (
         <>
             <header className={classes.header}>
-                <h2>{t`Get started`}</h2>
+                <h2>{t`Create your account`}</h2>
+                <p className={classes.pitch}>{t`Sell out your event.`} {t`Keep the profit.`}</p>
                 <p>
                     <Trans>
                         Already have an account?{' '}
                         <NavLink to={`/auth/login${location.search}`}>
-                            {t`Log in`}
+                            {t`Sign in`}
                         </NavLink>
                     </Trans>
                 </p>
             </header>
 
-            <div className={classes.registerCard}>
-                <form onSubmit={form.onSubmit((values) => registerUser(values as RegisterAccountRequest))}>
+            {ssoRequiredEmail !== null && (
+                <Callout variant="info" title={t`Your organization uses single sign-on`}>
+                    {t`Accounts for this email address are managed by your organization. Sign in through its identity provider instead of creating a new account.`}
+                    <div>
+                        <Button size="compact-sm" variant="light" mt="xs" data-testid="register-sso-required-button"
+                                onClick={() => navigate('/auth/login', {state: {ssoStep: true, email: ssoRequiredEmail}})}>
+                            {t`Sign in with SSO`}
+                        </Button>
+                    </div>
+                </Callout>
+            )}
+            {formError && (
+                <Callout variant="danger" onDismiss={() => setFormError(null)}>{formError}</Callout>
+            )}
+            <SsoSection
+                request={{intent: 'SIGNUP'}}
+                variant="signUp"
+                onError={setFormError}
+                partnerInviteToken={new URLSearchParams(location.search).get('invite_token') ?? undefined}
+                disabled={mutate.isPending}
+                hidden={!registrationEnabled}
+            />
 
-                    <SimpleGrid verticalSpacing={{base: "md", sm: 0}} cols={{base: 1, sm: 2}} mb="md">
+            <div className={classes.registerCard}>
+                {passwordLoginEnabled && (
+                <form onSubmit={form.onSubmit((values) => registerUser(values as RegistrationFormValues))}>
+                    <div className={classes.nameFields}>
                         <TextInput
                             {...form.getInputProps('first_name')}
+                            ref={firstNameRef}
                             label={t`First Name`}
-                            placeholder={t`John`}
+                            autoComplete="given-name"
                             required
                         />
                         <TextInput
                             {...form.getInputProps('last_name')}
                             label={t`Last Name`}
-                            placeholder={t`Smith`}
+                            autoComplete="family-name"
                         />
-                    </SimpleGrid>
+                    </div>
 
                     <TextInput
-                        mb={0}
                         {...form.getInputProps('email')}
                         label={t`Email`}
-                        placeholder={'your@email.com'}
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        spellCheck={false}
                         required
                     />
 
-                    <SimpleGrid verticalSpacing={{base: "md", sm: 0}} cols={{base: 1, sm: 2}} mt="md" mb="md">
-                        <PasswordInput
-                            {...form.getInputProps('password')}
-                            label={t`Password`}
-                            placeholder={t`Your password`}
-                            required
-                        />
-                        <PasswordInput
-                            {...form.getInputProps('password_confirmation')}
-                            label={t`Confirm Password`}
-                            placeholder={t`Confirm password`}
-                            required
-                        />
-                    </SimpleGrid>
+                    <PasswordInput
+                        {...form.getInputProps('password')}
+                        label={t`Password`}
+                        description={t`At least 8 characters`}
+                        autoComplete="new-password"
+                        required
+                    />
 
                     <TextInput
                         style={{display: 'none'}}
@@ -133,13 +183,16 @@ export const Register = () => {
                         label={<Trans>Receive product updates from {getConfig("VITE_APP_NAME", "Hi.Events")}.</Trans>}
                     />
 
+                    <Turnstile onToken={setTurnstileToken} resetKey={turnstileResetKey}/>
+
                     <Button color="secondary.5" type="submit" fullWidth disabled={mutate.isPending}>
-                        {mutate.isPending ? t`Working...` : t`Register`}
+                        {mutate.isPending ? t`Working...` : t`Create account`}
                     </Button>
                 </form>
+                )}
                 <footer>
                     <Trans>
-                        By registering you agree to our <NavLink target={'_blank'}
+                        By continuing you agree to our <NavLink target={'_blank'}
                                                                  to={getConfig("VITE_TOS_URL", "https://hi.events/terms-of-service?utm_source=app-register-footer") as string}>Terms
                         of Service</NavLink> and <NavLink
                         target={'_blank'}
