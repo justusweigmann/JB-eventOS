@@ -31,7 +31,7 @@ msgstr "Δεν υπάρχει τίποτα να εμφανιστεί ακόμα"
 msgid "(empty)"
 msgstr "(κενό)"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:110
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:114
 msgid "(none)"
 msgstr "(κανένα)"
 
@@ -71,6 +71,10 @@ msgstr "{0} διαθέσιμα"
 #: src/components/modals/CreateTaxOrFeeModal/index.tsx:36
 msgid "{0} created successfully"
 msgstr "{0} δημιουργήθηκε επιτυχώς"
+
+#: src/components/routes/admin/Configurations/index.tsx:84
+msgid "{0} Default"
+msgstr "Προεπιλογή {0}"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:437
 msgid "{0} left"
@@ -549,7 +553,7 @@ msgstr "Απαιτείται Ενέργεια: Χρειάζονται Στοιχ
 
 #: src/components/common/AdminEventsTable/index.tsx:112
 #: src/components/common/AffiliateTable/index.tsx:167
-#: src/components/common/EntityActions/index.tsx:27
+#: src/components/common/EntityActions/index.tsx:28
 #: src/components/common/OrdersTable/index.tsx:356
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:506
 #: src/components/common/WaitlistTable/index.tsx:56
@@ -1028,7 +1032,7 @@ msgstr "Έχετε ήδη λογαριασμό; <0>{0}</0>"
 msgid "Already in"
 msgstr "Ήδη προστέθηκε"
 
-#: src/components/modals/RefundOrderModal/index.tsx:86
+#: src/components/modals/RefundOrderModal/index.tsx:93
 msgid "Already Refunded"
 msgstr "Ήδη Επιστράφηκε"
 
@@ -1036,11 +1040,11 @@ msgstr "Ήδη Επιστράφηκε"
 msgid "Already use Stripe on another organizer? Reuse that connection."
 msgstr "Χρησιμοποιείτε ήδη το Stripe σε άλλον διοργανωτή; Χρησιμοποιήστε ξανά αυτή τη σύνδεση."
 
-#: src/components/modals/RefundOrderModal/index.tsx:132
+#: src/components/modals/RefundOrderModal/index.tsx:139
 msgid "Also cancel this order"
 msgstr "Επίσης ακύρωση αυτής της παραγγελίας"
 
-#: src/components/modals/CancelOrderModal/index.tsx:75
+#: src/components/modals/CancelOrderModal/index.tsx:73
 msgid "Also refund this order"
 msgstr "Επίσης επιστροφή αυτής της παραγγελίας"
 
@@ -1295,7 +1299,7 @@ msgstr "Είστε σίγουροι ότι θέλετε να διαγράψετ�
 msgid "Are you sure you want to delete this announcement? Users will no longer see it."
 msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτήν την ανακοίνωση; Οι χρήστες δεν θα τη βλέπουν πλέον."
 
-#: src/components/routes/admin/Configurations/index.tsx:40
+#: src/components/routes/admin/Configurations/index.tsx:35
 msgid "Are you sure you want to delete this configuration? This may affect accounts using it."
 msgstr "Είστε σίγουροι ότι θέλετε να διαγράψετε αυτή τη ρύθμιση; Αυτό μπορεί να επηρεάσει λογαριασμούς που τη χρησιμοποιούν."
 
@@ -1431,11 +1435,11 @@ msgstr "Μία φορά ανά παραγγελία"
 msgid "Ask once per product"
 msgstr "Μία φορά ανά προϊόν"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:119
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:123
 msgid "Assign a different plan"
 msgstr "Ανάθεση άλλου πλάνου"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:130
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:134
 msgid "Assign plan"
 msgstr "Ανάθεση πλάνου"
 
@@ -1637,11 +1641,11 @@ msgstr "Διαθέσιμο μόλις ολοκληρωθεί η πληρωμή"
 msgid "Available times on {dayName}"
 msgstr "Διαθέσιμες ώρες — {dayName}"
 
-#: src/components/modals/RefundOrderModal/index.tsx:93
+#: src/components/modals/RefundOrderModal/index.tsx:100
 msgid "Available to Refund"
 msgstr "Διαθέσιμο για Επιστροφή"
 
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:52
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:52
 msgid "Available Tokens"
 msgstr "Διαθέσιμα Tokens"
 
@@ -1811,11 +1815,11 @@ msgstr "Η μαζική ενημέρωση απέτυχε."
 msgid "Business"
 msgstr "Επιχείρηση"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:190
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:194
 msgid "Business address"
 msgstr "Διεύθυνση επιχείρησης"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:185
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:189
 msgid "Business name"
 msgstr "Επωνυμία επιχείρησης"
 
@@ -1864,7 +1868,7 @@ msgstr "Με την εγγραφή σας συμφωνείτε με τους <0>
 msgid "By ticket type"
 msgstr "Ανά τύπο εισιτηρίου"
 
-#: src/components/routes/admin/Configurations/index.tsx:259
+#: src/components/routes/admin/Configurations/index.tsx:263
 msgid "Bypass Application Fees"
 msgstr "Παράκαμψη Χρεώσεων Εφαρμογής"
 
@@ -1930,7 +1934,7 @@ msgstr "Ακύρωση"
 msgid "Cancel {count} date(s)"
 msgstr "Ακύρωση {count} ημερομηνίας/ιών"
 
-#: src/components/modals/RefundOrderModal/index.tsx:133
+#: src/components/modals/RefundOrderModal/index.tsx:140
 msgid "Cancel all products and release them back to the pool"
 msgstr "Ακύρωση όλων των προϊόντων και επιστροφή τους στη δεξαμενή"
 
@@ -1958,7 +1962,7 @@ msgstr "Ακύρωση αιτήματος διαγραφής"
 msgid "Cancel email change"
 msgstr "Ακύρωση αλλαγής email"
 
-#: src/hooks/useOrderActions.tsx:156
+#: src/hooks/useOrderActions.tsx:154
 msgid "Cancel order"
 msgstr "Ακύρωση παραγγελίας"
 
@@ -1966,11 +1970,11 @@ msgstr "Ακύρωση παραγγελίας"
 msgid "Cancel Order"
 msgstr "Ακύρωση Παραγγελίας"
 
-#: src/components/modals/CancelOrderModal/index.tsx:57
+#: src/components/modals/CancelOrderModal/index.tsx:55
 msgid "Cancel Order {0}"
 msgstr "Ακύρωση Παραγγελίας {0}"
 
-#: src/components/modals/CancelOrderModal/index.tsx:66
+#: src/components/modals/CancelOrderModal/index.tsx:64
 msgid "Canceling will cancel all attendees associated with this order, and release the tickets back into the available pool."
 msgstr "Η ακύρωση θα ακυρώσει όλους τους συμμετέχοντες που σχετίζονται με αυτή την παραγγελία και θα ελευθερώσει τα εισιτήρια στη διαθέσιμη δεξαμενή."
 
@@ -2000,10 +2004,6 @@ msgstr "Ακυρωμένο"
 #: src/components/routes/event/OccurrencesTab/index.tsx:237
 msgid "Cancelling {0} date(s). This may take a moment to complete."
 msgstr "Ακυρώνονται {0} ημερομηνία/ες. Μπορεί να πάρει λίγη ώρα."
-
-#: src/components/routes/admin/Configurations/index.tsx:36
-msgid "Cannot delete the system default configuration"
-msgstr "Δεν είναι δυνατή η διαγραφή της προεπιλεγμένης ρύθμισης συστήματος"
 
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:503
@@ -2293,7 +2293,7 @@ msgstr "Κινεζικά (Παραδοσιακά)"
 msgid "Choose a color for your background"
 msgstr "Επιλέξτε χρώμα για το φόντο σας"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:123
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:127
 msgid "Choose a configuration"
 msgstr "Επιλέξτε διαμόρφωση"
 
@@ -2392,7 +2392,7 @@ msgstr "κλείσιμο"
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:208
 #: src/components/modals/JoinWaitlistModal/index.tsx:116
 #: src/components/modals/JoinWaitlistModal/index.tsx:143
-#: src/components/modals/RefundOrderModal/index.tsx:163
+#: src/components/modals/RefundOrderModal/index.tsx:170
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:872
 #: src/components/routes/product-widget/SelectProducts/index.tsx:952
 msgid "Close"
@@ -2554,7 +2554,7 @@ msgstr "Σύνταξη"
 msgid "Conference Center"
 msgstr "Συνεδριακό Κέντρο"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:100
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:104
 msgid "Configuration"
 msgstr "Διαμόρφωση"
 
@@ -2562,24 +2562,24 @@ msgstr "Διαμόρφωση"
 msgid "Configuration assigned"
 msgstr "Η διαμόρφωση ανατέθηκε"
 
-#: src/components/routes/admin/Configurations/index.tsx:196
+#: src/components/routes/admin/Configurations/index.tsx:194
 msgid "Configuration created successfully"
 msgstr "Η ρύθμιση δημιουργήθηκε επιτυχώς"
 
-#: src/components/routes/admin/Configurations/index.tsx:42
+#: src/components/routes/admin/Configurations/index.tsx:37
 msgid "Configuration deleted successfully"
 msgstr "Η ρύθμιση διαγράφηκε επιτυχώς"
 
-#: src/components/routes/admin/Configurations/index.tsx:75
+#: src/components/routes/admin/Configurations/index.tsx:70
 msgid "Configuration names are visible to end users. Fixed fees will be converted to the order currency at the current exchange rate."
 msgstr "Τα ονόματα ρυθμίσεων είναι ορατά στους τελικούς χρήστες. Τα σταθερά τέλη θα μετατραπούν στο νόμισμα παραγγελίας με την τρέχουσα ισοτιμία."
 
-#: src/components/routes/admin/Configurations/index.tsx:196
+#: src/components/routes/admin/Configurations/index.tsx:194
 msgid "Configuration updated successfully"
 msgstr "Η ρύθμιση ενημερώθηκε επιτυχώς"
 
 #: src/components/layouts/Admin/index.tsx:23
-#: src/components/routes/admin/Configurations/index.tsx:65
+#: src/components/routes/admin/Configurations/index.tsx:60
 msgid "Configurations"
 msgstr "Ρυθμίσεις"
 
@@ -2837,7 +2837,7 @@ msgstr "Αντιγραφή URL Check-In"
 msgid "Copy Code"
 msgstr "Αντιγραφή Κωδικού"
 
-#: src/hooks/useOrderActions.tsx:142
+#: src/hooks/useOrderActions.tsx:140
 msgid "Copy customer link"
 msgstr "Αντιγραφή συνδέσμου πελάτη"
 
@@ -3032,9 +3032,9 @@ msgstr "Δημιουργία Κατηγορίας"
 msgid "Create Check-In List"
 msgstr "Δημιουργία Λίστας Check-In"
 
-#: src/components/routes/admin/Configurations/index.tsx:70
-#: src/components/routes/admin/Configurations/index.tsx:207
-#: src/components/routes/admin/Configurations/index.tsx:269
+#: src/components/routes/admin/Configurations/index.tsx:65
+#: src/components/routes/admin/Configurations/index.tsx:205
+#: src/components/routes/admin/Configurations/index.tsx:273
 msgid "Create Configuration"
 msgstr "Δημιουργία Ρύθμισης"
 
@@ -3185,7 +3185,7 @@ msgstr "Νόμισμα"
 msgid "Current Password"
 msgstr "Τρέχων Κωδικός"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:107
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:111
 msgid "Currently assigned"
 msgstr "Ανατεθειμένο τώρα"
 
@@ -3227,11 +3227,11 @@ msgstr "Προσαρμοσμένο πρότυπο"
 msgid "Customer"
 msgstr "Πελάτης"
 
-#: src/hooks/useOrderActions.tsx:64
+#: src/hooks/useOrderActions.tsx:65
 msgid "Customer link copied to clipboard"
 msgstr "Ο σύνδεσμος πελάτη αντιγράφηκε στο πρόχειρο"
 
-#: src/components/modals/RefundOrderModal/index.tsx:126
+#: src/components/modals/RefundOrderModal/index.tsx:133
 msgid "Customer will receive an email confirming the refund"
 msgstr "Ο πελάτης θα λάβει email επιβεβαίωσης επιστροφής"
 
@@ -3316,7 +3316,7 @@ msgstr "Χορός"
 #: src/components/common/CapacityAssignmentList/index.tsx:153
 #: src/components/common/CheckInListList/index.tsx:174
 #: src/components/common/CheckInListTable/index.tsx:223
-#: src/components/common/EntityActions/index.tsx:57
+#: src/components/common/EntityActions/index.tsx:58
 #: src/components/common/LocationsTable/index.tsx:68
 #: src/components/common/OrganizerWebhookTable/index.tsx:116
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:532
@@ -3327,7 +3327,7 @@ msgid "Danger zone"
 msgstr "Επικίνδυνη ζώνη"
 
 #: src/components/common/DangerZone/index.tsx:30
-#: src/components/common/EntityActions/index.tsx:31
+#: src/components/common/EntityActions/index.tsx:32
 #: src/components/routes/account/ManageAccount/index.tsx:36
 #: src/components/routes/account/ManageAccount/sections/DangerZone/index.tsx:80
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:555
@@ -3453,12 +3453,12 @@ msgstr "Απόρριψη"
 msgid "Decrease"
 msgstr "Μείωση"
 
-#: src/components/common/NumberSelector/index.tsx:109
+#: src/components/common/NumberSelector/index.tsx:111
 msgid "Decrease quantity"
 msgstr "Μείωση ποσότητας"
 
 #: src/components/common/CheckInListTable/index.tsx:78
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:113
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:117
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:221
 msgid "Default"
 msgstr "Προεπιλογή"
@@ -3775,7 +3775,7 @@ msgstr "Λήψη .ics"
 msgid "Download CSV"
 msgstr "Λήψη CSV"
 
-#: src/hooks/useOrderActions.tsx:149
+#: src/hooks/useOrderActions.tsx:147
 msgid "Download invoice"
 msgstr "Λήψη τιμολογίου"
 
@@ -3792,7 +3792,7 @@ msgid "Download sales, attendee, and financial reports for all completed orders.
 msgstr "Λήψη αναφορών πωλήσεων, συμμετεχόντων και οικονομικών για όλες τις ολοκληρωμένες παραγγελίες."
 
 #: src/components/layouts/Checkout/index.tsx:186
-#: src/hooks/useOrderActions.tsx:75
+#: src/hooks/useOrderActions.tsx:76
 msgid "Downloading Invoice"
 msgstr "Λήψη Τιμολογίου"
 
@@ -3885,7 +3885,7 @@ msgstr "π.χ., Αγορά Εισιτηρίων, Εγγραφή Τώρα"
 msgid "e.g., Important update about your tickets"
 msgstr "π.χ., Σημαντική ενημέρωση για τα εισιτήριά σας"
 
-#: src/components/routes/admin/Configurations/index.tsx:222
+#: src/components/routes/admin/Configurations/index.tsx:226
 msgid "e.g., Standard, Premium, Enterprise"
 msgstr "π.χ., Βασικό, Premium, Enterprise"
 
@@ -3912,7 +3912,7 @@ msgstr "Πρώιμη αγορά"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:52
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:240
 #: src/hooks/useAttendeeActions.tsx:82
-#: src/hooks/useOrderActions.tsx:106
+#: src/hooks/useOrderActions.tsx:104
 msgid "Edit"
 msgstr "Επεξεργασία"
 
@@ -3972,7 +3972,7 @@ msgstr "Επεξεργασία Λίστας Check-In"
 msgid "Edit Code"
 msgstr "Επεξεργασία Κωδικού"
 
-#: src/components/routes/admin/Configurations/index.tsx:207
+#: src/components/routes/admin/Configurations/index.tsx:205
 msgid "Edit Configuration"
 msgstr "Επεξεργασία Ρύθμισης"
 
@@ -4392,7 +4392,7 @@ msgstr "Οι εγγραφές θα εμφανίζονται εδώ όταν οι
 
 #: src/components/common/OrganizerWebhookTable/index.tsx:149
 #: src/components/layouts/Checkout/index.tsx:194
-#: src/hooks/useOrderActions.tsx:83
+#: src/hooks/useOrderActions.tsx:84
 msgid "Error"
 msgstr "Σφάλμα"
 
@@ -4767,7 +4767,7 @@ msgstr "Αποτυχία ακύρωσης των ημερομηνιών"
 msgid "Failed to cancel message"
 msgstr "Αποτυχία ακύρωσης μηνύματος"
 
-#: src/components/modals/CancelOrderModal/index.tsx:46
+#: src/components/modals/CancelOrderModal/index.tsx:44
 msgid "Failed to cancel order"
 msgstr "Αποτυχία ακύρωσης παραγγελίας"
 
@@ -4775,7 +4775,7 @@ msgstr "Αποτυχία ακύρωσης παραγγελίας"
 msgid "Failed to create affiliate"
 msgstr "Αποτυχία δημιουργίας συνεργάτη"
 
-#: src/components/routes/admin/Configurations/index.tsx:200
+#: src/components/routes/admin/Configurations/index.tsx:198
 msgid "Failed to create configuration"
 msgstr "Αποτυχία δημιουργίας ρύθμισης"
 
@@ -4797,7 +4797,7 @@ msgstr "Αποτυχία δημιουργίας προτύπου"
 msgid "Failed to delete announcement"
 msgstr "Αποτυχία διαγραφής της ανακοίνωσης"
 
-#: src/components/routes/admin/Configurations/index.tsx:43
+#: src/components/routes/admin/Configurations/index.tsx:38
 msgid "Failed to delete configuration"
 msgstr "Αποτυχία διαγραφής ρύθμισης"
 
@@ -4845,7 +4845,7 @@ msgid "Failed to delete template"
 msgstr "Αποτυχία διαγραφής προτύπου"
 
 #: src/components/layouts/Checkout/index.tsx:195
-#: src/hooks/useOrderActions.tsx:84
+#: src/hooks/useOrderActions.tsx:85
 msgid "Failed to download invoice. Please try again."
 msgstr "Αποτυχία λήψης τιμολογίου. Παρακαλώ δοκιμάστε ξανά."
 
@@ -4992,7 +4992,7 @@ msgstr "Αποτυχία ενημέρωσης απάντησης."
 msgid "Failed to update attendee"
 msgstr "Αποτυχία ενημέρωσης συμμετέχοντα"
 
-#: src/components/routes/admin/Configurations/index.tsx:200
+#: src/components/routes/admin/Configurations/index.tsx:198
 msgid "Failed to update configuration"
 msgstr "Αποτυχία ενημέρωσης ρύθμισης"
 
@@ -5050,7 +5050,7 @@ msgstr "Φεβρουάριος"
 msgid "Fee"
 msgstr "Χρέωση"
 
-#: src/components/routes/admin/Configurations/index.tsx:228
+#: src/components/routes/admin/Configurations/index.tsx:232
 msgid "Fee Currency"
 msgstr "Νόμισμα Τέλους"
 
@@ -5070,7 +5070,7 @@ msgstr "Η παράκαμψη χρέωσης αποθηκεύτηκε"
 msgid "Fees"
 msgstr "Χρεώσεις"
 
-#: src/components/routes/admin/Configurations/index.tsx:89
+#: src/components/routes/admin/Configurations/index.tsx:87
 msgid "Fees Bypassed"
 msgstr "Τέλη Παρακαμφθέντα"
 
@@ -5203,20 +5203,20 @@ msgstr "Σταθερό"
 msgid "Fixed amount"
 msgstr "Σταθερό ποσό"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:145
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:149
 msgid "Fixed fee"
 msgstr "Σταθερή χρέωση"
 
-#: src/components/routes/admin/Configurations/index.tsx:94
-#: src/components/routes/admin/Configurations/index.tsx:236
+#: src/components/routes/admin/Configurations/index.tsx:92
+#: src/components/routes/admin/Configurations/index.tsx:240
 msgid "Fixed Fee"
 msgstr "Σταθερό Τέλος"
 
-#: src/components/routes/admin/Configurations/index.tsx:237
+#: src/components/routes/admin/Configurations/index.tsx:241
 msgid "Fixed fee charged per transaction"
 msgstr "Σταθερό τέλος που χρεώνεται ανά συναλλαγή"
 
-#: src/components/routes/admin/Configurations/index.tsx:173
+#: src/components/routes/admin/Configurations/index.tsx:171
 msgid "Fixed fee must be 0 or greater"
 msgstr "Το σταθερό τέλος πρέπει να είναι 0 ή μεγαλύτερο"
 
@@ -5311,7 +5311,7 @@ msgstr "Πλήρης κυριότητα δεδομένων"
 msgid "Full event"
 msgstr "Ολόκληρη η εκδήλωση"
 
-#: src/components/modals/RefundOrderModal/index.tsx:110
+#: src/components/modals/RefundOrderModal/index.tsx:117
 msgid "Full refund"
 msgstr "Πλήρης επιστροφή"
 
@@ -5693,7 +5693,7 @@ msgstr "Πόσες φορές μπορεί να χρησιμοποιηθεί α�
 msgid "How VAT is applied to the platform fees we charge you."
 msgstr "Πώς εφαρμόζεται ο ΦΠΑ στις χρεώσεις πλατφόρμας που σας χρεώνουμε."
 
-#: src/components/common/Editor/index.tsx:90
+#: src/components/common/Editor/Editor.tsx:90
 msgid "HTML character limit exceeded: {htmlLength}/{maxLength}"
 msgstr "Υπερβάθηκε το όριο χαρακτήρων HTML: {htmlLength}/{maxLength}"
 
@@ -5873,7 +5873,7 @@ msgstr "Περιλαμβάνει 1 προϊόν"
 msgid "Increase"
 msgstr "Αύξηση"
 
-#: src/components/common/NumberSelector/index.tsx:136
+#: src/components/common/NumberSelector/index.tsx:138
 msgid "Increase quantity"
 msgstr "Αύξηση ποσότητας"
 
@@ -5887,8 +5887,8 @@ msgstr "Μεμονωμένοι συμμετέχοντες"
 msgid "Insert Image"
 msgstr "Εισαγωγή Εικόνας"
 
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:43
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:44
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:43
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:44
 msgid "Insert Liquid Token"
 msgstr "Εισαγωγή Token Liquid"
 
@@ -5971,7 +5971,7 @@ msgid "Invoice"
 msgstr "Τιμολόγιο"
 
 #: src/components/layouts/Checkout/index.tsx:191
-#: src/hooks/useOrderActions.tsx:80
+#: src/hooks/useOrderActions.tsx:81
 msgid "Invoice downloaded successfully"
 msgstr "Το τιμολόγιο λήφθηκε επιτυχώς"
 
@@ -6308,8 +6308,8 @@ msgstr "Φορτωμένες ημερομηνίες"
 msgid "Loading preview..."
 msgstr "Φόρτωση προεπισκόπησης..."
 
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:26
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:27
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:26
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:27
 msgid "Loading tokens..."
 msgstr "Φόρτωση tokens..."
 
@@ -6430,7 +6430,7 @@ msgstr "Υποχρεωτική η απάντηση σε αυτή την ερώτ
 #: src/components/common/CapacityAssignmentList/index.tsx:140
 #: src/components/common/CheckInListList/index.tsx:143
 #: src/components/common/CheckInListTable/index.tsx:219
-#: src/components/common/EntityActions/index.tsx:43
+#: src/components/common/EntityActions/index.tsx:44
 #: src/components/common/LocationsTable/index.tsx:57
 #: src/components/common/OrganizerWebhookTable/index.tsx:96
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:500
@@ -6441,7 +6441,7 @@ msgstr "Υποχρεωτική η απάντηση σε αυτή την ερώτ
 msgid "Manage"
 msgstr "Διαχείριση"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:97
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:101
 msgid "Manage {0}"
 msgstr "Διαχείριση: {0}"
 
@@ -6461,7 +6461,7 @@ msgstr "Διαχείριση εκδήλωσης"
 msgid "Manage on Stripe"
 msgstr "Διαχείριση στο Stripe"
 
-#: src/hooks/useOrderActions.tsx:99
+#: src/hooks/useOrderActions.tsx:97
 msgid "Manage order"
 msgstr "Διαχείριση παραγγελίας"
 
@@ -6528,11 +6528,11 @@ msgstr "Επαληθεύτηκε χειροκίνητα"
 msgid "March"
 msgstr "Μάρτιος"
 
-#: src/hooks/useOrderActions.tsx:128
+#: src/hooks/useOrderActions.tsx:126
 msgid "Mark as paid"
 msgstr "Σήμανση ως πληρωμένο"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:180
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:184
 msgid "Mark as validated (admin override)"
 msgstr "Σήμανση ως επικυρωμένο (παράκαμψη διαχειριστή)"
 
@@ -6584,7 +6584,7 @@ msgstr "Αποστολή Μηνύματος σε Συμμετέχοντες"
 msgid "Message attendees with specific tickets"
 msgstr "Αποστολή μηνύματος σε συμμετέχοντες με συγκεκριμένα εισιτήρια"
 
-#: src/hooks/useOrderActions.tsx:114
+#: src/hooks/useOrderActions.tsx:112
 msgid "Message buyer"
 msgstr "Αποστολή μηνύματος στον αγοραστή"
 
@@ -6715,7 +6715,7 @@ msgstr "μήνες"
 msgid "more"
 msgstr "ακόμη"
 
-#: src/components/common/EntityActions/index.tsx:98
+#: src/components/common/EntityActions/index.tsx:159
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:171
 msgid "More actions"
 msgstr "Περισσότερες ενέργειες"
@@ -6779,7 +6779,7 @@ msgstr "Παράδειγμα κειμένου..."
 #: src/components/forms/TaxAndFeeForm/index.tsx:61
 #: src/components/modals/DuplicateEventModal/index.tsx:112
 #: src/components/routes/account/ManageAccount/sections/AccountSettings/index.tsx:63
-#: src/components/routes/admin/Configurations/index.tsx:220
+#: src/components/routes/admin/Configurations/index.tsx:224
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:80
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:235
 msgid "Name"
@@ -6788,11 +6788,11 @@ msgstr "Όνομα"
 #: src/components/common/ContactOrganizerModal/index.tsx:32
 #: src/components/modals/CreateAffiliateModal/index.tsx:28
 #: src/components/modals/EditAffiliateModal/index.tsx:33
-#: src/components/routes/admin/Configurations/index.tsx:169
+#: src/components/routes/admin/Configurations/index.tsx:167
 msgid "Name is required"
 msgstr "Το όνομα είναι υποχρεωτικό"
 
-#: src/components/routes/admin/Configurations/index.tsx:170
+#: src/components/routes/admin/Configurations/index.tsx:168
 msgid "Name must be less than 255 characters"
 msgstr "Το όνομα πρέπει να έχει λιγότερους από 255 χαρακτήρες"
 
@@ -6937,7 +6937,7 @@ msgstr "Χωρίς χωρητικότητα"
 msgid "No Capacity Assignments"
 msgstr "Δεν υπάρχουν Αναθέσεις Χωρητικότητας"
 
-#: src/components/common/KpiGrid/index.tsx:57
+#: src/components/common/KpiGrid/index.tsx:58
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:212
 msgid "No change"
 msgstr "Καμία αλλαγή"
@@ -6955,7 +6955,7 @@ msgstr "Δεν υπάρχουν διαθέσιμες λίστες check-in γι�
 msgid "No check-ins yet"
 msgstr "Δεν υπάρχουν ακόμη check-in"
 
-#: src/components/routes/admin/Configurations/index.tsx:127
+#: src/components/routes/admin/Configurations/index.tsx:125
 msgid "No configurations found"
 msgstr "Δεν βρέθηκαν ρυθμίσεις"
 
@@ -7723,11 +7723,11 @@ msgstr "Λεπτομέρειες παραγγελίας"
 msgid "Order Details"
 msgstr "Λεπτομέρειες Παραγγελίας"
 
-#: src/components/modals/CancelOrderModal/index.tsx:40
+#: src/components/modals/CancelOrderModal/index.tsx:38
 msgid "Order has been canceled and refunded. The order owner has been notified."
 msgstr "Η παραγγελία ακυρώθηκε και επιστράφηκε. Ο κάτοχος παραγγελίας ειδοποιήθηκε."
 
-#: src/components/modals/CancelOrderModal/index.tsx:41
+#: src/components/modals/CancelOrderModal/index.tsx:39
 msgid "Order has been canceled and the order owner has been notified."
 msgstr "Η παραγγελία ακυρώθηκε και ο κάτοχος ειδοποιήθηκε."
 
@@ -7744,7 +7744,7 @@ msgstr "ID Παραγγελίας"
 msgid "Order limits"
 msgstr "Όρια παραγγελίας"
 
-#: src/hooks/useOrderActions.tsx:50
+#: src/hooks/useOrderActions.tsx:51
 msgid "Order marked as paid"
 msgstr "Η παραγγελία επισημάνθηκε ως πληρωμένη"
 
@@ -7805,7 +7805,7 @@ msgstr "Σύνοψη Παραγγελίας"
 msgid "Order timeout"
 msgstr "Λήξη χρόνου παραγγελίας"
 
-#: src/components/modals/RefundOrderModal/index.tsx:79
+#: src/components/modals/RefundOrderModal/index.tsx:86
 msgid "Order Total"
 msgstr "Σύνολο Παραγγελίας"
 
@@ -7972,7 +7972,7 @@ msgstr "Εξερχόμενα Μηνύματα"
 msgid "Override"
 msgstr "Παράκαμψη"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:133
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:137
 msgid "Override fees on this organizer"
 msgstr "Παράκαμψη χρεώσεων για αυτόν τον διοργανωτή"
 
@@ -8029,7 +8029,7 @@ msgstr "Πληρωμένο"
 msgid "Paid Accounts"
 msgstr "Πληρωμένοι Λογαριασμοί"
 
-#: src/components/modals/RefundOrderModal/index.tsx:110
+#: src/components/modals/RefundOrderModal/index.tsx:117
 msgid "Partial refund"
 msgstr "Μερική επιστροφή"
 
@@ -8244,20 +8244,20 @@ msgstr "Ποσοστό"
 msgid "Percentage Amount"
 msgstr "Ποσοστό"
 
-#: src/components/routes/admin/Configurations/index.tsx:101
-#: src/components/routes/admin/Configurations/index.tsx:247
+#: src/components/routes/admin/Configurations/index.tsx:99
+#: src/components/routes/admin/Configurations/index.tsx:251
 msgid "Percentage Fee"
 msgstr "Τέλος Ποσοστού"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:137
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:141
 msgid "Percentage fee (%)"
 msgstr "Ποσοστιαία χρέωση (%)"
 
-#: src/components/routes/admin/Configurations/index.tsx:175
+#: src/components/routes/admin/Configurations/index.tsx:173
 msgid "Percentage must be between 0 and 100"
 msgstr "Το ποσοστό πρέπει να είναι μεταξύ 0 και 100"
 
-#: src/components/routes/admin/Configurations/index.tsx:248
+#: src/components/routes/admin/Configurations/index.tsx:252
 msgid "Percentage of transaction amount"
 msgstr "Ποσοστό ποσού συναλλαγής"
 
@@ -8410,7 +8410,7 @@ msgstr "Παρακαλώ εισάγετε τον 5ψήφιο κωδικό"
 msgid "Please enter your VAT number"
 msgstr "Παρακαλώ εισάγετε τον αριθμό ΦΠΑ σας"
 
-#: src/components/modals/CancelOrderModal/index.tsx:65
+#: src/components/modals/CancelOrderModal/index.tsx:63
 msgid "Please Note"
 msgstr "Σημειώστε"
 
@@ -8465,7 +8465,7 @@ msgid "Please wait while we prepare your attendees for export..."
 msgstr "Παρακαλώ περιμένετε ενώ προετοιμάζουμε τους συμμετέχοντες σας για εξαγωγή..."
 
 #: src/components/layouts/Checkout/index.tsx:187
-#: src/hooks/useOrderActions.tsx:76
+#: src/hooks/useOrderActions.tsx:77
 msgid "Please wait while we prepare your invoice..."
 msgstr "Παρακαλώ περιμένετε ενώ προετοιμάζουμε το τιμολόγιό σας..."
 
@@ -8586,7 +8586,7 @@ msgstr "Εκτύπωση σε PDF"
 msgid "Privacy Policy"
 msgstr "Πολιτική Απορρήτου"
 
-#: src/components/modals/RefundOrderModal/index.tsx:151
+#: src/components/modals/RefundOrderModal/index.tsx:158
 msgid "Process Refund"
 msgstr "Επεξεργασία Επιστροφής"
 
@@ -8829,7 +8829,7 @@ msgstr "Check-in με κωδικό QR"
 msgid "Qty"
 msgstr "Ποσ."
 
-#: src/components/common/NumberSelector/index.tsx:125
+#: src/components/common/NumberSelector/index.tsx:127
 msgid "Quantity"
 msgstr "Ποσότητα"
 
@@ -8969,6 +8969,10 @@ msgstr "Οι παραλήπτες είναι διαθέσιμοι αφού απ�
 msgid "Recommended"
 msgstr "Προτεινόμενο"
 
+#: src/components/modals/RefundOrderModal/index.tsx:158
+msgid "Record Refund"
+msgstr "Καταγραφή επιστροφής χρημάτων"
+
 #: src/components/common/EventCard/index.tsx:209
 #: src/components/common/EventCard/index.tsx:322
 msgid "Recurring"
@@ -9014,7 +9018,7 @@ msgstr "Επιστροφή χρημάτων για όλες τις παραγγ�
 msgid "Refund all orders for this date"
 msgstr "Επιστροφή χρημάτων για όλες τις παραγγελίες αυτής της ημερομηνίας"
 
-#: src/components/modals/RefundOrderModal/index.tsx:108
+#: src/components/modals/RefundOrderModal/index.tsx:115
 msgid "Refund amount"
 msgstr "Ποσό επιστροφής"
 
@@ -9026,11 +9030,11 @@ msgstr "Η επιστροφή απέτυχε"
 msgid "Refund Failed"
 msgstr "Αποτυχία Επιστροφής"
 
-#: src/hooks/useOrderActions.tsx:135
+#: src/hooks/useOrderActions.tsx:133
 msgid "Refund order"
 msgstr "Επιστροφή παραγγελίας"
 
-#: src/components/modals/RefundOrderModal/index.tsx:192
+#: src/components/modals/RefundOrderModal/index.tsx:199
 msgid "Refund Order {0}"
 msgstr "Επιστροφή Παραγγελίας {0}"
 
@@ -9042,6 +9046,10 @@ msgstr "Επιστροφή σε εκκρεμότητα"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:70
 msgid "Refund Pending"
 msgstr "Επιστροφή σε Εκκρεμότητα"
+
+#: src/components/modals/RefundOrderModal/index.tsx:60
+msgid "Refund recorded successfully."
+msgstr "Η επιστροφή χρημάτων καταγράφηκε με επιτυχία."
 
 #: src/components/routes/event/orders.tsx:60
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:278
@@ -9185,7 +9193,7 @@ msgstr "Επαναποστολή σε {resendCooldown}δ"
 msgid "Resend invitation"
 msgstr "Επαναποστολή πρόσκλησης"
 
-#: src/hooks/useOrderActions.tsx:121
+#: src/hooks/useOrderActions.tsx:119
 msgid "Resend order email"
 msgstr "Επαναποστολή email παραγγελίας"
 
@@ -9447,7 +9455,7 @@ msgstr "Αποθήκευση"
 #: src/components/modals/ManageAttendeeModal/index.tsx:187
 #: src/components/modals/ManageOrderModal/index.tsx:212
 #: src/components/routes/admin/Announcements/index.tsx:502
-#: src/components/routes/admin/Configurations/index.tsx:269
+#: src/components/routes/admin/Configurations/index.tsx:273
 #: src/components/routes/event/HomepageDesigner/index.tsx:305
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:546
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:266
@@ -9455,7 +9463,7 @@ msgstr "Αποθήκευση"
 msgid "Save Changes"
 msgstr "Αποθήκευση Αλλαγών"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:160
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:164
 msgid "Save fee override"
 msgstr "Αποθήκευση παράκαμψης χρέωσης"
 
@@ -9483,7 +9491,7 @@ msgstr "Αποθήκευση Προτύπου"
 msgid "Save Ticket Design"
 msgstr "Αποθήκευση Σχεδιασμού Εισιτηρίου"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:202
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:206
 msgid "Save VAT settings"
 msgstr "Αποθήκευση ρυθμίσεων ΦΠΑ"
 
@@ -9499,7 +9507,7 @@ msgstr "Αποθηκευμένη τοποθεσία"
 msgid "Saved locations"
 msgstr "Αποθηκευμένες τοποθεσίες"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:153
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:157
 msgid "Saving an override creates a dedicated configuration for this organizer if it's currently on the system default."
 msgstr "Η αποθήκευση μιας παράκαμψης δημιουργεί ξεχωριστή διαμόρφωση για αυτόν τον διοργανωτή, αν αυτή τη στιγμή χρησιμοποιεί την προεπιλογή του συστήματος."
 
@@ -9940,7 +9948,7 @@ msgstr "Αποστολή email επιβεβαίωσης παραγγελίας �
 msgid "Send real-time order and attendee data to your external systems."
 msgstr "Αποστολή δεδομένων παραγγελίας και συμμετεχόντων σε πραγματικό χρόνο στα εξωτερικά συστήματα."
 
-#: src/components/modals/RefundOrderModal/index.tsx:125
+#: src/components/modals/RefundOrderModal/index.tsx:132
 msgid "Send refund notification email"
 msgstr "Αποστολή email ειδοποίησης επιστροφής"
 
@@ -10611,7 +10619,7 @@ msgstr "Υποσύνολο"
 
 #: src/components/common/OrganizerWebhookTable/index.tsx:149
 #: src/components/layouts/Checkout/index.tsx:190
-#: src/hooks/useOrderActions.tsx:79
+#: src/hooks/useOrderActions.tsx:80
 msgid "Success"
 msgstr "Επιτυχία"
 
@@ -10809,7 +10817,7 @@ msgstr "Σουηδικά"
 msgid "Switch Organizer"
 msgstr "Εναλλαγή Διοργανωτή"
 
-#: src/components/routes/admin/Configurations/index.tsx:86
+#: src/components/routes/admin/Configurations/index.tsx:81
 msgid "System Default"
 msgstr "Προεπιλογή Συστήματος"
 
@@ -10994,7 +11002,7 @@ msgstr "Η λίστα check-in που αναζητάτε δεν υπάρχει."
 msgid "The code will expire in 10 minutes. Check your spam folder if you don't see the email."
 msgstr "Ο κωδικός θα λήξει σε 10 λεπτά. Ελέγξτε τον φάκελο spam εάν δεν βλέπετε το email."
 
-#: src/components/routes/admin/Configurations/index.tsx:229
+#: src/components/routes/admin/Configurations/index.tsx:233
 msgid "The currency in which the fixed fee is defined. It will be converted to the order currency at checkout."
 msgstr "Το νόμισμα στο οποίο ορίζεται το σταθερό τέλος. Θα μετατραπεί στο νόμισμα παραγγελίας κατά το checkout."
 
@@ -11048,6 +11056,10 @@ msgstr "Ο σύνδεσμος που κάνατε κλικ δεν είναι έ�
 #: src/components/routes/product-widget/SelectProducts/index.tsx:800
 msgid "The maximum number of products for {0}is {1}"
 msgstr "Ο μέγιστος αριθμός προϊόντων για {0}είναι {1}"
+
+#: src/components/modals/CancelOrderModal/index.tsx:75
+msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
+msgstr "Η παραγγελία θα επισημανθεί ως επιστραφείσα. Θα πρέπει να επιστρέψετε την πληρωμή στον πελάτη μόνοι σας."
 
 #: src/components/layouts/PublicOrganizer/OrganizerNotFound/index.tsx:9
 #: src/components/layouts/PublicOrganizer/OrganizerNotFound/index.tsx:11
@@ -11141,11 +11153,11 @@ msgstr "Δεν υπάρχουν διαθέσιμα προϊόντα σε αυτ�
 msgid "There are no upcoming dates for this event"
 msgstr "Αυτή η εκδήλωση δεν έχει προσεχείς ημερομηνίες"
 
-#: src/components/modals/RefundOrderModal/index.tsx:175
+#: src/components/modals/RefundOrderModal/index.tsx:182
 msgid "There is a refund pending. Please wait for it to complete before requesting another refund."
 msgstr "Υπάρχει επιστροφή σε εκκρεμότητα. Παρακαλώ περιμένετε να ολοκληρωθεί πριν ζητήσετε άλλη."
 
-#: src/hooks/useOrderActions.tsx:51
+#: src/hooks/useOrderActions.tsx:52
 msgid "There was an error marking the order as paid"
 msgstr "Παρουσιάστηκε σφάλμα κατά τη σήμανση παραγγελίας ως πληρωμένη"
 
@@ -11153,7 +11165,7 @@ msgstr "Παρουσιάστηκε σφάλμα κατά τη σήμανση π�
 msgid "There was an error processing your request. Please try again."
 msgstr "Παρουσιάστηκε σφάλμα κατά την επεξεργασία του αιτήματός σας. Παρακαλώ δοκιμάστε ξανά."
 
-#: src/hooks/useOrderActions.tsx:58
+#: src/hooks/useOrderActions.tsx:59
 msgid "There was an error sending your message"
 msgstr "Παρουσιάστηκε σφάλμα κατά την αποστολή του μηνύματός σας"
 
@@ -11348,7 +11360,7 @@ msgstr "Αυτό το μήνυμα θα συμπεριληφθεί στο υπο
 msgid "This message will only be shown if order is completed successfully. Orders awaiting payment will not show this message"
 msgstr "Αυτό το μήνυμα θα εμφανίζεται μόνο εάν η παραγγελία ολοκληρωθεί επιτυχώς"
 
-#: src/components/routes/admin/Configurations/index.tsx:221
+#: src/components/routes/admin/Configurations/index.tsx:225
 msgid "This name is visible to end users"
 msgstr "Αυτό το όνομα είναι ορατό στους τελικούς χρήστες"
 
@@ -11360,7 +11372,7 @@ msgstr "Αυτή η ημερομηνία έχει καλυφθεί πλήρως"
 msgid "This order has already been paid."
 msgstr "Αυτή η παραγγελία έχει ήδη πληρωθεί."
 
-#: src/components/modals/RefundOrderModal/index.tsx:179
+#: src/components/modals/RefundOrderModal/index.tsx:186
 msgid "This order has already been refunded."
 msgstr "Αυτή η παραγγελία έχει ήδη επιστραφεί."
 
@@ -11391,6 +11403,10 @@ msgstr "Αυτή η παραγγελία εγκαταλείφθηκε. Μπορ�
 #: src/components/routes/product-widget/CollectInformation/index.tsx:388
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "Αυτή η παραγγελία ακυρώθηκε. Μπορείτε να ξεκινήσετε νέα παραγγελία ανά πάσα στιγμή."
+
+#: src/components/modals/RefundOrderModal/index.tsx:80
+msgid "This order was paid offline. Refunding it will only update your reporting — you will need to return the payment to the customer yourself."
+msgstr "Αυτή η παραγγελία πληρώθηκε εκτός σύνδεσης. Η επιστροφή χρημάτων θα ενημερώσει μόνο τις αναφορές σας — θα πρέπει να επιστρέψετε την πληρωμή στον πελάτη μόνοι σας."
 
 #: src/components/common/StatusToggle/index.tsx:83
 msgid "This organizer profile is not published yet"
@@ -12082,7 +12098,7 @@ msgstr "Η τοποθεσία ενημερώθηκε για {count} ημερομ
 msgid "Updates as you build the rule. Flip through months to sanity-check dates."
 msgstr "Ενημερώνεται καθώς δημιουργείτε τον κανόνα. Ξεφυλλίστε τους μήνες για να ελέγξετε τις ημερομηνίες."
 
-#: src/components/forms/ProductForm/ProductPreview.tsx:101
+#: src/components/forms/ProductForm/ProductPreview.tsx:100
 msgid "Updates as you type."
 msgstr "Ενημερώνεται καθώς πληκτρολογείτε."
 
@@ -12224,16 +12240,16 @@ msgid "Validating your VAT number..."
 msgstr "Επαλήθευση αριθμού ΦΠΑ..."
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:101
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:105
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:447
 msgid "VAT"
 msgstr "ΦΠΑ"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:195
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:199
 msgid "VAT country code"
 msgstr "Κωδικός χώρας ΦΠΑ"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:173
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:177
 msgid "VAT number"
 msgstr "ΑΦΜ / αριθμός ΦΠΑ"
 
@@ -12270,7 +12286,7 @@ msgstr "ΦΠΑ στο Τέλος"
 msgid "VAT Rate"
 msgstr "Συντελεστής ΦΠΑ"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:168
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:172
 msgid "VAT registered"
 msgstr "Εγγεγραμμένος στο ΦΠΑ"
 
@@ -12517,7 +12533,11 @@ msgstr "Λίστα Αναμονής Ενεργή"
 msgid "Waitlist offer expired"
 msgstr "Η προσφορά λίστας αναμονής έληξε"
 
-#: src/components/routes/admin/Configurations/index.tsx:213
+#: src/components/routes/admin/Configurations/index.tsx:217
+msgid "Warning: This is the {0} default configuration. Changes will affect every organizer automatically assigned this pricing."
+msgstr "Προειδοποίηση: Αυτή είναι η προεπιλεγμένη διαμόρφωση {0}. Οι αλλαγές θα επηρεάσουν κάθε διοργανωτή στον οποίο έχει εκχωρηθεί αυτόματα αυτή η τιμολόγηση."
+
+#: src/components/routes/admin/Configurations/index.tsx:211
 msgid "Warning: This is the system default configuration. Changes will affect all accounts that don't have a specific configuration assigned."
 msgstr "Προειδοποίηση: Αυτή είναι η προεπιλεγμένη ρύθμιση συστήματος. Οι αλλαγές θα επηρεάσουν όλους τους λογαριασμούς."
 
@@ -12889,7 +12909,7 @@ msgstr "Όταν είναι ενεργό, νέες εκδηλώσεις θα ε�
 msgid "When enabled, new events will display a marketing opt-in checkbox during checkout. This can be overridden per event."
 msgstr "Όταν είναι ενεργό, νέες εκδηλώσεις θα εμφανίζουν πλαίσιο εξουσιοδότησης μάρκετινγκ κατά το checkout."
 
-#: src/components/routes/admin/Configurations/index.tsx:260
+#: src/components/routes/admin/Configurations/index.tsx:264
 msgid "When enabled, no application fees will be charged on Stripe Connect transactions. Use this for countries where application fees are not supported."
 msgstr "Όταν είναι ενεργό, δεν θα χρεώνονται χρεώσεις εφαρμογής σε συναλλαγές Stripe Connect."
 
@@ -12997,7 +13017,7 @@ msgstr "Αλλάζετε το email σας σε <0>{0}</0>."
 msgid "You are impersonating <0>{0}</0> ({1})"
 msgstr "Υποκαθιστάτε τον <0>{0}</0> ({1})"
 
-#: src/components/modals/RefundOrderModal/index.tsx:140
+#: src/components/modals/RefundOrderModal/index.tsx:147
 msgid "You are issuing a partial refund. The customer will be refunded {0} {1}."
 msgstr "Εκδίδετε μερική επιστροφή. Ο πελάτης θα επιστραφεί {0} {1}."
 
@@ -13047,7 +13067,7 @@ msgstr "Δεν μπορείτε να διαγράψετε αυτή τη βαθμ
 msgid "You cannot edit the role or status of the account owner."
 msgstr "Δεν μπορείτε να επεξεργαστείτε τον ρόλο ή την κατάσταση του κατόχου λογαριασμού."
 
-#: src/components/modals/RefundOrderModal/index.tsx:170
+#: src/components/modals/RefundOrderModal/index.tsx:177
 msgid "You cannot refund a manually created order."
 msgstr "Δεν μπορείτε να επιστρέψετε χειροκίνητα δημιουργημένη παραγγελία."
 
@@ -13228,7 +13248,7 @@ msgstr "Το αίτημα αλλαγής email σε <0>{0}</0> εκκρεμεί.
 msgid "Your event is live!"
 msgstr "Η εκδήλωσή σας είναι δημοσιευμένη!"
 
-#: src/hooks/useOrderActions.tsx:57
+#: src/hooks/useOrderActions.tsx:58
 msgid "Your message has been sent"
 msgstr "Το μήνυμά σας εστάλη"
 
@@ -13301,7 +13321,7 @@ msgstr "Η πληρωμή σας απέτυχε. Παρακαλώ δοκιμάσ
 msgid "Your Plan"
 msgstr "Το Πλάνο σας"
 
-#: src/components/modals/RefundOrderModal/index.tsx:59
+#: src/components/modals/RefundOrderModal/index.tsx:60
 msgid "Your refund is processing."
 msgstr "Η επιστροφή σας επεξεργάζεται."
 

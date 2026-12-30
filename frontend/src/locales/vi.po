@@ -31,7 +31,7 @@ msgstr "'Chưa có gì để hiển thị'"
 msgid "(empty)"
 msgstr "(trống)"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:110
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:114
 msgid "(none)"
 msgstr "(không có)"
 
@@ -71,6 +71,10 @@ msgstr "{0} Có sẵn"
 #: src/components/modals/CreateTaxOrFeeModal/index.tsx:36
 msgid "{0} created successfully"
 msgstr "{0} đã tạo thành công"
+
+#: src/components/routes/admin/Configurations/index.tsx:84
+msgid "{0} Default"
+msgstr "Mặc định {0}"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:437
 msgid "{0} left"
@@ -549,7 +553,7 @@ msgstr "Cần hành động: Cần thông tin VAT"
 
 #: src/components/common/AdminEventsTable/index.tsx:112
 #: src/components/common/AffiliateTable/index.tsx:167
-#: src/components/common/EntityActions/index.tsx:27
+#: src/components/common/EntityActions/index.tsx:28
 #: src/components/common/OrdersTable/index.tsx:356
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:506
 #: src/components/common/WaitlistTable/index.tsx:56
@@ -1028,7 +1032,7 @@ msgstr "Đã có tài khoản? <0>{0}</0>"
 msgid "Already in"
 msgstr "Đã có sẵn"
 
-#: src/components/modals/RefundOrderModal/index.tsx:86
+#: src/components/modals/RefundOrderModal/index.tsx:93
 msgid "Already Refunded"
 msgstr "Đã hoàn tiền"
 
@@ -1036,11 +1040,11 @@ msgstr "Đã hoàn tiền"
 msgid "Already use Stripe on another organizer? Reuse that connection."
 msgstr "Bạn đã dùng Stripe ở một nhà tổ chức khác? Hãy dùng lại kết nối đó."
 
-#: src/components/modals/RefundOrderModal/index.tsx:132
+#: src/components/modals/RefundOrderModal/index.tsx:139
 msgid "Also cancel this order"
 msgstr "Cũng hủy đơn hàng này"
 
-#: src/components/modals/CancelOrderModal/index.tsx:75
+#: src/components/modals/CancelOrderModal/index.tsx:73
 msgid "Also refund this order"
 msgstr "Cũng hoàn tiền đơn hàng này"
 
@@ -1295,7 +1299,7 @@ msgstr "Bạn có chắc chắn muốn xóa đối tác này? Hành động này
 msgid "Are you sure you want to delete this announcement? Users will no longer see it."
 msgstr "Bạn có chắc muốn xóa thông báo này? Người dùng sẽ không còn thấy nó nữa."
 
-#: src/components/routes/admin/Configurations/index.tsx:40
+#: src/components/routes/admin/Configurations/index.tsx:35
 msgid "Are you sure you want to delete this configuration? This may affect accounts using it."
 msgstr "Bạn có chắc chắn muốn xóa cấu hình này không? Điều này có thể ảnh hưởng đến các tài khoản đang sử dụng nó."
 
@@ -1431,11 +1435,11 @@ msgstr "Hỏi một lần cho mỗi đơn hàng"
 msgid "Ask once per product"
 msgstr "Hỏi một lần cho mỗi sản phẩm"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:119
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:123
 msgid "Assign a different plan"
 msgstr "Gán gói khác"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:130
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:134
 msgid "Assign plan"
 msgstr "Gán gói"
 
@@ -1637,11 +1641,11 @@ msgstr "Có sẵn sau khi hoàn tất thanh toán"
 msgid "Available times on {dayName}"
 msgstr "Các giờ còn trống vào {dayName}"
 
-#: src/components/modals/RefundOrderModal/index.tsx:93
+#: src/components/modals/RefundOrderModal/index.tsx:100
 msgid "Available to Refund"
 msgstr "Có thể hoàn tiền"
 
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:52
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:52
 msgid "Available Tokens"
 msgstr "Token có sẵn"
 
@@ -1811,11 +1815,11 @@ msgstr "Cập nhật hàng loạt thất bại."
 msgid "Business"
 msgstr "Kinh doanh"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:190
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:194
 msgid "Business address"
 msgstr "Địa chỉ doanh nghiệp"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:185
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:189
 msgid "Business name"
 msgstr "Tên doanh nghiệp"
 
@@ -1864,7 +1868,7 @@ msgstr "Bằng cách đăng ký, bạn đồng ý với các <0>Điều khoản 
 msgid "By ticket type"
 msgstr "Theo loại vé"
 
-#: src/components/routes/admin/Configurations/index.tsx:259
+#: src/components/routes/admin/Configurations/index.tsx:263
 msgid "Bypass Application Fees"
 msgstr "Bỏ qua phí ứng dụng"
 
@@ -1930,7 +1934,7 @@ msgstr "Hủy"
 msgid "Cancel {count} date(s)"
 msgstr "Hủy {count} ngày"
 
-#: src/components/modals/RefundOrderModal/index.tsx:133
+#: src/components/modals/RefundOrderModal/index.tsx:140
 msgid "Cancel all products and release them back to the pool"
 msgstr "Hủy tất cả sản phẩm và trả lại pool có sẵn"
 
@@ -1958,7 +1962,7 @@ msgstr "Hủy yêu cầu xóa"
 msgid "Cancel email change"
 msgstr "Hủy thay đổi email"
 
-#: src/hooks/useOrderActions.tsx:156
+#: src/hooks/useOrderActions.tsx:154
 msgid "Cancel order"
 msgstr "Hủy đơn hàng"
 
@@ -1966,11 +1970,11 @@ msgstr "Hủy đơn hàng"
 msgid "Cancel Order"
 msgstr "Hủy đơn hàng"
 
-#: src/components/modals/CancelOrderModal/index.tsx:57
+#: src/components/modals/CancelOrderModal/index.tsx:55
 msgid "Cancel Order {0}"
 msgstr "Hủy đơn hàng {0}"
 
-#: src/components/modals/CancelOrderModal/index.tsx:66
+#: src/components/modals/CancelOrderModal/index.tsx:64
 msgid "Canceling will cancel all attendees associated with this order, and release the tickets back into the available pool."
 msgstr "Hủy sẽ hủy tất cả người tham dự liên quan đến đơn hàng này và trả vé về pool có sẵn."
 
@@ -2000,10 +2004,6 @@ msgstr "Hủy bỏ"
 #: src/components/routes/event/OccurrencesTab/index.tsx:237
 msgid "Cancelling {0} date(s). This may take a moment to complete."
 msgstr "Đang hủy {0} ngày. Có thể mất một lát."
-
-#: src/components/routes/admin/Configurations/index.tsx:36
-msgid "Cannot delete the system default configuration"
-msgstr "Không thể xóa cấu hình mặc định của hệ thống"
 
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:42
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:503
@@ -2293,7 +2293,7 @@ msgstr "Tiếng Trung (Phồn thể)"
 msgid "Choose a color for your background"
 msgstr "Chọn một màu cho nền của bạn"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:123
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:127
 msgid "Choose a configuration"
 msgstr "Chọn một cấu hình"
 
@@ -2392,7 +2392,7 @@ msgstr "đóng"
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:208
 #: src/components/modals/JoinWaitlistModal/index.tsx:116
 #: src/components/modals/JoinWaitlistModal/index.tsx:143
-#: src/components/modals/RefundOrderModal/index.tsx:163
+#: src/components/modals/RefundOrderModal/index.tsx:170
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:872
 #: src/components/routes/product-widget/SelectProducts/index.tsx:952
 msgid "Close"
@@ -2554,7 +2554,7 @@ msgstr "Soạn"
 msgid "Conference Center"
 msgstr "Trung tâm hội nghị"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:100
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:104
 msgid "Configuration"
 msgstr "Cấu hình"
 
@@ -2562,24 +2562,24 @@ msgstr "Cấu hình"
 msgid "Configuration assigned"
 msgstr "Đã gán cấu hình"
 
-#: src/components/routes/admin/Configurations/index.tsx:196
+#: src/components/routes/admin/Configurations/index.tsx:194
 msgid "Configuration created successfully"
 msgstr "Cấu hình đã được tạo thành công"
 
-#: src/components/routes/admin/Configurations/index.tsx:42
+#: src/components/routes/admin/Configurations/index.tsx:37
 msgid "Configuration deleted successfully"
 msgstr "Cấu hình đã được xóa thành công"
 
-#: src/components/routes/admin/Configurations/index.tsx:75
+#: src/components/routes/admin/Configurations/index.tsx:70
 msgid "Configuration names are visible to end users. Fixed fees will be converted to the order currency at the current exchange rate."
 msgstr "Tên cấu hình hiển thị với người dùng cuối. Phí cố định sẽ được chuyển đổi sang đơn vị tiền tệ của đơn hàng theo tỷ giá hối đoái hiện tại."
 
-#: src/components/routes/admin/Configurations/index.tsx:196
+#: src/components/routes/admin/Configurations/index.tsx:194
 msgid "Configuration updated successfully"
 msgstr "Cấu hình đã được cập nhật thành công"
 
 #: src/components/layouts/Admin/index.tsx:23
-#: src/components/routes/admin/Configurations/index.tsx:65
+#: src/components/routes/admin/Configurations/index.tsx:60
 msgid "Configurations"
 msgstr "Cấu hình"
 
@@ -2837,7 +2837,7 @@ msgstr "Sao chép URL check-in"
 msgid "Copy Code"
 msgstr "Sao chép mã"
 
-#: src/hooks/useOrderActions.tsx:142
+#: src/hooks/useOrderActions.tsx:140
 msgid "Copy customer link"
 msgstr "Sao chép liên kết khách hàng"
 
@@ -3032,9 +3032,9 @@ msgstr "Tạo thể loại"
 msgid "Create Check-In List"
 msgstr "Tạo danh sách check-in"
 
-#: src/components/routes/admin/Configurations/index.tsx:70
-#: src/components/routes/admin/Configurations/index.tsx:207
-#: src/components/routes/admin/Configurations/index.tsx:269
+#: src/components/routes/admin/Configurations/index.tsx:65
+#: src/components/routes/admin/Configurations/index.tsx:205
+#: src/components/routes/admin/Configurations/index.tsx:273
 msgid "Create Configuration"
 msgstr "Tạo cấu hình"
 
@@ -3185,7 +3185,7 @@ msgstr "Tiền tệ"
 msgid "Current Password"
 msgstr "Mật khẩu hiện tại"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:107
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:111
 msgid "Currently assigned"
 msgstr "Đang được gán"
 
@@ -3227,11 +3227,11 @@ msgstr "Mẫu tùy chỉnh"
 msgid "Customer"
 msgstr "Khách hàng"
 
-#: src/hooks/useOrderActions.tsx:64
+#: src/hooks/useOrderActions.tsx:65
 msgid "Customer link copied to clipboard"
 msgstr "Đã sao chép liên kết khách hàng vào clipboard"
 
-#: src/components/modals/RefundOrderModal/index.tsx:126
+#: src/components/modals/RefundOrderModal/index.tsx:133
 msgid "Customer will receive an email confirming the refund"
 msgstr "Khách hàng sẽ nhận email xác nhận hoàn tiền"
 
@@ -3316,7 +3316,7 @@ msgstr "Khiêu vũ"
 #: src/components/common/CapacityAssignmentList/index.tsx:153
 #: src/components/common/CheckInListList/index.tsx:174
 #: src/components/common/CheckInListTable/index.tsx:223
-#: src/components/common/EntityActions/index.tsx:57
+#: src/components/common/EntityActions/index.tsx:58
 #: src/components/common/LocationsTable/index.tsx:68
 #: src/components/common/OrganizerWebhookTable/index.tsx:116
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:532
@@ -3327,7 +3327,7 @@ msgid "Danger zone"
 msgstr "Vùng nguy hiểm"
 
 #: src/components/common/DangerZone/index.tsx:30
-#: src/components/common/EntityActions/index.tsx:31
+#: src/components/common/EntityActions/index.tsx:32
 #: src/components/routes/account/ManageAccount/index.tsx:36
 #: src/components/routes/account/ManageAccount/sections/DangerZone/index.tsx:80
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:555
@@ -3453,12 +3453,12 @@ msgstr "Từ chối"
 msgid "Decrease"
 msgstr "Giảm"
 
-#: src/components/common/NumberSelector/index.tsx:109
+#: src/components/common/NumberSelector/index.tsx:111
 msgid "Decrease quantity"
 msgstr "Giảm số lượng"
 
 #: src/components/common/CheckInListTable/index.tsx:78
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:113
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:117
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:221
 msgid "Default"
 msgstr "Mặc định"
@@ -3775,7 +3775,7 @@ msgstr "Tải xuống .ics"
 msgid "Download CSV"
 msgstr "Tải xuống CSV"
 
-#: src/hooks/useOrderActions.tsx:149
+#: src/hooks/useOrderActions.tsx:147
 msgid "Download invoice"
 msgstr "Tải xuống hóa đơn"
 
@@ -3792,7 +3792,7 @@ msgid "Download sales, attendee, and financial reports for all completed orders.
 msgstr "Tải xuống báo cáo bán hàng, người tham dự và tài chính cho tất cả đơn hàng đã hoàn thành."
 
 #: src/components/layouts/Checkout/index.tsx:186
-#: src/hooks/useOrderActions.tsx:75
+#: src/hooks/useOrderActions.tsx:76
 msgid "Downloading Invoice"
 msgstr "Tải xuống hóa đơn"
 
@@ -3885,7 +3885,7 @@ msgstr "ví dụ: Mua vé, Đăng ký ngay"
 msgid "e.g., Important update about your tickets"
 msgstr "ví dụ: Cập nhật quan trọng về vé của bạn"
 
-#: src/components/routes/admin/Configurations/index.tsx:222
+#: src/components/routes/admin/Configurations/index.tsx:226
 msgid "e.g., Standard, Premium, Enterprise"
 msgstr "ví dụ: Tiêu chuẩn, Cao cấp, Doanh nghiệp"
 
@@ -3912,7 +3912,7 @@ msgstr "Ưu đãi sớm"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:52
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:240
 #: src/hooks/useAttendeeActions.tsx:82
-#: src/hooks/useOrderActions.tsx:106
+#: src/hooks/useOrderActions.tsx:104
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
@@ -3972,7 +3972,7 @@ msgstr "Chỉnh sửa danh sách check-in"
 msgid "Edit Code"
 msgstr "Chỉnh sửa mã"
 
-#: src/components/routes/admin/Configurations/index.tsx:207
+#: src/components/routes/admin/Configurations/index.tsx:205
 msgid "Edit Configuration"
 msgstr "Chỉnh sửa cấu hình"
 
@@ -4392,7 +4392,7 @@ msgstr "Các mục sẽ xuất hiện ở đây khi khách hàng tham gia danh s
 
 #: src/components/common/OrganizerWebhookTable/index.tsx:149
 #: src/components/layouts/Checkout/index.tsx:194
-#: src/hooks/useOrderActions.tsx:83
+#: src/hooks/useOrderActions.tsx:84
 msgid "Error"
 msgstr "Lỗi"
 
@@ -4767,7 +4767,7 @@ msgstr "Không hủy được các ngày"
 msgid "Failed to cancel message"
 msgstr "Không thể hủy tin nhắn"
 
-#: src/components/modals/CancelOrderModal/index.tsx:46
+#: src/components/modals/CancelOrderModal/index.tsx:44
 msgid "Failed to cancel order"
 msgstr "Không thể hủy đơn hàng"
 
@@ -4775,7 +4775,7 @@ msgstr "Không thể hủy đơn hàng"
 msgid "Failed to create affiliate"
 msgstr "Không thể tạo đối tác"
 
-#: src/components/routes/admin/Configurations/index.tsx:200
+#: src/components/routes/admin/Configurations/index.tsx:198
 msgid "Failed to create configuration"
 msgstr "Không thể tạo cấu hình"
 
@@ -4797,7 +4797,7 @@ msgstr "Không thể tạo mẫu"
 msgid "Failed to delete announcement"
 msgstr "Không thể xóa thông báo"
 
-#: src/components/routes/admin/Configurations/index.tsx:43
+#: src/components/routes/admin/Configurations/index.tsx:38
 msgid "Failed to delete configuration"
 msgstr "Không thể xóa cấu hình"
 
@@ -4845,7 +4845,7 @@ msgid "Failed to delete template"
 msgstr "Không thể xóa mẫu"
 
 #: src/components/layouts/Checkout/index.tsx:195
-#: src/hooks/useOrderActions.tsx:84
+#: src/hooks/useOrderActions.tsx:85
 msgid "Failed to download invoice. Please try again."
 msgstr "Không thể tải hóa đơn. Vui lòng thử lại."
 
@@ -4992,7 +4992,7 @@ msgstr "Không thể cập nhật câu trả lời."
 msgid "Failed to update attendee"
 msgstr "Không thể cập nhật người tham dự"
 
-#: src/components/routes/admin/Configurations/index.tsx:200
+#: src/components/routes/admin/Configurations/index.tsx:198
 msgid "Failed to update configuration"
 msgstr "Không thể cập nhật cấu hình"
 
@@ -5050,7 +5050,7 @@ msgstr "Tháng 2"
 msgid "Fee"
 msgstr "Phí"
 
-#: src/components/routes/admin/Configurations/index.tsx:228
+#: src/components/routes/admin/Configurations/index.tsx:232
 msgid "Fee Currency"
 msgstr "Đơn vị tiền tệ phí"
 
@@ -5070,7 +5070,7 @@ msgstr "Đã lưu phí tùy chỉnh"
 msgid "Fees"
 msgstr "Các khoản phí"
 
-#: src/components/routes/admin/Configurations/index.tsx:89
+#: src/components/routes/admin/Configurations/index.tsx:87
 msgid "Fees Bypassed"
 msgstr "Phí đã bỏ qua"
 
@@ -5203,20 +5203,20 @@ msgstr "Đã sửa"
 msgid "Fixed amount"
 msgstr "Số tiền cố định"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:145
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:149
 msgid "Fixed fee"
 msgstr "Phí cố định"
 
-#: src/components/routes/admin/Configurations/index.tsx:94
-#: src/components/routes/admin/Configurations/index.tsx:236
+#: src/components/routes/admin/Configurations/index.tsx:92
+#: src/components/routes/admin/Configurations/index.tsx:240
 msgid "Fixed Fee"
 msgstr "Phí cố định"
 
-#: src/components/routes/admin/Configurations/index.tsx:237
+#: src/components/routes/admin/Configurations/index.tsx:241
 msgid "Fixed fee charged per transaction"
 msgstr "Phí cố định được tính cho mỗi giao dịch"
 
-#: src/components/routes/admin/Configurations/index.tsx:173
+#: src/components/routes/admin/Configurations/index.tsx:171
 msgid "Fixed fee must be 0 or greater"
 msgstr "Phí cố định phải bằng 0 hoặc lớn hơn"
 
@@ -5311,7 +5311,7 @@ msgstr "Toàn quyền sở hữu dữ liệu"
 msgid "Full event"
 msgstr "Toàn bộ sự kiện"
 
-#: src/components/modals/RefundOrderModal/index.tsx:110
+#: src/components/modals/RefundOrderModal/index.tsx:117
 msgid "Full refund"
 msgstr "Hoàn tiền toàn bộ"
 
@@ -5693,7 +5693,7 @@ msgstr "Mã này có thể được sử dụng bao nhiêu lần?"
 msgid "How VAT is applied to the platform fees we charge you."
 msgstr "Cách áp dụng VAT cho phí nền tảng mà chúng tôi thu của bạn."
 
-#: src/components/common/Editor/index.tsx:90
+#: src/components/common/Editor/Editor.tsx:90
 msgid "HTML character limit exceeded: {htmlLength}/{maxLength}"
 msgstr "Vượt quá giới hạn ký tự HTML: {htmllesth}/{maxlength}"
 
@@ -5873,7 +5873,7 @@ msgstr "Bao gồm 1 sản phẩm"
 msgid "Increase"
 msgstr "Tăng"
 
-#: src/components/common/NumberSelector/index.tsx:136
+#: src/components/common/NumberSelector/index.tsx:138
 msgid "Increase quantity"
 msgstr "Tăng số lượng"
 
@@ -5887,8 +5887,8 @@ msgstr "Người tham dự riêng lẻ"
 msgid "Insert Image"
 msgstr "Chèn hình ảnh"
 
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:43
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:44
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:43
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:44
 msgid "Insert Liquid Token"
 msgstr "Chèn token Liquid"
 
@@ -5971,7 +5971,7 @@ msgid "Invoice"
 msgstr "Hóa đơn"
 
 #: src/components/layouts/Checkout/index.tsx:191
-#: src/hooks/useOrderActions.tsx:80
+#: src/hooks/useOrderActions.tsx:81
 msgid "Invoice downloaded successfully"
 msgstr "Hóa đơn được tải xuống thành công"
 
@@ -6308,8 +6308,8 @@ msgstr "Ngày đã tải"
 msgid "Loading preview..."
 msgstr "Đang tải xem trước..."
 
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:26
-#: src/components/common/Editor/Controls/LiquidTokenControl.tsx:27
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:26
+#: src/components/common/Editor/Controls/LiquidTokenControl/LiquidTokenControl.tsx:27
 msgid "Loading tokens..."
 msgstr "Đang tải token..."
 
@@ -6430,7 +6430,7 @@ msgstr "Làm cho câu hỏi này bắt buộc"
 #: src/components/common/CapacityAssignmentList/index.tsx:140
 #: src/components/common/CheckInListList/index.tsx:143
 #: src/components/common/CheckInListTable/index.tsx:219
-#: src/components/common/EntityActions/index.tsx:43
+#: src/components/common/EntityActions/index.tsx:44
 #: src/components/common/LocationsTable/index.tsx:57
 #: src/components/common/OrganizerWebhookTable/index.tsx:96
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:500
@@ -6441,7 +6441,7 @@ msgstr "Làm cho câu hỏi này bắt buộc"
 msgid "Manage"
 msgstr "Quản lý"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:97
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:101
 msgid "Manage {0}"
 msgstr "Quản lý {0}"
 
@@ -6461,7 +6461,7 @@ msgstr "Quản lý sự kiện"
 msgid "Manage on Stripe"
 msgstr "Quản lý trên Stripe"
 
-#: src/hooks/useOrderActions.tsx:99
+#: src/hooks/useOrderActions.tsx:97
 msgid "Manage order"
 msgstr "Quản lý đơn hàng"
 
@@ -6528,11 +6528,11 @@ msgstr "Xác minh thủ công"
 msgid "March"
 msgstr "Tháng 3"
 
-#: src/hooks/useOrderActions.tsx:128
+#: src/hooks/useOrderActions.tsx:126
 msgid "Mark as paid"
 msgstr "Đánh dấu đã trả tiền"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:180
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:184
 msgid "Mark as validated (admin override)"
 msgstr "Đánh dấu là đã xác thực (quản trị viên phê duyệt)"
 
@@ -6584,7 +6584,7 @@ msgstr "Tin nhắn cho người tham dự"
 msgid "Message attendees with specific tickets"
 msgstr "Nhắn tin cho người tham dự có vé cụ thể"
 
-#: src/hooks/useOrderActions.tsx:114
+#: src/hooks/useOrderActions.tsx:112
 msgid "Message buyer"
 msgstr "Tin nhắn cho người mua"
 
@@ -6715,7 +6715,7 @@ msgstr "tháng"
 msgid "more"
 msgstr "nữa"
 
-#: src/components/common/EntityActions/index.tsx:98
+#: src/components/common/EntityActions/index.tsx:159
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:171
 msgid "More actions"
 msgstr "Thao tác khác"
@@ -6779,7 +6779,7 @@ msgstr "Nam placerat elementum..."
 #: src/components/forms/TaxAndFeeForm/index.tsx:61
 #: src/components/modals/DuplicateEventModal/index.tsx:112
 #: src/components/routes/account/ManageAccount/sections/AccountSettings/index.tsx:63
-#: src/components/routes/admin/Configurations/index.tsx:220
+#: src/components/routes/admin/Configurations/index.tsx:224
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:80
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:235
 msgid "Name"
@@ -6788,11 +6788,11 @@ msgstr "Tên"
 #: src/components/common/ContactOrganizerModal/index.tsx:32
 #: src/components/modals/CreateAffiliateModal/index.tsx:28
 #: src/components/modals/EditAffiliateModal/index.tsx:33
-#: src/components/routes/admin/Configurations/index.tsx:169
+#: src/components/routes/admin/Configurations/index.tsx:167
 msgid "Name is required"
 msgstr "Tên là bắt buộc"
 
-#: src/components/routes/admin/Configurations/index.tsx:170
+#: src/components/routes/admin/Configurations/index.tsx:168
 msgid "Name must be less than 255 characters"
 msgstr "Tên phải ít hơn 255 ký tự"
 
@@ -6937,7 +6937,7 @@ msgstr "Hết chỗ"
 msgid "No Capacity Assignments"
 msgstr "Không có phân bổ sức chứa"
 
-#: src/components/common/KpiGrid/index.tsx:57
+#: src/components/common/KpiGrid/index.tsx:58
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:212
 msgid "No change"
 msgstr "Không thay đổi"
@@ -6955,7 +6955,7 @@ msgstr "Không có danh sách đăng ký nào cho sự kiện này."
 msgid "No check-ins yet"
 msgstr "Chưa có check-in nào"
 
-#: src/components/routes/admin/Configurations/index.tsx:127
+#: src/components/routes/admin/Configurations/index.tsx:125
 msgid "No configurations found"
 msgstr "Không tìm thấy cấu hình"
 
@@ -7723,11 +7723,11 @@ msgstr "Chi tiết đơn hàng"
 msgid "Order Details"
 msgstr "Chi tiết đơn hàng"
 
-#: src/components/modals/CancelOrderModal/index.tsx:40
+#: src/components/modals/CancelOrderModal/index.tsx:38
 msgid "Order has been canceled and refunded. The order owner has been notified."
 msgstr "Đơn hàng đã được hủy và hoàn tiền. Chủ đơn hàng đã được thông báo."
 
-#: src/components/modals/CancelOrderModal/index.tsx:41
+#: src/components/modals/CancelOrderModal/index.tsx:39
 msgid "Order has been canceled and the order owner has been notified."
 msgstr "Đơn hàng đã bị hủy và chủ sở hữu đơn hàng đã được thông báo."
 
@@ -7744,7 +7744,7 @@ msgstr "Mã đơn hàng"
 msgid "Order limits"
 msgstr "Giới hạn đơn hàng"
 
-#: src/hooks/useOrderActions.tsx:50
+#: src/hooks/useOrderActions.tsx:51
 msgid "Order marked as paid"
 msgstr "Đơn hàng được đánh dấu là đã thanh toán"
 
@@ -7805,7 +7805,7 @@ msgstr "Tóm tắt đơn hàng"
 msgid "Order timeout"
 msgstr "Thời gian chờ đơn hàng"
 
-#: src/components/modals/RefundOrderModal/index.tsx:79
+#: src/components/modals/RefundOrderModal/index.tsx:86
 msgid "Order Total"
 msgstr "Tổng đơn hàng"
 
@@ -7972,7 +7972,7 @@ msgstr "Tin nhắn đi"
 msgid "Override"
 msgstr "Tùy chỉnh"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:133
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:137
 msgid "Override fees on this organizer"
 msgstr "Tùy chỉnh phí cho nhà tổ chức này"
 
@@ -8029,7 +8029,7 @@ msgstr "Đã thanh toán"
 msgid "Paid Accounts"
 msgstr "Tài khoản trả phí"
 
-#: src/components/modals/RefundOrderModal/index.tsx:110
+#: src/components/modals/RefundOrderModal/index.tsx:117
 msgid "Partial refund"
 msgstr "Hoàn tiền một phần"
 
@@ -8244,20 +8244,20 @@ msgstr "Tỷ lệ phần trăm"
 msgid "Percentage Amount"
 msgstr "Tỷ lệ phần trăm"
 
-#: src/components/routes/admin/Configurations/index.tsx:101
-#: src/components/routes/admin/Configurations/index.tsx:247
+#: src/components/routes/admin/Configurations/index.tsx:99
+#: src/components/routes/admin/Configurations/index.tsx:251
 msgid "Percentage Fee"
 msgstr "Phí phần trăm"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:137
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:141
 msgid "Percentage fee (%)"
 msgstr "Phí theo phần trăm (%)"
 
-#: src/components/routes/admin/Configurations/index.tsx:175
+#: src/components/routes/admin/Configurations/index.tsx:173
 msgid "Percentage must be between 0 and 100"
 msgstr "Phần trăm phải từ 0 đến 100"
 
-#: src/components/routes/admin/Configurations/index.tsx:248
+#: src/components/routes/admin/Configurations/index.tsx:252
 msgid "Percentage of transaction amount"
 msgstr "Phần trăm của số tiền giao dịch"
 
@@ -8410,7 +8410,7 @@ msgstr "Vui lòng nhập mã 5 chữ số"
 msgid "Please enter your VAT number"
 msgstr "Vui lòng nhập mã số VAT của bạn"
 
-#: src/components/modals/CancelOrderModal/index.tsx:65
+#: src/components/modals/CancelOrderModal/index.tsx:63
 msgid "Please Note"
 msgstr "Xin lưu ý"
 
@@ -8465,7 +8465,7 @@ msgid "Please wait while we prepare your attendees for export..."
 msgstr "Vui lòng đợi trong khi chúng tôi chuẩn bị cho người tham dự xuất ra..."
 
 #: src/components/layouts/Checkout/index.tsx:187
-#: src/hooks/useOrderActions.tsx:76
+#: src/hooks/useOrderActions.tsx:77
 msgid "Please wait while we prepare your invoice..."
 msgstr "Vui lòng đợi trong khi chúng tôi chuẩn bị hóa đơn của bạn ..."
 
@@ -8586,7 +8586,7 @@ msgstr "In ra PDF"
 msgid "Privacy Policy"
 msgstr "Chính sách quyền riêng tư"
 
-#: src/components/modals/RefundOrderModal/index.tsx:151
+#: src/components/modals/RefundOrderModal/index.tsx:158
 msgid "Process Refund"
 msgstr "Xử lý hoàn tiền"
 
@@ -8829,7 +8829,7 @@ msgstr "Check-in bằng mã QR"
 msgid "Qty"
 msgstr "SL"
 
-#: src/components/common/NumberSelector/index.tsx:125
+#: src/components/common/NumberSelector/index.tsx:127
 msgid "Quantity"
 msgstr "Số lượng"
 
@@ -8969,6 +8969,10 @@ msgstr "Người nhận sẽ có sau khi tin nhắn được gửi"
 msgid "Recommended"
 msgstr "Được đề xuất"
 
+#: src/components/modals/RefundOrderModal/index.tsx:158
+msgid "Record Refund"
+msgstr "Ghi nhận hoàn tiền"
+
 #: src/components/common/EventCard/index.tsx:209
 #: src/components/common/EventCard/index.tsx:322
 msgid "Recurring"
@@ -9014,7 +9018,7 @@ msgstr "Hoàn tiền toàn bộ đơn hàng của những ngày này"
 msgid "Refund all orders for this date"
 msgstr "Hoàn tiền toàn bộ đơn hàng của ngày này"
 
-#: src/components/modals/RefundOrderModal/index.tsx:108
+#: src/components/modals/RefundOrderModal/index.tsx:115
 msgid "Refund amount"
 msgstr "Số tiền hoàn lại"
 
@@ -9026,11 +9030,11 @@ msgstr "Hoàn tiền thất bại"
 msgid "Refund Failed"
 msgstr "Hoàn tiền không thành công"
 
-#: src/hooks/useOrderActions.tsx:135
+#: src/hooks/useOrderActions.tsx:133
 msgid "Refund order"
 msgstr "Lệnh hoàn trả"
 
-#: src/components/modals/RefundOrderModal/index.tsx:192
+#: src/components/modals/RefundOrderModal/index.tsx:199
 msgid "Refund Order {0}"
 msgstr "Hoàn tiền đơn hàng {0}"
 
@@ -9042,6 +9046,10 @@ msgstr "Hoàn tiền đang chờ"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:70
 msgid "Refund Pending"
 msgstr "Hoàn tiền chờ xử lý"
+
+#: src/components/modals/RefundOrderModal/index.tsx:60
+msgid "Refund recorded successfully."
+msgstr "Đã ghi nhận hoàn tiền thành công."
 
 #: src/components/routes/event/orders.tsx:60
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:278
@@ -9185,7 +9193,7 @@ msgstr "Gửi lại sau {resendCooldown}s"
 msgid "Resend invitation"
 msgstr "Gửi lại lời mời"
 
-#: src/hooks/useOrderActions.tsx:121
+#: src/hooks/useOrderActions.tsx:119
 msgid "Resend order email"
 msgstr "Gửi lại email đơn hàng"
 
@@ -9447,7 +9455,7 @@ msgstr "Lưu"
 #: src/components/modals/ManageAttendeeModal/index.tsx:187
 #: src/components/modals/ManageOrderModal/index.tsx:212
 #: src/components/routes/admin/Announcements/index.tsx:502
-#: src/components/routes/admin/Configurations/index.tsx:269
+#: src/components/routes/admin/Configurations/index.tsx:273
 #: src/components/routes/event/HomepageDesigner/index.tsx:305
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:546
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:266
@@ -9455,7 +9463,7 @@ msgstr "Lưu"
 msgid "Save Changes"
 msgstr "Lưu thay đổi"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:160
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:164
 msgid "Save fee override"
 msgstr "Lưu phí tùy chỉnh"
 
@@ -9483,7 +9491,7 @@ msgstr "Lưu mẫu"
 msgid "Save Ticket Design"
 msgstr "Lưu thiết kế vé"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:202
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:206
 msgid "Save VAT settings"
 msgstr "Lưu cài đặt VAT"
 
@@ -9499,7 +9507,7 @@ msgstr "Địa điểm đã lưu"
 msgid "Saved locations"
 msgstr "Địa điểm đã lưu"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:153
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:157
 msgid "Saving an override creates a dedicated configuration for this organizer if it's currently on the system default."
 msgstr "Khi lưu một tùy chỉnh, hệ thống sẽ tạo cấu hình riêng cho nhà tổ chức này nếu hiện họ đang dùng mặc định của hệ thống."
 
@@ -9940,7 +9948,7 @@ msgstr "Gửi email xác nhận và vé"
 msgid "Send real-time order and attendee data to your external systems."
 msgstr "Gửi dữ liệu đơn hàng và người tham dự theo thời gian thực đến hệ thống bên ngoài của bạn."
 
-#: src/components/modals/RefundOrderModal/index.tsx:125
+#: src/components/modals/RefundOrderModal/index.tsx:132
 msgid "Send refund notification email"
 msgstr "Gửi email thông báo hoàn tiền"
 
@@ -10611,7 +10619,7 @@ msgstr "Tổng phụ"
 
 #: src/components/common/OrganizerWebhookTable/index.tsx:149
 #: src/components/layouts/Checkout/index.tsx:190
-#: src/hooks/useOrderActions.tsx:79
+#: src/hooks/useOrderActions.tsx:80
 msgid "Success"
 msgstr "Thành công"
 
@@ -10809,7 +10817,7 @@ msgstr "Tiếng Thụy Điển"
 msgid "Switch Organizer"
 msgstr "Chuyển đổi nhà tổ chức"
 
-#: src/components/routes/admin/Configurations/index.tsx:86
+#: src/components/routes/admin/Configurations/index.tsx:81
 msgid "System Default"
 msgstr "Mặc định hệ thống"
 
@@ -10994,7 +11002,7 @@ msgstr "Danh sách check-in bạn đang tìm kiếm không tồn tại."
 msgid "The code will expire in 10 minutes. Check your spam folder if you don't see the email."
 msgstr "Mã sẽ hết hạn sau 10 phút. Kiểm tra thư mục spam nếu bạn không thấy email."
 
-#: src/components/routes/admin/Configurations/index.tsx:229
+#: src/components/routes/admin/Configurations/index.tsx:233
 msgid "The currency in which the fixed fee is defined. It will be converted to the order currency at checkout."
 msgstr "Đơn vị tiền tệ mà phí cố định được xác định. Nó sẽ được chuyển đổi sang đơn vị tiền tệ của đơn hàng khi thanh toán."
 
@@ -11048,6 +11056,10 @@ msgstr "Liên kết bạn đã nhấp vào không hợp lệ."
 #: src/components/routes/product-widget/SelectProducts/index.tsx:800
 msgid "The maximum number of products for {0}is {1}"
 msgstr "Số lượng sản phẩm tối đa cho {0}là {1}"
+
+#: src/components/modals/CancelOrderModal/index.tsx:75
+msgid "The order will be marked as refunded. You will need to return the payment to the customer yourself."
+msgstr "Đơn hàng sẽ được đánh dấu là đã hoàn tiền. Bạn sẽ cần tự hoàn trả khoản thanh toán cho khách hàng."
 
 #: src/components/layouts/PublicOrganizer/OrganizerNotFound/index.tsx:9
 #: src/components/layouts/PublicOrganizer/OrganizerNotFound/index.tsx:11
@@ -11141,11 +11153,11 @@ msgstr "Không có sản phẩm nào trong danh mục này"
 msgid "There are no upcoming dates for this event"
 msgstr "Sự kiện này không có ngày nào sắp tới"
 
-#: src/components/modals/RefundOrderModal/index.tsx:175
+#: src/components/modals/RefundOrderModal/index.tsx:182
 msgid "There is a refund pending. Please wait for it to complete before requesting another refund."
 msgstr "Có một khoản hoàn tiền đang chờ xử lý. Vui lòng đợi hoàn tất trước khi yêu cầu hoàn tiền khác."
 
-#: src/hooks/useOrderActions.tsx:51
+#: src/hooks/useOrderActions.tsx:52
 msgid "There was an error marking the order as paid"
 msgstr "Đã xảy ra lỗi khi đánh dấu đơn hàng là đã thanh toán"
 
@@ -11153,7 +11165,7 @@ msgstr "Đã xảy ra lỗi khi đánh dấu đơn hàng là đã thanh toán"
 msgid "There was an error processing your request. Please try again."
 msgstr "Đã xảy ra lỗi khi xử lý yêu cầu của bạn. Vui lòng thử lại."
 
-#: src/hooks/useOrderActions.tsx:58
+#: src/hooks/useOrderActions.tsx:59
 msgid "There was an error sending your message"
 msgstr "Có một lỗi khi gửi tin nhắn của bạn"
 
@@ -11348,7 +11360,7 @@ msgstr "Thông báo này sẽ được bao gồm trong phần chân trang của 
 msgid "This message will only be shown if order is completed successfully. Orders awaiting payment will not show this message"
 msgstr "Thông báo này sẽ chỉ được hiển thị nếu đơn hàng được hoàn thành thành công. Đơn chờ thanh toán sẽ không hiển thị thông báo này."
 
-#: src/components/routes/admin/Configurations/index.tsx:221
+#: src/components/routes/admin/Configurations/index.tsx:225
 msgid "This name is visible to end users"
 msgstr "Tên này hiển thị cho người dùng cuối"
 
@@ -11360,7 +11372,7 @@ msgstr "Ngày này đã kín chỗ"
 msgid "This order has already been paid."
 msgstr "Đơn hàng này đã được thanh toán."
 
-#: src/components/modals/RefundOrderModal/index.tsx:179
+#: src/components/modals/RefundOrderModal/index.tsx:186
 msgid "This order has already been refunded."
 msgstr "Đơn hàng này đã được hoàn trả."
 
@@ -11391,6 +11403,10 @@ msgstr "Đơn hàng này đã bị bỏ. Bạn có thể bắt đầu đơn hàn
 #: src/components/routes/product-widget/CollectInformation/index.tsx:388
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "Đơn hàng này đã bị hủy. Bạn có thể bắt đầu đơn hàng mới bất cứ lúc nào."
+
+#: src/components/modals/RefundOrderModal/index.tsx:80
+msgid "This order was paid offline. Refunding it will only update your reporting — you will need to return the payment to the customer yourself."
+msgstr "Đơn hàng này được thanh toán offline. Việc hoàn tiền chỉ cập nhật báo cáo của bạn — bạn sẽ cần tự hoàn trả khoản thanh toán cho khách hàng."
 
 #: src/components/common/StatusToggle/index.tsx:83
 msgid "This organizer profile is not published yet"
@@ -12082,7 +12098,7 @@ msgstr "Đã cập nhật địa điểm cho {count} ngày"
 msgid "Updates as you build the rule. Flip through months to sanity-check dates."
 msgstr "Cập nhật khi bạn tạo quy tắc. Lật qua các tháng để kiểm tra ngày."
 
-#: src/components/forms/ProductForm/ProductPreview.tsx:101
+#: src/components/forms/ProductForm/ProductPreview.tsx:100
 msgid "Updates as you type."
 msgstr "Cập nhật khi bạn nhập."
 
@@ -12224,16 +12240,16 @@ msgid "Validating your VAT number..."
 msgstr "Đang xác thực số VAT của bạn..."
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:101
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:105
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:447
 msgid "VAT"
 msgstr "Thuế VAT"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:195
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:199
 msgid "VAT country code"
 msgstr "Mã quốc gia VAT"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:173
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:177
 msgid "VAT number"
 msgstr "Mã số VAT"
 
@@ -12270,7 +12286,7 @@ msgstr "VAT trên phí"
 msgid "VAT Rate"
 msgstr "Thuế suất VAT"
 
-#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:168
+#: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:172
 msgid "VAT registered"
 msgstr "Đã đăng ký VAT"
 
@@ -12517,7 +12533,11 @@ msgstr "Danh sách chờ đã bật"
 msgid "Waitlist offer expired"
 msgstr "Ưu đãi danh sách chờ đã hết hạn"
 
-#: src/components/routes/admin/Configurations/index.tsx:213
+#: src/components/routes/admin/Configurations/index.tsx:217
+msgid "Warning: This is the {0} default configuration. Changes will affect every organizer automatically assigned this pricing."
+msgstr "Cảnh báo: Đây là cấu hình mặc định {0}. Các thay đổi sẽ ảnh hưởng đến mọi nhà tổ chức được tự động gán mức giá này."
+
+#: src/components/routes/admin/Configurations/index.tsx:211
 msgid "Warning: This is the system default configuration. Changes will affect all accounts that don't have a specific configuration assigned."
 msgstr "Cảnh báo: Đây là cấu hình mặc định của hệ thống. Thay đổi sẽ ảnh hưởng đến tất cả các tài khoản không được chỉ định cấu hình cụ thể."
 
@@ -12889,7 +12909,7 @@ msgstr "Khi được bật, các sự kiện mới sẽ cho phép người tham 
 msgid "When enabled, new events will display a marketing opt-in checkbox during checkout. This can be overridden per event."
 msgstr "Khi được bật, các sự kiện mới sẽ hiển thị hộp kiểm đăng ký tiếp thị trong quá trình thanh toán. Điều này có thể được ghi đè cho từng sự kiện."
 
-#: src/components/routes/admin/Configurations/index.tsx:260
+#: src/components/routes/admin/Configurations/index.tsx:264
 msgid "When enabled, no application fees will be charged on Stripe Connect transactions. Use this for countries where application fees are not supported."
 msgstr "Khi được bật, không có phí ứng dụng nào sẽ được tính cho các giao dịch Stripe Connect. Sử dụng cho các quốc gia không hỗ trợ phí ứng dụng."
 
@@ -12997,7 +13017,7 @@ msgstr "Bạn đang thay đổi email của mình thành <0>{0}</0>."
 msgid "You are impersonating <0>{0}</0> ({1})"
 msgstr "Bạn đang mạo danh <0>{0}</0> ({1})"
 
-#: src/components/modals/RefundOrderModal/index.tsx:140
+#: src/components/modals/RefundOrderModal/index.tsx:147
 msgid "You are issuing a partial refund. The customer will be refunded {0} {1}."
 msgstr "Bạn đang thực hiện hoàn tiền một phần. Khách hàng sẽ được hoàn lại {0} {1}."
 
@@ -13047,7 +13067,7 @@ msgstr "Bạn không thể xóa cấp giá này vì đã có sản phẩm đư�
 msgid "You cannot edit the role or status of the account owner."
 msgstr "Bạn không thể chỉnh sửa vai trò hoặc trạng thái của chủ sở hữu tài khoản."
 
-#: src/components/modals/RefundOrderModal/index.tsx:170
+#: src/components/modals/RefundOrderModal/index.tsx:177
 msgid "You cannot refund a manually created order."
 msgstr "Bạn không thể hoàn trả một Đơn hàng được tạo thủ công."
 
@@ -13228,7 +13248,7 @@ msgstr "Yêu cầu email của bạn thay đổi thành <0>{0}</0> đang chờ x
 msgid "Your event is live!"
 msgstr "Sự kiện của bạn đã hoạt động!"
 
-#: src/hooks/useOrderActions.tsx:57
+#: src/hooks/useOrderActions.tsx:58
 msgid "Your message has been sent"
 msgstr "Tin nhắn của bạn đã được gửi"
 
@@ -13301,7 +13321,7 @@ msgstr "Thanh toán của bạn không thành công. Vui lòng thử lại."
 msgid "Your Plan"
 msgstr "Gói của bạn"
 
-#: src/components/modals/RefundOrderModal/index.tsx:59
+#: src/components/modals/RefundOrderModal/index.tsx:60
 msgid "Your refund is processing."
 msgstr "Hoàn lại tiền của bạn đang xử lý."
 
