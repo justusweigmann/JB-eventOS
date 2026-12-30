@@ -18,8 +18,7 @@ class UpsertAccountVatSettingHandler
         private readonly AccountVatSettingRepositoryInterface $vatSettingRepository,
         private readonly ViesValidationService $viesValidationService,
         private readonly LoggerInterface $logger,
-    ) {
-    }
+    ) {}
 
     public function handle(UpsertAccountVatSettingDTO $command): AccountVatSettingDomainObject
     {
@@ -37,7 +36,7 @@ class UpsertAccountVatSettingHandler
             $vatNumber = strtoupper(trim($command->vatNumber));
 
             if (preg_match('/^[A-Z]{2}[0-9A-Z]{8,15}$/', $vatNumber)) {
-                $vatNumberChanged = !$existing || $existing->getVatNumber() !== $vatNumber;
+                $vatNumberChanged = ! $existing || $existing->getVatNumber() !== $vatNumber;
 
                 $data['vat_number'] = $vatNumber;
                 $data['vat_country_code'] = substr($vatNumber, 0, 2);
@@ -157,6 +156,6 @@ class UpsertAccountVatSettingHandler
             return $vatNumber;
         }
 
-        return substr($vatNumber, 0, 2) . str_repeat('*', $length - 4) . substr($vatNumber, -2);
+        return substr($vatNumber, 0, 2).str_repeat('*', $length - 4).substr($vatNumber, -2);
     }
 }

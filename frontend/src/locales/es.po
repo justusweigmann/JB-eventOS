@@ -28,6 +28,47 @@ msgstr "- Haz clic para despublicar"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'Aún no hay nada que mostrar'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "Un enlace a tu Política de privacidad. Se mostrará en los pies de página del evento y del pago"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "Un enlace a tus Términos del servicio. Se mostrará en los pies de página del evento y del pago"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "Todos los derechos reservados."
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "Legal"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "Aviso legal"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "URL de Política de privacidad"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "Configura URLs personalizadas de Términos del servicio y Política de privacidad para tus eventos"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "La configuración legal se actualizó correctamente"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "URL de Términos del servicio"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "El servicio Hi.Events App es prestado por"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "\"{eventTitle}\" todavía se está revisando antes de poder anunciarse. El anuncio saldrá en cuanto pase la revisión."

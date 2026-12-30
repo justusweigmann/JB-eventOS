@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace HiEvents\Services\Domain\Attendee;
 
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -22,9 +21,9 @@ class BulkAttendeeImportService
         $requiredHeaders = ['first_name', 'last_name', 'email'];
         $missingHeaders = array_diff($requiredHeaders, $headers);
 
-        if (!empty($missingHeaders)) {
+        if (! empty($missingHeaders)) {
             return [
-                'errors' => ['Missing required columns: ' . implode(', ', $missingHeaders)],
+                'errors' => ['Missing required columns: '.implode(', ', $missingHeaders)],
                 'valid' => [],
             ];
         }
@@ -35,7 +34,8 @@ class BulkAttendeeImportService
         foreach ($lines as $lineNum => $line) {
             $data = str_getcsv(trim($line));
             if (count($data) !== count($headers)) {
-                $errors[] = "Row " . ($lineNum + 2) . ": Column count mismatch.";
+                $errors[] = 'Row '.($lineNum + 2).': Column count mismatch.';
+
                 continue;
             }
 
@@ -51,7 +51,8 @@ class BulkAttendeeImportService
 
             if ($validator->fails()) {
                 $rowErrors = collect($validator->errors()->all())->implode('; ');
-                $errors[] = "Row " . ($lineNum + 2) . ": " . $rowErrors;
+                $errors[] = 'Row '.($lineNum + 2).': '.$rowErrors;
+
                 continue;
             }
 
@@ -66,23 +67,24 @@ class BulkAttendeeImportService
         $imported = 0;
         $skipped = 0;
 
-        DB::transaction(function () use ($validRows, $eventId, $accountId, &$imported, &$skipped) {
+        DB::transaction(function () use ($validRows, $eventId, &$imported, &$skipped) {
             foreach ($validRows as $row) {
                 $shortId = Str::random(12);
                 $publicId = Str::uuid()->toString();
 
-                $productId = !empty($row['product_id']) ? (int)$row['product_id'] : null;
-                $productPriceId = !empty($row['product_price_id']) ? (int)$row['product_price_id'] : null;
+                $productId = ! empty($row['product_id']) ? (int) $row['product_id'] : null;
+                $productPriceId = ! empty($row['product_price_id']) ? (int) $row['product_price_id'] : null;
 
                 // Check for duplicate email + event combo
                 $existing = DB::table('attendees')
                     ->where('event_id', $eventId)
                     ->where('email', $row['email'])
-                    ->when($productId, fn($q) => $q->where('product_id', $productId))
+                    ->when($productId, fn ($q) => $q->where('product_id', $productId))
                     ->exists();
 
                 if ($existing) {
                     $skipped++;
+
                     continue;
                 }
 

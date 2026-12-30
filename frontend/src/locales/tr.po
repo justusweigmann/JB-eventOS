@@ -28,6 +28,47 @@ msgstr "- Yayından Kaldırmak için Tıklayın"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'Henüz gösterilecek bir şey yok'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "Gizlilik Politikanıza bir bağlantı. Etkinlik ve ödeme sayfası altbilgilerinde gösterilir"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "Hizmet Koşullarınıza bir bağlantı. Etkinlik ve ödeme sayfası altbilgilerinde gösterilir"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "Tüm hakları saklıdır."
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "Yasal"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "Yasal bildirim"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "Gizlilik Politikası URL'si"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "Etkinlikleriniz için özel Hizmet Koşulları ve Gizlilik Politikası URL'leri belirleyin"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "Yasal ayarlar başarıyla güncellendi"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "Hizmet Koşulları URL'si"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "Hi.Events App hizmeti şunun tarafından sağlanır:"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "\"{eventTitle}\" duyurulmadan önce hâlâ kontrol ediliyor. Kontrol tamamlanınca duyuru gönderilir."

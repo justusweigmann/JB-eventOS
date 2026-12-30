@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace HiEvents\Http\Actions\Auth;
 
 use HiEvents\Http\Actions\BaseAction;
+use HiEvents\Models\User;
 use HiEvents\Services\Domain\Auth\MfaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class MfaRecoveryCodesAction extends BaseAction
 {
     public function __construct(
         private readonly MfaService $mfaService,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {
@@ -24,9 +24,9 @@ class MfaRecoveryCodesAction extends BaseAction
         ]);
 
         $user = $this->getAuthenticatedUser();
-        $userModel = \HiEvents\Models\User::findOrFail($user->getId());
+        $userModel = User::findOrFail($user->getId());
 
-        if (!\Illuminate\Support\Facades\Hash::check($request->input('password'), $userModel->password)) {
+        if (! Hash::check($request->input('password'), $userModel->password)) {
             return $this->errorResponse(
                 message: __('Invalid password'),
                 statusCode: 403,

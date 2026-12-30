@@ -79,5 +79,8 @@ class PartialUpdateOrganizerSettingsDTO extends BaseDataObject
         public readonly bool|Optional|null $trackingConsentAcknowledged,
 
         public readonly int|Optional $firstDayOfWeek,
+
+        public readonly string|Optional|null $termsOfServiceUrl,
+        public readonly string|Optional|null $privacyPolicyUrl,
     ) {}
 }

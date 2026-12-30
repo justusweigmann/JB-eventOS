@@ -14,8 +14,7 @@ class GetMembershipPlansAction extends BaseAction
 {
     public function __construct(
         private readonly MembershipPlanRepositoryInterface $membershipPlanRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $organizerId, Request $request): JsonResponse
     {
@@ -23,6 +22,6 @@ class GetMembershipPlansAction extends BaseAction
 
         $plans = $this->membershipPlanRepository->findByOrganizerId($organizerId);
 
-        return $this->jsonResponse($plans->map(fn($p) => $p->toArray())->toArray());
+        return $this->jsonResponse($plans->map(fn ($p) => $p->toArray())->toArray());
     }
 }

@@ -17,6 +17,7 @@ class EventSettingsResource extends JsonResource
             'post_checkout_message' => $this->getPostCheckoutMessage(),
             'product_page_message' => $this->getProductPageMessage(),
             'continue_button_text' => $this->getContinueButtonText(),
+            'get_tickets_button_text' => $this->getGetTicketsButtonText(),
             'required_attendee_details' => $this->getRequireAttendeeDetails(),
             'attendee_details_collection_method' => $this->getAttendeeDetailsCollectionMethod(),
             'email_footer_message' => $this->getEmailFooterMessage(),
@@ -48,7 +49,6 @@ class EventSettingsResource extends JsonResource
             'disable_attendee_ticket_email' => $this->getDisableAttendeeTicketEmail(),
 
             'price_display_mode' => $this->getPriceDisplayMode(),
-            'hide_getting_started_page' => $this->getHideGettingStartedPage(),
             'hide_start_date' => $this->getHideStartDate(),
 
             // Ticket design settings
@@ -81,6 +81,8 @@ class EventSettingsResource extends JsonResource
             'phone_collection' => $this->getPhoneCollection(),
             'show_sms_opt_in' => $this->getShowSmsOptIn(),
 
+            'allow_copy_details_to_all_attendees' => $this->getAllowCopyDetailsToAllAttendees(),
+
             // Platform fee settings
             'pass_platform_fee_to_buyer' => $this->getPassPlatformFeeToBuyer(),
 
@@ -95,6 +97,9 @@ class EventSettingsResource extends JsonResource
             'max_transfers_per_ticket' => $this->getMaxTransfersPerTicket(),
             'allow_ticket_resale' => $this->getAllowTicketResale(),
             'ticket_resale_cutoff_minutes' => $this->getTicketResaleCutoffMinutes(),
+
+            'show_available_occurrence_capacity' => $this->getShowAvailableOccurrenceCapacity(),
+            'hide_sold_out_occurrences' => $this->getHideSoldOutOccurrences(),
 
             // Waitlist settings
             'waitlist_auto_process' => $this->getWaitlistAutoProcess(),

@@ -13,13 +13,11 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 class DownloadCertificateAction
 {
     public function __construct(
-        private readonly AttendeeRepositoryInterface      $attendeeRepository,
-        private readonly EventRepositoryInterface          $eventRepository,
-        private readonly EventSettingsRepositoryInterface   $eventSettingsRepository,
-        private readonly GenerateCertificateService         $certificateService,
-    )
-    {
-    }
+        private readonly AttendeeRepositoryInterface $attendeeRepository,
+        private readonly EventRepositoryInterface $eventRepository,
+        private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
+        private readonly GenerateCertificateService $certificateService,
+    ) {}
 
     public function __invoke(int $eventId, string $attendeeShortId): Response
     {
@@ -36,7 +34,7 @@ class DownloadCertificateAction
             'event_id' => $eventId,
         ]);
 
-        if (!$settings || !$settings->getCertificateEnabled()) {
+        if (! $settings || ! $settings->getCertificateEnabled()) {
             throw new NotFoundHttpException(__('Certificates are not enabled for this event'));
         }
 

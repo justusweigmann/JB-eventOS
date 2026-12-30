@@ -13,8 +13,7 @@ class ReleaseSeatHoldPublicAction extends BaseAction
 {
     public function __construct(
         private readonly SeatHoldService $seatHoldService,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId, int $seatingChartId, int $seatId): JsonResponse
     {
@@ -27,7 +26,7 @@ class ReleaseSeatHoldPublicAction extends BaseAction
             sessionToken: $validated['session_token'],
         );
 
-        if (!$released) {
+        if (! $released) {
             return $this->errorResponse('No matching hold found', 404);
         }
 

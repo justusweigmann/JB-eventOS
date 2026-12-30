@@ -28,7 +28,7 @@ class SeatRepository extends BaseRepository implements SeatRepositoryInterface
             ->orderBy('seat_number')
             ->get();
 
-        return $results->map(fn($model) => SeatDomainObject::hydrateFromModel($model));
+        return $results->map(fn ($model) => SeatDomainObject::hydrateFromModel($model));
     }
 
     public function findAvailableByChartId(int $chartId): Collection
@@ -41,7 +41,7 @@ class SeatRepository extends BaseRepository implements SeatRepositoryInterface
             ->orderBy('seat_number')
             ->get();
 
-        return $results->map(fn($model) => SeatDomainObject::hydrateFromModel($model));
+        return $results->map(fn ($model) => SeatDomainObject::hydrateFromModel($model));
     }
 
     public function findBySectionId(int $sectionId): Collection
@@ -52,6 +52,6 @@ class SeatRepository extends BaseRepository implements SeatRepositoryInterface
             ->orderBy('seat_number')
             ->get();
 
-        return $results->map(fn($model) => SeatDomainObject::hydrateFromModel($model));
+        return $results->map(fn ($model) => SeatDomainObject::hydrateFromModel($model));
     }
 }

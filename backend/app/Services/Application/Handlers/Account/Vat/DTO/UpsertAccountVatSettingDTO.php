@@ -10,6 +10,5 @@ class UpsertAccountVatSettingDTO extends BaseDataObject
         public readonly int $accountId,
         public readonly bool $vatRegistered,
         public readonly ?string $vatNumber = null,
-    ) {
-    }
+    ) {}
 }

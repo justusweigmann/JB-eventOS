@@ -10,9 +10,7 @@ class UpdateAdminAccountVatSettingHandler
 {
     public function __construct(
         private readonly AccountVatSettingRepositoryInterface $vatSettingRepository,
-    )
-    {
-    }
+    ) {}
 
     public function handle(UpdateAdminAccountVatSettingDTO $dto): AccountVatSettingDomainObject
     {

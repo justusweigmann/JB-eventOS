@@ -4,6 +4,4 @@ namespace HiEvents\Exceptions;
 
 use Exception;
 
-class SeatNotAvailableException extends Exception
-{
-}
+class SeatNotAvailableException extends Exception {}

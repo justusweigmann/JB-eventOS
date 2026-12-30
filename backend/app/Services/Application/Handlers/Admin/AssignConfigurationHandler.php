@@ -13,8 +13,7 @@ class AssignConfigurationHandler
     public function __construct(
         private readonly AccountRepositoryInterface $accountRepository,
         private readonly AccountConfigurationRepositoryInterface $configurationRepository,
-    ) {
-    }
+    ) {}
 
     /**
      * @throws ModelNotFoundException

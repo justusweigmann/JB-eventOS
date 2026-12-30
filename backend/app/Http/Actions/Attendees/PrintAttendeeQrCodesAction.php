@@ -23,15 +23,14 @@ class PrintAttendeeQrCodesAction extends BaseAction
         // Artikel-Nr => [Breite, Höhe, Spalten, Zeilen, oben, links, horiz. Abstand, vert. Abstand] in mm
         'L7120-25' => ['width' => 35.0,  'height' => 35.0,  'columns' => 5, 'rows' => 5, 'marginTop' => 21.5, 'marginLeft' => 17.5, 'colGap' => 2.5, 'rowGap' => 0],
         'L7121-25' => ['width' => 45.0,  'height' => 45.0,  'columns' => 4, 'rows' => 5, 'marginTop' => 21.5, 'marginLeft' => 12.5, 'colGap' => 2.5, 'rowGap' => 0],
-        'L7163'    => ['width' => 99.1,  'height' => 38.1,  'columns' => 2, 'rows' => 7, 'marginTop' => 15.15, 'marginLeft' => 4.65, 'colGap' => 2.5, 'rowGap' => 0],
-        '105x42'   => ['width' => 105.0, 'height' => 42.3,  'columns' => 2, 'rows' => 6, 'marginTop' => 21.0,  'marginLeft' => 0.0,  'colGap' => 0,   'rowGap' => 0],
-        '105x48'   => ['width' => 105.0, 'height' => 48.0,  'columns' => 2, 'rows' => 6, 'marginTop' => 1.0,   'marginLeft' => 0.0,  'colGap' => 0,   'rowGap' => 0],
+        'L7163' => ['width' => 99.1,  'height' => 38.1,  'columns' => 2, 'rows' => 7, 'marginTop' => 15.15, 'marginLeft' => 4.65, 'colGap' => 2.5, 'rowGap' => 0],
+        '105x42' => ['width' => 105.0, 'height' => 42.3,  'columns' => 2, 'rows' => 6, 'marginTop' => 21.0,  'marginLeft' => 0.0,  'colGap' => 0,   'rowGap' => 0],
+        '105x48' => ['width' => 105.0, 'height' => 48.0,  'columns' => 2, 'rows' => 6, 'marginTop' => 1.0,   'marginLeft' => 0.0,  'colGap' => 0,   'rowGap' => 0],
     ];
 
     public function __construct(
         private readonly AttendeeRepositoryInterface $attendeeRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId): Response
     {
@@ -40,7 +39,7 @@ class PrintAttendeeQrCodesAction extends BaseAction
         $attendeeIds = $request->input('attendee_ids', []);
         $templateKey = $request->input('avery_template', 'L7163');
 
-        if (!array_key_exists($templateKey, self::AVERY_TEMPLATES)) {
+        if (! array_key_exists($templateKey, self::AVERY_TEMPLATES)) {
             throw ValidationException::withMessages([
                 'avery_template' => sprintf(
                     'Unbekannte Vorlage "%s". Erlaubt: %s',
@@ -67,17 +66,17 @@ class PrintAttendeeQrCodesAction extends BaseAction
         }
 
         $pdf = Pdf::loadView('qr-codes.attendee-labels', [
-            'attendees'   => $attendees,
-            'template'    => $templateKey,
-            'labelWidth'  => $template['width'],
+            'attendees' => $attendees,
+            'template' => $templateKey,
+            'labelWidth' => $template['width'],
             'labelHeight' => $template['height'],
-            'columns'     => $template['columns'],
-            'rows'        => $template['rows'],
-            'marginTop'   => $template['marginTop'],
-            'marginLeft'  => $template['marginLeft'],
-            'colGap'      => $template['colGap'],
-            'rowGap'      => $template['rowGap'],
-            'eventId'     => $eventId,
+            'columns' => $template['columns'],
+            'rows' => $template['rows'],
+            'marginTop' => $template['marginTop'],
+            'marginLeft' => $template['marginLeft'],
+            'colGap' => $template['colGap'],
+            'rowGap' => $template['rowGap'],
+            'eventId' => $eventId,
         ]);
 
         $pdf->setPaper('a4', 'portrait');

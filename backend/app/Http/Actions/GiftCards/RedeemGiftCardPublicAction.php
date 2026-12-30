@@ -15,8 +15,7 @@ class RedeemGiftCardPublicAction extends BaseAction
 {
     public function __construct(
         private readonly GiftCardRepositoryInterface $giftCardRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {
@@ -35,7 +34,7 @@ class RedeemGiftCardPublicAction extends BaseAction
             ]);
         }
 
-        if (!$card->isActive()) {
+        if (! $card->isActive()) {
             $reason = $card->isExpired() ? 'This gift card has expired.' : 'This gift card is not active.';
             throw ValidationException::withMessages([
                 'code' => [$reason],
@@ -44,7 +43,7 @@ class RedeemGiftCardPublicAction extends BaseAction
 
         if ($validated['amount'] > $card->getBalance()) {
             throw ValidationException::withMessages([
-                'amount' => ['Insufficient balance. Available: ' . $card->getBalance()],
+                'amount' => ['Insufficient balance. Available: '.$card->getBalance()],
             ]);
         }
 

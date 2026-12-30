@@ -24,12 +24,12 @@ abstract class CrmSignupFormDomainObjectAbstract extends \HiEvents\DomainObjects
     final public const PRIVACY_URL = 'privacy_url';
     final public const TAG_IDS = 'tag_ids';
     final public const SHOW_ON_ORGANIZER_PAGE = 'show_on_organizer_page';
+    final public const SUBMISSIONS_COUNT = 'submissions_count';
     final public const CONFIRMATIONS_COUNT = 'confirmations_count';
     final public const LAST_CONFIRMED_AT = 'last_confirmed_at';
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
     final public const DELETED_AT = 'deleted_at';
-    final public const SUBMISSIONS_COUNT = 'submissions_count';
 
     protected int $id;
     protected int $account_id;
@@ -45,12 +45,12 @@ abstract class CrmSignupFormDomainObjectAbstract extends \HiEvents\DomainObjects
     protected ?string $privacy_url = null;
     protected array|string|null $tag_ids = null;
     protected bool $show_on_organizer_page = false;
+    protected int $submissions_count = 0;
     protected int $confirmations_count = 0;
     protected ?string $last_confirmed_at = null;
     protected ?string $created_at = null;
     protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
-    protected int $submissions_count = 0;
 
     public function toArray(): array
     {
@@ -69,12 +69,12 @@ abstract class CrmSignupFormDomainObjectAbstract extends \HiEvents\DomainObjects
                     'privacy_url' => $this->privacy_url ?? null,
                     'tag_ids' => $this->tag_ids ?? null,
                     'show_on_organizer_page' => $this->show_on_organizer_page ?? null,
+                    'submissions_count' => $this->submissions_count ?? null,
                     'confirmations_count' => $this->confirmations_count ?? null,
                     'last_confirmed_at' => $this->last_confirmed_at ?? null,
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
                     'deleted_at' => $this->deleted_at ?? null,
-                    'submissions_count' => $this->submissions_count ?? null,
                 ];
     }
 
@@ -232,6 +232,17 @@ abstract class CrmSignupFormDomainObjectAbstract extends \HiEvents\DomainObjects
         return $this->show_on_organizer_page;
     }
 
+    public function setSubmissionsCount(int $submissions_count): self
+    {
+        $this->submissions_count = $submissions_count;
+        return $this;
+    }
+
+    public function getSubmissionsCount(): int
+    {
+        return $this->submissions_count;
+    }
+
     public function setConfirmationsCount(int $confirmations_count): self
     {
         $this->confirmations_count = $confirmations_count;
@@ -285,16 +296,5 @@ abstract class CrmSignupFormDomainObjectAbstract extends \HiEvents\DomainObjects
     public function getDeletedAt(): ?string
     {
         return $this->deleted_at;
-    }
-
-    public function setSubmissionsCount(int $submissions_count): self
-    {
-        $this->submissions_count = $submissions_count;
-        return $this;
-    }
-
-    public function getSubmissionsCount(): int
-    {
-        return $this->submissions_count;
     }
 }

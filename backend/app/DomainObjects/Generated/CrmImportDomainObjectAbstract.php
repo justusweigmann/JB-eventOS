@@ -14,6 +14,7 @@ abstract class CrmImportDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     final public const ACCOUNT_ID = 'account_id';
     final public const ORGANIZER_ID = 'organizer_id';
     final public const USER_ID = 'user_id';
+    final public const KIND = 'kind';
     final public const FILE_NAME = 'file_name';
     final public const STATUS = 'status';
     final public const CONSENT_ATTESTED = 'consent_attested';
@@ -21,15 +22,15 @@ abstract class CrmImportDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     final public const CREATED_COUNT = 'created_count';
     final public const UPDATED_COUNT = 'updated_count';
     final public const SKIPPED_COUNT = 'skipped_count';
+    final public const SKIPPED_REASONS = 'skipped_reasons';
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
-    final public const KIND = 'kind';
-    final public const SKIPPED_REASONS = 'skipped_reasons';
 
     protected int $id;
     protected int $account_id;
     protected int $organizer_id;
     protected ?int $user_id = null;
+    protected string $kind = 'CONTACTS';
     protected string $file_name;
     protected string $status = 'PROCESSING';
     protected bool $consent_attested = false;
@@ -37,10 +38,9 @@ abstract class CrmImportDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     protected int $created_count = 0;
     protected int $updated_count = 0;
     protected int $skipped_count = 0;
+    protected array|string|null $skipped_reasons = null;
     protected ?string $created_at = null;
     protected ?string $updated_at = null;
-    protected string $kind = 'CONTACTS';
-    protected array|string|null $skipped_reasons = null;
 
     public function toArray(): array
     {
@@ -49,6 +49,7 @@ abstract class CrmImportDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
                     'account_id' => $this->account_id ?? null,
                     'organizer_id' => $this->organizer_id ?? null,
                     'user_id' => $this->user_id ?? null,
+                    'kind' => $this->kind ?? null,
                     'file_name' => $this->file_name ?? null,
                     'status' => $this->status ?? null,
                     'consent_attested' => $this->consent_attested ?? null,
@@ -56,10 +57,9 @@ abstract class CrmImportDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
                     'created_count' => $this->created_count ?? null,
                     'updated_count' => $this->updated_count ?? null,
                     'skipped_count' => $this->skipped_count ?? null,
+                    'skipped_reasons' => $this->skipped_reasons ?? null,
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
-                    'kind' => $this->kind ?? null,
-                    'skipped_reasons' => $this->skipped_reasons ?? null,
                 ];
     }
 
@@ -105,6 +105,17 @@ abstract class CrmImportDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     public function getUserId(): ?int
     {
         return $this->user_id;
+    }
+
+    public function setKind(string $kind): self
+    {
+        $this->kind = $kind;
+        return $this;
+    }
+
+    public function getKind(): string
+    {
+        return $this->kind;
     }
 
     public function setFileName(string $file_name): self
@@ -184,6 +195,17 @@ abstract class CrmImportDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
         return $this->skipped_count;
     }
 
+    public function setSkippedReasons(array|string|null $skipped_reasons): self
+    {
+        $this->skipped_reasons = $skipped_reasons;
+        return $this;
+    }
+
+    public function getSkippedReasons(): array|string|null
+    {
+        return $this->skipped_reasons;
+    }
+
     public function setCreatedAt(?string $created_at): self
     {
         $this->created_at = $created_at;
@@ -204,27 +226,5 @@ abstract class CrmImportDomainObjectAbstract extends \HiEvents\DomainObjects\Abs
     public function getUpdatedAt(): ?string
     {
         return $this->updated_at;
-    }
-
-    public function setKind(string $kind): self
-    {
-        $this->kind = $kind;
-        return $this;
-    }
-
-    public function getKind(): string
-    {
-        return $this->kind;
-    }
-
-    public function setSkippedReasons(array|string|null $skipped_reasons): self
-    {
-        $this->skipped_reasons = $skipped_reasons;
-        return $this;
-    }
-
-    public function getSkippedReasons(): array|string|null
-    {
-        return $this->skipped_reasons;
     }
 }

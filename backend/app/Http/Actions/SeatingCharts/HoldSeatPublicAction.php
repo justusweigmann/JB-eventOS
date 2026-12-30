@@ -14,8 +14,7 @@ class HoldSeatPublicAction extends BaseAction
 {
     public function __construct(
         private readonly SeatHoldService $seatHoldService,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId, int $seatingChartId, int $seatId): JsonResponse
     {

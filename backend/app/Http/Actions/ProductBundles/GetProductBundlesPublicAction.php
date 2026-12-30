@@ -6,16 +6,12 @@ use HiEvents\DomainObjects\Generated\ProductBundleDomainObjectAbstract;
 use HiEvents\Repository\Interfaces\ProductBundleRepositoryInterface;
 use HiEvents\Resources\ProductBundle\ProductBundleResource;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Collection;
 
 class GetProductBundlesPublicAction
 {
     public function __construct(
         private readonly ProductBundleRepositoryInterface $repository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId): JsonResponse
     {

@@ -20,10 +20,8 @@ class CreateManualOrderAction extends BaseAction
 {
     public function __construct(
         private readonly CreateManualOrderHandler $handler,
-        private readonly LocaleService            $localeService,
-    )
-    {
-    }
+        private readonly LocaleService $localeService,
+    ) {}
 
     /**
      * @throws Throwable

@@ -8,9 +8,9 @@ import {LOGIN_PATH, resolveAuthErrorAction, TWO_FACTOR_SETUP_PATH} from "./authE
 
 export {TWO_FACTOR_SETUP_PATH};
 
-const BASE_URL = isSsr()
+const BASE_URL = (isSsr()
     ? getConfig('VITE_API_URL_SERVER')
-    : getConfig('VITE_API_URL_CLIENT');
+    : getConfig('VITE_API_URL_CLIENT')) || '/api';
 export const SECURITY_SETTINGS_PATH = "/settings/security";
 const PREVIOUS_URL_KEY = 'previous_url';
 

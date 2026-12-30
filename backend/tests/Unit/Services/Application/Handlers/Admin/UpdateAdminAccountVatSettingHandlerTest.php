@@ -12,6 +12,7 @@ use Tests\TestCase;
 class UpdateAdminAccountVatSettingHandlerTest extends TestCase
 {
     private AccountVatSettingRepositoryInterface $repository;
+
     private UpdateAdminAccountVatSettingHandler $handler;
 
     protected function setUp(): void
@@ -21,7 +22,7 @@ class UpdateAdminAccountVatSettingHandlerTest extends TestCase
         $this->handler = new UpdateAdminAccountVatSettingHandler($this->repository);
     }
 
-    public function testHandleCreatesNewVatSetting(): void
+    public function test_handle_creates_new_vat_setting(): void
     {
         $accountId = 123;
         $dto = new UpdateAdminAccountVatSettingDTO(
@@ -61,7 +62,7 @@ class UpdateAdminAccountVatSettingHandlerTest extends TestCase
         $this->assertSame($vatSetting, $result);
     }
 
-    public function testHandleUpdatesExistingVatSetting(): void
+    public function test_handle_updates_existing_vat_setting(): void
     {
         $accountId = 123;
         $existingId = 456;
@@ -106,7 +107,7 @@ class UpdateAdminAccountVatSettingHandlerTest extends TestCase
         $this->assertSame($updated, $result);
     }
 
-    public function testHandleCreatesNonRegisteredVatSetting(): void
+    public function test_handle_creates_non_registered_vat_setting(): void
     {
         $accountId = 123;
         $dto = new UpdateAdminAccountVatSettingDTO(
@@ -141,7 +142,7 @@ class UpdateAdminAccountVatSettingHandlerTest extends TestCase
         $this->assertSame($vatSetting, $result);
     }
 
-    public function testHandleWithPartialData(): void
+    public function test_handle_with_partial_data(): void
     {
         $accountId = 123;
         $dto = new UpdateAdminAccountVatSettingDTO(

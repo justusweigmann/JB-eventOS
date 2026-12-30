@@ -17,6 +17,7 @@ class SeatingSectionDomainObject extends SeatingSectionDomainObjectAbstract
     public function setSeats(?Collection $seats): self
     {
         $this->seats = $seats;
+
         return $this;
     }
 }

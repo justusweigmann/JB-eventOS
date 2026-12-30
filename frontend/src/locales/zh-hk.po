@@ -28,6 +28,47 @@ msgstr "- 點擊取消發布"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'暫無內容顯示'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "指向您的私隱政策的連結。它將顯示在活動及結賬頁面的頁腳中"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "指向您的服務條款的連結。它將顯示在活動及結賬頁面的頁腳中"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "保留所有權利。"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "法律資訊"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "法律聲明"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "私隱政策 URL"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "為您的活動設定自訂的服務條款及私隱政策 URL"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "法律設定更新成功"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "服務條款 URL"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "Hi.Events App 服務由以下方提供 :"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "「{eventTitle}」仍在檢查中，暫時無法發出活動通知。檢查通過後，通知會自動發出。"

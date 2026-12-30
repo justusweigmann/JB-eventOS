@@ -19,8 +19,7 @@ class CancelOrderPublicAction extends BaseAction
 {
     public function __construct(
         private readonly CancelOrderPublicHandler $handler
-    ) {
-    }
+    ) {}
 
     /**
      * @throws ValidationException
@@ -50,7 +49,7 @@ class CancelOrderPublicAction extends BaseAction
         } catch (ApiErrorException|RefundNotPossibleException $exception) {
             throw ValidationException::withMessages([
                 'order' => $exception instanceof ApiErrorException
-                    ? 'Stripe error: ' . $exception->getMessage()
+                    ? 'Stripe error: '.$exception->getMessage()
                     : $exception->getMessage(),
             ]);
         }

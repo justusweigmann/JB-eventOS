@@ -13,46 +13,46 @@ abstract class CrmAutomationDomainObjectAbstract extends \HiEvents\DomainObjects
     final public const ID = 'id';
     final public const ACCOUNT_ID = 'account_id';
     final public const ORGANIZER_ID = 'organizer_id';
+    final public const NAME = 'name';
     final public const TRIGGER = 'trigger';
+    final public const CONFIG = 'config';
     final public const IS_ENABLED = 'is_enabled';
     final public const ENABLED_AT = 'enabled_at';
     final public const SUBJECT = 'subject';
+    final public const PREHEADER = 'preheader';
     final public const BODY = 'body';
     final public const SEGMENT_ID = 'segment_id';
     final public const PRESET_SEGMENT = 'preset_segment';
+    final public const SEGMENT_DEFINITION_HASH = 'segment_definition_hash';
     final public const DELAY_DAYS = 'delay_days';
     final public const LAST_RUN_AT = 'last_run_at';
-    final public const CREATED_AT = 'created_at';
-    final public const UPDATED_AT = 'updated_at';
     final public const BASELINE_EVENT_IDS = 'baseline_event_ids';
     final public const LAST_FAILURE_REASON = 'last_failure_reason';
-    final public const NAME = 'name';
-    final public const CONFIG = 'config';
-    final public const SEGMENT_DEFINITION_HASH = 'segment_definition_hash';
+    final public const CREATED_AT = 'created_at';
+    final public const UPDATED_AT = 'updated_at';
     final public const DELETED_AT = 'deleted_at';
-    final public const PREHEADER = 'preheader';
 
     protected int $id;
     protected int $account_id;
     protected int $organizer_id;
+    protected string $name = '';
     protected string $trigger;
+    protected array|string|null $config = null;
     protected bool $is_enabled = false;
     protected ?string $enabled_at = null;
     protected string $subject;
+    protected ?string $preheader = null;
     protected string $body;
     protected ?int $segment_id = null;
     protected ?string $preset_segment = null;
+    protected ?string $segment_definition_hash = null;
     protected int $delay_days = 0;
     protected ?string $last_run_at = null;
-    protected ?string $created_at = null;
-    protected ?string $updated_at = null;
     protected array|string|null $baseline_event_ids = null;
     protected ?string $last_failure_reason = null;
-    protected string $name = '';
-    protected array|string|null $config = null;
-    protected ?string $segment_definition_hash = null;
+    protected ?string $created_at = null;
+    protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
-    protected ?string $preheader = null;
 
     public function toArray(): array
     {
@@ -60,24 +60,24 @@ abstract class CrmAutomationDomainObjectAbstract extends \HiEvents\DomainObjects
                     'id' => $this->id ?? null,
                     'account_id' => $this->account_id ?? null,
                     'organizer_id' => $this->organizer_id ?? null,
+                    'name' => $this->name ?? null,
                     'trigger' => $this->trigger ?? null,
+                    'config' => $this->config ?? null,
                     'is_enabled' => $this->is_enabled ?? null,
                     'enabled_at' => $this->enabled_at ?? null,
                     'subject' => $this->subject ?? null,
+                    'preheader' => $this->preheader ?? null,
                     'body' => $this->body ?? null,
                     'segment_id' => $this->segment_id ?? null,
                     'preset_segment' => $this->preset_segment ?? null,
+                    'segment_definition_hash' => $this->segment_definition_hash ?? null,
                     'delay_days' => $this->delay_days ?? null,
                     'last_run_at' => $this->last_run_at ?? null,
-                    'created_at' => $this->created_at ?? null,
-                    'updated_at' => $this->updated_at ?? null,
                     'baseline_event_ids' => $this->baseline_event_ids ?? null,
                     'last_failure_reason' => $this->last_failure_reason ?? null,
-                    'name' => $this->name ?? null,
-                    'config' => $this->config ?? null,
-                    'segment_definition_hash' => $this->segment_definition_hash ?? null,
+                    'created_at' => $this->created_at ?? null,
+                    'updated_at' => $this->updated_at ?? null,
                     'deleted_at' => $this->deleted_at ?? null,
-                    'preheader' => $this->preheader ?? null,
                 ];
     }
 
@@ -114,6 +114,17 @@ abstract class CrmAutomationDomainObjectAbstract extends \HiEvents\DomainObjects
         return $this->organizer_id;
     }
 
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+        return $this;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
     public function setTrigger(string $trigger): self
     {
         $this->trigger = $trigger;
@@ -123,6 +134,17 @@ abstract class CrmAutomationDomainObjectAbstract extends \HiEvents\DomainObjects
     public function getTrigger(): string
     {
         return $this->trigger;
+    }
+
+    public function setConfig(array|string|null $config): self
+    {
+        $this->config = $config;
+        return $this;
+    }
+
+    public function getConfig(): array|string|null
+    {
+        return $this->config;
     }
 
     public function setIsEnabled(bool $is_enabled): self
@@ -158,6 +180,17 @@ abstract class CrmAutomationDomainObjectAbstract extends \HiEvents\DomainObjects
         return $this->subject;
     }
 
+    public function setPreheader(?string $preheader): self
+    {
+        $this->preheader = $preheader;
+        return $this;
+    }
+
+    public function getPreheader(): ?string
+    {
+        return $this->preheader;
+    }
+
     public function setBody(string $body): self
     {
         $this->body = $body;
@@ -191,6 +224,17 @@ abstract class CrmAutomationDomainObjectAbstract extends \HiEvents\DomainObjects
         return $this->preset_segment;
     }
 
+    public function setSegmentDefinitionHash(?string $segment_definition_hash): self
+    {
+        $this->segment_definition_hash = $segment_definition_hash;
+        return $this;
+    }
+
+    public function getSegmentDefinitionHash(): ?string
+    {
+        return $this->segment_definition_hash;
+    }
+
     public function setDelayDays(int $delay_days): self
     {
         $this->delay_days = $delay_days;
@@ -211,28 +255,6 @@ abstract class CrmAutomationDomainObjectAbstract extends \HiEvents\DomainObjects
     public function getLastRunAt(): ?string
     {
         return $this->last_run_at;
-    }
-
-    public function setCreatedAt(?string $created_at): self
-    {
-        $this->created_at = $created_at;
-        return $this;
-    }
-
-    public function getCreatedAt(): ?string
-    {
-        return $this->created_at;
-    }
-
-    public function setUpdatedAt(?string $updated_at): self
-    {
-        $this->updated_at = $updated_at;
-        return $this;
-    }
-
-    public function getUpdatedAt(): ?string
-    {
-        return $this->updated_at;
     }
 
     public function setBaselineEventIds(array|string|null $baseline_event_ids): self
@@ -257,37 +279,26 @@ abstract class CrmAutomationDomainObjectAbstract extends \HiEvents\DomainObjects
         return $this->last_failure_reason;
     }
 
-    public function setName(string $name): self
+    public function setCreatedAt(?string $created_at): self
     {
-        $this->name = $name;
+        $this->created_at = $created_at;
         return $this;
     }
 
-    public function getName(): string
+    public function getCreatedAt(): ?string
     {
-        return $this->name;
+        return $this->created_at;
     }
 
-    public function setConfig(array|string|null $config): self
+    public function setUpdatedAt(?string $updated_at): self
     {
-        $this->config = $config;
+        $this->updated_at = $updated_at;
         return $this;
     }
 
-    public function getConfig(): array|string|null
+    public function getUpdatedAt(): ?string
     {
-        return $this->config;
-    }
-
-    public function setSegmentDefinitionHash(?string $segment_definition_hash): self
-    {
-        $this->segment_definition_hash = $segment_definition_hash;
-        return $this;
-    }
-
-    public function getSegmentDefinitionHash(): ?string
-    {
-        return $this->segment_definition_hash;
+        return $this->updated_at;
     }
 
     public function setDeletedAt(?string $deleted_at): self
@@ -299,16 +310,5 @@ abstract class CrmAutomationDomainObjectAbstract extends \HiEvents\DomainObjects
     public function getDeletedAt(): ?string
     {
         return $this->deleted_at;
-    }
-
-    public function setPreheader(?string $preheader): self
-    {
-        $this->preheader = $preheader;
-        return $this;
-    }
-
-    public function getPreheader(): ?string
-    {
-        return $this->preheader;
     }
 }

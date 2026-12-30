@@ -13,8 +13,7 @@ class CheckGiftCardBalancePublicAction extends BaseAction
 {
     public function __construct(
         private readonly GiftCardRepositoryInterface $giftCardRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {

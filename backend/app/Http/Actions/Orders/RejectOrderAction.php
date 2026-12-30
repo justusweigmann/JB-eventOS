@@ -15,9 +15,7 @@ class RejectOrderAction extends BaseAction
 {
     public function __construct(
         private readonly RejectOrderHandler $rejectOrderHandler,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $orderId): JsonResponse|Response
     {

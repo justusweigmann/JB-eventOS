@@ -1,7 +1,7 @@
 import {ReactNode, Ref, useEffect} from "react";
 import {Anchor} from "@mantine/core";
 import {t} from "@lingui/macro";
-import {HomepageThemeSettings} from "../../../types.ts";
+import {HomepageThemeSettings, Organizer} from "../../../types.ts";
 import {SheetWidth} from "../../../constants/eventLayouts.ts";
 import {homepageThemeStyle} from "../../../utilites/themeUtils.ts";
 import {removeTransparency} from "../../../utilites/colorHelper.ts";
@@ -17,13 +17,14 @@ interface HomepageFrameProps {
     footerSource: string;
     footerRef?: Ref<HTMLElement>;
     brandingRemoved?: boolean;
+    organizer?: Organizer;
     width?: SheetWidth;
     header?: ReactNode;
     outside?: ReactNode;
     children: ReactNode;
 }
 
-export const HomepageFrame = ({themeSettings, mirrorImageUrl, footerSource, footerRef, brandingRemoved, width = 'wide', header, outside, children}: HomepageFrameProps) => {
+export const HomepageFrame = ({themeSettings, mirrorImageUrl, footerSource, footerRef, brandingRemoved, organizer, width = 'wide', header, outside, children}: HomepageFrameProps) => {
     useEffect(() => {
         ensureHomepageFontLoaded(themeSettings.font_family);
     }, [themeSettings.font_family]);
@@ -49,7 +50,7 @@ export const HomepageFrame = ({themeSettings, mirrorImageUrl, footerSource, foot
             <div className={classes.shell}>
                 <article className={classes.sheet}>
                     {children}
-                    <HomepageFooter source={footerSource} footerRef={footerRef} brandingRemoved={brandingRemoved}/>
+                    <HomepageFooter source={footerSource} footerRef={footerRef} brandingRemoved={brandingRemoved} organizer={organizer}/>
                 </article>
             </div>
             {outside}
@@ -57,17 +58,37 @@ export const HomepageFrame = ({themeSettings, mirrorImageUrl, footerSource, foot
     );
 };
 
-const HomepageFooter = ({source, footerRef, brandingRemoved}: { source: string, footerRef?: Ref<HTMLElement>, brandingRemoved?: boolean }) => (
+const HomepageFooter = ({source, footerRef, brandingRemoved, organizer}: { source: string, footerRef?: Ref<HTMLElement>, brandingRemoved?: boolean, organizer?: Organizer }) => (
     <footer ref={footerRef} className={classes.footer}>
         <PoweredByFooter className={classes.poweredBy} brandingRemoved={brandingRemoved}/>
         <div className={classes.footerLinks}>
-            <Anchor href={getConfig('VITE_PRIVACY_URL', `https://hi.events/privacy-policy?utm_source=${source}`)} className={classes.footerLink}>
+            <Anchor href={getConfig('VITE_LEGAL_NOTICE_URL', `https://hi.events/legal-notice?utm_source=${source}`)} className={classes.footerLink}>
+                {t`Legal Notice`}
+            </Anchor>
+            <Anchor
+                href={organizer?.settings?.privacy_policy_url || getConfig('VITE_PRIVACY_URL', `https://hi.events/privacy-policy?utm_source=${source}`)}
+                className={classes.footerLink}
+            >
                 {t`Privacy Policy`}
             </Anchor>
-            <Anchor href={getConfig('VITE_TOS_URL', `https://hi.events/terms-of-service?utm_source=${source}`)} className={classes.footerLink}>
+            <Anchor
+                href={organizer?.settings?.terms_of_service_url || getConfig('VITE_TOS_URL', `https://hi.events/terms-of-service?utm_source=${source}`)}
+                className={classes.footerLink}
+            >
                 {t`Terms of Service`}
             </Anchor>
             <CookieSettingsLink className={classes.footerLink}/>
+        </div>
+        <div className={classes.footerMeta}>
+            <p className={classes.copyright}>
+                &copy; {new Date().getFullYear()} {organizer?.name || ''}. {t`All rights reserved.`}
+            </p>
+            <p className={classes.saasDisclaimer}>
+                {t`The Hi.Events App service is provided by`}{' '}
+                <a href="https://justben.de" target="_blank" rel="noopener noreferrer">
+                    Justus Weigmann - Digitalisierungsberatung
+                </a>. {t`All rights reserved.`}
+            </p>
         </div>
     </footer>
 );

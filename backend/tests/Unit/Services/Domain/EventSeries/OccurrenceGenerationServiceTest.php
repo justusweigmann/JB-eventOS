@@ -14,7 +14,9 @@ use Tests\TestCase;
 class OccurrenceGenerationServiceTest extends TestCase
 {
     private OccurrenceGenerationService $service;
+
     private EventSeriesRepositoryInterface $seriesRepo;
+
     private EventOccurrenceRepositoryInterface $occurrenceRepo;
 
     protected function setUp(): void
@@ -25,7 +27,7 @@ class OccurrenceGenerationServiceTest extends TestCase
         $this->occurrenceRepo = Mockery::mock(EventOccurrenceRepositoryInterface::class);
 
         $dbManager = Mockery::mock(DatabaseManager::class);
-        $dbManager->shouldReceive('transaction')->andReturnUsing(fn($callback) => $callback());
+        $dbManager->shouldReceive('transaction')->andReturnUsing(fn ($callback) => $callback());
 
         $this->service = new OccurrenceGenerationService(
             $this->seriesRepo,
@@ -84,7 +86,7 @@ class OccurrenceGenerationServiceTest extends TestCase
 
     public function test_create_series_with_daily_occurrences(): void
     {
-        $mockSeries = (new EventSeriesDomainObject())
+        $mockSeries = (new EventSeriesDomainObject)
             ->setId(1)
             ->setEventId(10)
             ->setRecurrenceType('daily')
@@ -98,7 +100,7 @@ class OccurrenceGenerationServiceTest extends TestCase
         // 3 days × 1 slot = 3 occurrences
         $this->occurrenceRepo->shouldReceive('create')
             ->times(3)
-            ->andReturn(new EventOccurrenceDomainObject());
+            ->andReturn(new EventOccurrenceDomainObject);
 
         $result = $this->service->createSeriesWithOccurrences(
             eventId: 10,
@@ -112,7 +114,7 @@ class OccurrenceGenerationServiceTest extends TestCase
 
     public function test_create_series_with_multiple_slots_per_day(): void
     {
-        $mockSeries = (new EventSeriesDomainObject())
+        $mockSeries = (new EventSeriesDomainObject)
             ->setId(2)
             ->setEventId(10)
             ->setRecurrenceType('daily')
@@ -127,7 +129,7 @@ class OccurrenceGenerationServiceTest extends TestCase
         // 2 days × 3 slots = 6 occurrences
         $this->occurrenceRepo->shouldReceive('create')
             ->times(6)
-            ->andReturn(new EventOccurrenceDomainObject());
+            ->andReturn(new EventOccurrenceDomainObject);
 
         $result = $this->service->createSeriesWithOccurrences(
             eventId: 10,
@@ -165,14 +167,14 @@ class OccurrenceGenerationServiceTest extends TestCase
 
     public function test_cancel_occurrence(): void
     {
-        $cancelled = (new EventOccurrenceDomainObject())
+        $cancelled = (new EventOccurrenceDomainObject)
             ->setId(5)
             ->setStatus('cancelled');
 
         $this->occurrenceRepo->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn($attrs) => $attrs['status'] === 'cancelled'),
+                Mockery::on(fn ($attrs) => $attrs['status'] === 'cancelled'),
                 Mockery::any(),
             )
             ->andReturn(1);
@@ -188,7 +190,7 @@ class OccurrenceGenerationServiceTest extends TestCase
 
     public function test_update_occurrence_overrides(): void
     {
-        $updated = (new EventOccurrenceDomainObject())
+        $updated = (new EventOccurrenceDomainObject)
             ->setId(5)
             ->setCapacityOverride(100)
             ->setPriceOverride(25.00);

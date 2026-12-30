@@ -11,15 +11,13 @@ class UnsubscribeAction extends BaseAction
 {
     public function __construct(
         private readonly EventSubscriberRepositoryInterface $subscriberRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(string $token, Request $request): JsonResponse
     {
         $subscriber = $this->subscriberRepository->findByToken($token);
 
-        if (!$subscriber) {
+        if (! $subscriber) {
             return $this->jsonResponse(['message' => 'Invalid token'], 404);
         }
 

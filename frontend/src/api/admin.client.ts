@@ -81,6 +81,32 @@ export interface UpdateConfigurationData {
     bypass_application_fees?: boolean;
 }
 
+export interface AssignConfigurationData {
+    configuration_id: number;
+}
+
+export interface AccountVatSetting {
+    id: number;
+    account_id: number;
+    vat_registered: boolean;
+    vat_number: string | null;
+    vat_validated: boolean;
+    vat_validation_date: string | null;
+    business_name: string | null;
+    business_address: string | null;
+    vat_country_code: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface UpdateAccountVatSettingsData {
+    vat_registered: boolean;
+    vat_number?: string | null;
+    business_name?: string | null;
+    business_address?: string | null;
+    vat_country_code?: string | null;
+}
+
 export interface AdminOrganizerVatSetting {
     id: number;
     vat_registered: boolean;
@@ -693,6 +719,11 @@ export const adminClient = {
         return response.data;
     },
 
+    assignConfiguration: async (accountId: IdParam, data: AssignConfigurationData) => {
+        const response = await api.put(`admin/accounts/${accountId}/configuration`, data);
+        return response.data;
+    },
+
     assignOrganizerConfiguration: async (organizerId: IdParam, configurationId: IdParam) => {
         const response = await api.put(
             `admin/organizers/${organizerId}/configuration`,
@@ -712,6 +743,14 @@ export const adminClient = {
     updateOrganizerVatSetting: async (organizerId: IdParam, data: UpdateAdminOrganizerVatSettingData) => {
         const response = await api.put<GenericDataResponse<AdminOrganizerVatSetting>>(
             `admin/organizers/${organizerId}/vat-settings`,
+            data,
+        );
+        return response.data;
+    },
+
+    updateAccountVatSettings: async (accountId: IdParam, data: UpdateAccountVatSettingsData) => {
+        const response = await api.put<GenericDataResponse<AccountVatSetting>>(
+            `admin/accounts/${accountId}/vat-settings`,
             data,
         );
         return response.data;

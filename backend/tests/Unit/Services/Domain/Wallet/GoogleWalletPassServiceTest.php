@@ -6,6 +6,7 @@ namespace Tests\Unit\Services\Domain\Wallet;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\Services\Domain\Wallet\GoogleWalletPassService;
@@ -18,7 +19,7 @@ class GoogleWalletPassServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new GoogleWalletPassService();
+        $this->service = new GoogleWalletPassService;
     }
 
     private function makeAttendee(array $overrides = []): AttendeeDomainObject
@@ -38,14 +39,19 @@ class GoogleWalletPassServiceTest extends TestCase
 
     private function makeEvent(array $overrides = []): EventDomainObject
     {
-        $data = array_merge([
-            'id' => 10,
-            'title' => 'Tech Conference 2026',
-            'start_date' => '2026-09-20T09:00:00Z',
-            'end_date' => '2026-09-20T17:00:00Z',
-        ], $overrides);
+        $startDate = $overrides['start_date'] ?? '2026-09-20T09:00:00Z';
+        $endDate = array_key_exists('end_date', $overrides) ? $overrides['end_date'] : '2026-09-20T17:00:00Z';
 
-        return EventDomainObject::hydrateFromArray($data);
+        return (new EventDomainObject)
+            ->setId($overrides['id'] ?? 10)
+            ->setTitle($overrides['title'] ?? 'Tech Conference 2026')
+            ->setEventOccurrences(collect([
+                (new EventOccurrenceDomainObject)
+                    ->setId(1)
+                    ->setEventId(10)
+                    ->setStartDate($startDate)
+                    ->setEndDate($endDate),
+            ]));
     }
 
     private function makeSettings(array $overrides = []): EventSettingDomainObject

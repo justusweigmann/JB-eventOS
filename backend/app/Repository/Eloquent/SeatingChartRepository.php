@@ -26,6 +26,6 @@ class SeatingChartRepository extends BaseRepository implements SeatingChartRepos
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return $results->map(fn($model) => SeatingChartDomainObject::hydrateFromModel($model));
+        return $results->map(fn ($model) => SeatingChartDomainObject::hydrateFromModel($model));
     }
 }

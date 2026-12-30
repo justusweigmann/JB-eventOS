@@ -15,8 +15,7 @@ class CreateReportPresetAction extends BaseAction
 {
     public function __construct(
         private readonly ReportPresetRepositoryInterface $repository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId): JsonResponse
     {

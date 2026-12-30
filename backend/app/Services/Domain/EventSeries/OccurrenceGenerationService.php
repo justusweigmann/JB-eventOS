@@ -11,31 +11,29 @@ use HiEvents\DomainObjects\EventSeriesDomainObject;
 use HiEvents\Repository\Interfaces\EventOccurrenceRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSeriesRepositoryInterface;
 use Illuminate\Database\DatabaseManager;
-use Illuminate\Support\Collection;
 use InvalidArgumentException;
 use Throwable;
 
 class OccurrenceGenerationService
 {
     public function __construct(
-        private readonly EventSeriesRepositoryInterface     $eventSeriesRepository,
+        private readonly EventSeriesRepositoryInterface $eventSeriesRepository,
         private readonly EventOccurrenceRepositoryInterface $eventOccurrenceRepository,
-        private readonly DatabaseManager                    $databaseManager,
-    ) {
-    }
+        private readonly DatabaseManager $databaseManager,
+    ) {}
 
     /**
      * @throws Throwable
      */
     public function createSeriesWithOccurrences(
-        int     $eventId,
-        string  $recurrenceType,
-        string  $seriesStartsAt,
+        int $eventId,
+        string $recurrenceType,
+        string $seriesStartsAt,
         ?string $seriesEndsAt = null,
         ?string $rrule = null,
-        ?array  $customDates = null,
-        int     $slotsPerDay = 1,
-        ?int    $defaultDurationMinutes = 60,
+        ?array $customDates = null,
+        int $slotsPerDay = 1,
+        ?int $defaultDurationMinutes = 60,
         ?string $timezone = 'UTC',
     ): EventSeriesDomainObject {
         $this->validateInput($recurrenceType, $rrule, $customDates);
@@ -88,8 +86,8 @@ class OccurrenceGenerationService
     }
 
     public function updateOccurrenceOverrides(
-        int    $occurrenceId,
-        ?int   $capacityOverride = null,
+        int $occurrenceId,
+        ?int $capacityOverride = null,
         ?float $priceOverride = null,
         ?array $metadata = null,
     ): EventOccurrenceDomainObject {
@@ -97,7 +95,7 @@ class OccurrenceGenerationService
             'capacity_override' => $capacityOverride,
             'price_override' => $priceOverride,
             'metadata' => $metadata,
-        ], fn($v) => $v !== null);
+        ], fn ($v) => $v !== null);
 
         $this->eventOccurrenceRepository->updateWhere(
             attributes: $updates,
@@ -111,11 +109,11 @@ class OccurrenceGenerationService
      * @return string[] Array of date strings (Y-m-d format)
      */
     public function expandDates(
-        string  $recurrenceType,
-        string  $startsAt,
+        string $recurrenceType,
+        string $startsAt,
         ?string $endsAt,
         ?string $rrule,
-        ?array  $customDates,
+        ?array $customDates,
     ): array {
         return match ($recurrenceType) {
             'daily' => $this->expandDaily($startsAt, $endsAt),
@@ -127,7 +125,7 @@ class OccurrenceGenerationService
 
     private function expandDaily(string $startsAt, ?string $endsAt): array
     {
-        if (!$endsAt) {
+        if (! $endsAt) {
             throw new InvalidArgumentException('Daily recurrence requires an end date');
         }
 
@@ -138,14 +136,14 @@ class OccurrenceGenerationService
         );
 
         return collect(iterator_to_array($period))
-            ->map(fn(Carbon $date) => $date->format('Y-m-d'))
+            ->map(fn (Carbon $date) => $date->format('Y-m-d'))
             ->values()
             ->all();
     }
 
     private function expandWeekly(string $startsAt, ?string $endsAt, ?string $rrule): array
     {
-        if (!$endsAt) {
+        if (! $endsAt) {
             throw new InvalidArgumentException('Weekly recurrence requires an end date');
         }
 
@@ -174,7 +172,7 @@ class OccurrenceGenerationService
         }
 
         return collect($customDates)
-            ->map(fn(string $date) => Carbon::parse($date)->format('Y-m-d'))
+            ->map(fn (string $date) => Carbon::parse($date)->format('Y-m-d'))
             ->sort()
             ->values()
             ->all();
@@ -186,7 +184,7 @@ class OccurrenceGenerationService
      */
     private function parseDaysFromRrule(?string $rrule): array
     {
-        if (!$rrule) {
+        if (! $rrule) {
             return [];
         }
 
@@ -197,8 +195,9 @@ class OccurrenceGenerationService
 
         if (preg_match('/BYDAY=([A-Z,]+)/i', $rrule, $matches)) {
             $parts = explode(',', $matches[1]);
+
             return array_values(array_filter(
-                array_map(fn(string $d) => $dayMap[strtoupper(trim($d))] ?? null, $parts)
+                array_map(fn (string $d) => $dayMap[strtoupper(trim($d))] ?? null, $parts)
             ));
         }
 
@@ -207,7 +206,7 @@ class OccurrenceGenerationService
 
     private function validateInput(string $recurrenceType, ?string $rrule, ?array $customDates): void
     {
-        if (!in_array($recurrenceType, ['daily', 'weekly', 'custom'], true)) {
+        if (! in_array($recurrenceType, ['daily', 'weekly', 'custom'], true)) {
             throw new InvalidArgumentException("Invalid recurrence type: {$recurrenceType}");
         }
 

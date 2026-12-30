@@ -29,9 +29,9 @@ class ActivityPubTransformer
             'name' => $organizer->getName(),
             'summary' => $organizer->getDescription() ?? '',
             'url' => sprintf('%s/o/%s', $baseUrl, $organizer->getSlug()),
-            'inbox' => $actorId . '/inbox',
-            'outbox' => $actorId . '/outbox',
-            'followers' => $actorId . '/followers',
+            'inbox' => $actorId.'/inbox',
+            'outbox' => $actorId.'/outbox',
+            'followers' => $actorId.'/followers',
             'preferredUsername' => $organizer->getSlug(),
         ];
     }
@@ -40,12 +40,11 @@ class ActivityPubTransformer
      * Transform an event into an ActivityPub Object (Event type).
      */
     public function eventToObject(
-        EventDomainObject        $event,
-        OrganizerDomainObject    $organizer,
+        EventDomainObject $event,
+        OrganizerDomainObject $organizer,
         ?EventSettingDomainObject $settings,
-        string                   $baseUrl,
-    ): array
-    {
+        string $baseUrl,
+    ): array {
         $eventId = sprintf('%s/federation/events/%d', $baseUrl, $event->getId());
         $actorId = sprintf('%s/federation/actors/organizers/%d', $baseUrl, $organizer->getId());
 
@@ -99,7 +98,7 @@ class ActivityPubTransformer
     {
         return [
             '@context' => 'https://www.w3.org/ns/activitystreams',
-            'id' => $eventObject['id'] . '/activity',
+            'id' => $eventObject['id'].'/activity',
             'type' => 'Create',
             'actor' => $actorId,
             'published' => $eventObject['published'] ?? now()->toIso8601String(),

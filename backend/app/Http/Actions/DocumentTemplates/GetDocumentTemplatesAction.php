@@ -13,9 +13,7 @@ class GetDocumentTemplatesAction extends BaseAction
 {
     public function __construct(
         private readonly DocumentTemplateRepositoryInterface $repository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {

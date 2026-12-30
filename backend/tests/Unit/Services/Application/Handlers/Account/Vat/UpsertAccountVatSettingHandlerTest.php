@@ -7,8 +7,8 @@ use HiEvents\DomainObjects\Status\VatValidationStatus;
 use HiEvents\Jobs\Vat\ValidateVatNumberJob;
 use HiEvents\Repository\Interfaces\AccountVatSettingRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Account\Vat\DTO\UpsertAccountVatSettingDTO;
-use HiEvents\Services\Application\Handlers\Account\Vat\DTO\ViesValidationResponseDTO;
 use HiEvents\Services\Application\Handlers\Account\Vat\UpsertAccountVatSettingHandler;
+use HiEvents\Services\Infrastructure\Vat\DTO\ViesValidationResponseDTO;
 use HiEvents\Services\Infrastructure\Vat\ViesValidationService;
 use Illuminate\Support\Facades\Queue;
 use Mockery;
@@ -18,8 +18,11 @@ use Tests\TestCase;
 class UpsertAccountVatSettingHandlerTest extends TestCase
 {
     private AccountVatSettingRepositoryInterface $repository;
+
     private ViesValidationService $viesService;
+
     private LoggerInterface $logger;
+
     private UpsertAccountVatSettingHandler $handler;
 
     protected function setUp(): void
@@ -37,7 +40,7 @@ class UpsertAccountVatSettingHandlerTest extends TestCase
         );
     }
 
-    public function testHandleCreatesVatSettingWithSyncValidationSuccess(): void
+    public function test_handle_creates_vat_setting_with_sync_validation_success(): void
     {
         $accountId = 123;
         $vatNumber = 'IE1234567A';
@@ -91,7 +94,7 @@ class UpsertAccountVatSettingHandlerTest extends TestCase
         Queue::assertNotPushed(ValidateVatNumberJob::class);
     }
 
-    public function testHandleQueuesJobOnTransientError(): void
+    public function test_handle_queues_job_on_transient_error(): void
     {
         $accountId = 123;
         $vatNumber = 'IE1234567A';
@@ -143,7 +146,7 @@ class UpsertAccountVatSettingHandlerTest extends TestCase
         Queue::assertPushed(ValidateVatNumberJob::class);
     }
 
-    public function testHandleDoesNotQueueJobOnInvalidVatNumber(): void
+    public function test_handle_does_not_queue_job_on_invalid_vat_number(): void
     {
         $accountId = 123;
         $vatNumber = 'IE9999999ZZ';
@@ -194,7 +197,7 @@ class UpsertAccountVatSettingHandlerTest extends TestCase
         Queue::assertNotPushed(ValidateVatNumberJob::class);
     }
 
-    public function testHandleCreatesVatSettingWithInvalidFormat(): void
+    public function test_handle_creates_vat_setting_with_invalid_format(): void
     {
         $accountId = 123;
         $vatNumber = 'INVALID';
@@ -235,7 +238,7 @@ class UpsertAccountVatSettingHandlerTest extends TestCase
         Queue::assertNotPushed(ValidateVatNumberJob::class);
     }
 
-    public function testHandleCreatesVatSettingForNonRegistered(): void
+    public function test_handle_creates_vat_setting_for_non_registered(): void
     {
         $accountId = 123;
         $dto = new UpsertAccountVatSettingDTO(
@@ -272,7 +275,7 @@ class UpsertAccountVatSettingHandlerTest extends TestCase
         Queue::assertNotPushed(ValidateVatNumberJob::class);
     }
 
-    public function testHandleDoesNotValidateIfVatNumberUnchanged(): void
+    public function test_handle_does_not_validate_if_vat_number_unchanged(): void
     {
         $accountId = 123;
         $existingId = 456;
@@ -307,7 +310,7 @@ class UpsertAccountVatSettingHandlerTest extends TestCase
                 return $data['account_id'] === $accountId
                     && $data['vat_registered'] === true
                     && $data['vat_number'] === $vatNumber
-                    && !isset($data['vat_validated']);
+                    && ! isset($data['vat_validated']);
             }))
             ->andReturn($updated);
 

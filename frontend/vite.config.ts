@@ -48,7 +48,9 @@ export default defineConfig({
             ],
             manifest: false, // Use existing site.webmanifest
             workbox: {
+                navigateFallback: null,
                 globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+                maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
                 runtimeCaching: [
                     {
                         urlPattern: /^https:\/\/.*\/api\/.*/i,
@@ -85,8 +87,6 @@ export default defineConfig({
                         },
                     },
                 ],
-                navigateFallback: "/index.html",
-                navigateFallbackDenylist: [/^\/api\//, /^\/public\//],
             },
         }),
     ],

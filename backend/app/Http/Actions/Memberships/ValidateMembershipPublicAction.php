@@ -13,8 +13,7 @@ class ValidateMembershipPublicAction extends BaseAction
 {
     public function __construct(
         private readonly MembershipRepositoryInterface $membershipRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {

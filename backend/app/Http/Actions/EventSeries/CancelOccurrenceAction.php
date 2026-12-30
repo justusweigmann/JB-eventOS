@@ -13,8 +13,7 @@ class CancelOccurrenceAction extends BaseAction
 {
     public function __construct(
         private readonly OccurrenceGenerationService $occurrenceGenerationService,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $event_id, int $occurrence_id): JsonResponse
     {

@@ -1,11 +1,12 @@
 <?php
 
-namespace Tests\Unit\Services\Domain\Seating;
+namespace Tests\Feature\Services\Domain\Seating;
 
 use HiEvents\Exceptions\SeatNotAvailableException;
 use HiEvents\Models\Account;
 use HiEvents\Models\User;
 use HiEvents\Services\Domain\Seating\SeatHoldService;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -13,12 +14,14 @@ use Tests\TestCase;
 
 class SeatHoldServiceTest extends TestCase
 {
+    use DatabaseTransactions;
+
     private SeatHoldService $service;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new SeatHoldService();
+        $this->service = new SeatHoldService;
     }
 
     public function test_hold_seat_creates_hold_and_changes_status(): void
@@ -205,7 +208,7 @@ class SeatHoldServiceTest extends TestCase
 
         $organizerId = DB::table('organizers')->insertGetId([
             'name' => 'Test Org',
-            'email' => 'org-' . Str::random(8) . '@example.com',
+            'email' => 'org-'.Str::random(8).'@example.com',
             'timezone' => 'UTC',
             'account_id' => $account->id,
             'created_at' => now(),
@@ -296,7 +299,7 @@ class SeatHoldServiceTest extends TestCase
             'short_id' => Str::random(10),
             'currency' => 'USD',
             'status' => 'COMPLETED',
-            'public_id' => 'ord-' . Str::random(8),
+            'public_id' => 'ord-'.Str::random(8),
             'locale' => 'en',
             'created_at' => now(),
             'updated_at' => now(),

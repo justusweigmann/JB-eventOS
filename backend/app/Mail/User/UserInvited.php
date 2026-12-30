@@ -18,8 +18,7 @@ class UserInvited extends BaseMail
     public function __construct(
         string $appName,
         string $inviteLink
-    )
-    {
+    ) {
         parent::__construct();
 
         $this->appName = $appName;
@@ -39,7 +38,7 @@ class UserInvited extends BaseMail
             markdown: 'emails.user.user-invited',
             with: [
                 'appName' => $this->appName,
-                'inviteLink' => $this->inviteLink
+                'inviteLink' => $this->inviteLink,
             ]
         );
     }

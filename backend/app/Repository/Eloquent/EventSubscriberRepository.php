@@ -35,7 +35,7 @@ class EventSubscriberRepository extends BaseRepository implements EventSubscribe
     {
         $model = $this->model->where('token', $token)->first();
 
-        if (!$model) {
+        if (! $model) {
             return null;
         }
 

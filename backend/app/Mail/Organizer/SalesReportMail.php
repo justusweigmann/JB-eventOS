@@ -3,7 +3,6 @@
 namespace HiEvents\Mail\Organizer;
 
 use HiEvents\DomainObjects\EventDomainObject;
-use HiEvents\Helper\Currency;
 use HiEvents\Mail\BaseMail;
 use HiEvents\Services\Application\Handlers\Event\DTO\EventStatsResponseDTO;
 use Illuminate\Mail\Mailables\Content;
@@ -15,11 +14,10 @@ use Illuminate\Mail\Mailables\Envelope;
 class SalesReportMail extends BaseMail
 {
     public function __construct(
-        private readonly EventDomainObject    $event,
+        private readonly EventDomainObject $event,
         private readonly EventStatsResponseDTO $stats,
-        private readonly string                $periodLabel,
-    )
-    {
+        private readonly string $periodLabel,
+    ) {
         parent::__construct();
     }
 

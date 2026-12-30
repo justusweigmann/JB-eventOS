@@ -54,6 +54,22 @@
     </title>
 
     <style>
+        @if($embedCjkFont ?? false)
+        @font-face {
+            font-family: 'Noto Sans SC';
+            src: url('{{ resource_path('fonts/NotoSansSC-Regular.ttf') }}') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Noto Sans SC';
+            src: url('{{ resource_path('fonts/NotoSansSC-Bold.ttf') }}') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+        @endif
+
         * {
             margin: 0;
             padding: 0;
@@ -65,7 +81,7 @@
         }
 
         body {
-            font-family: 'DejaVu Sans', Arial, sans-serif;
+            font-family: 'DejaVu Sans', 'Noto Sans SC', Arial, sans-serif;
             font-size: 10px;
             line-height: 1.4;
             color: #1a1a1a;

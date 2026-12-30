@@ -53,8 +53,8 @@ class BadgeRenderService
 
         foreach ($attendees as $attendee) {
             $badges[] = '<div class="badge" style="page-break-after: always;">'
-                . $this->renderBadge($templateContent, $attendee)
-                . '</div>';
+                .$this->renderBadge($templateContent, $attendee)
+                .'</div>';
         }
 
         return $this->wrapInPrintableHtml(implode("\n", $badges));
@@ -76,7 +76,7 @@ class BadgeRenderService
 
         // Generate a Google Charts QR code URL as a lightweight fallback.
         // In production this could be replaced with a local QR library.
-        return 'https://chart.googleapis.com/chart?cht=qr&chs=200x200&chl=' . urlencode($data);
+        return 'https://chart.googleapis.com/chart?cht=qr&chs=200x200&chl='.urlencode($data);
     }
 
     private function wrapInPrintableHtml(string $body): string

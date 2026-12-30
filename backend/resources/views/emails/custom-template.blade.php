@@ -1,5 +1,4 @@
 {{-- Custom Liquid Template Wrapper --}}
-
 <x-mail::message>
 {!! $renderedBody !!}
 
@@ -10,4 +9,5 @@
 @endif
 
 {!! $eventSettings->getGetEmailFooterHtml() !!}
+
 </x-mail::message>

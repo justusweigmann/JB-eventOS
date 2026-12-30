@@ -9,15 +9,13 @@ use Illuminate\Http\JsonResponse;
 
 class GetAttendeeJourneyAction extends BaseAction
 {
-    public function __construct(private readonly DatabaseManager $db)
-    {
-    }
+    public function __construct(private readonly DatabaseManager $db) {}
 
     public function __invoke(int $eventId, int $attendeeId): JsonResponse
     {
         $this->isActionAuthorized($eventId, EventDomainObject::class);
 
-        $timeline = $this->db->select(<<<SQL
+        $timeline = $this->db->select(<<<'SQL'
             SELECT * FROM (
                 -- Order placed
                 SELECT
@@ -68,10 +66,10 @@ class GetAttendeeJourneyAction extends BaseAction
             ) timeline
             ORDER BY occurred_at ASC
 SQL
-        , [
-            'attendee_id' => $attendeeId,
-            'event_id' => $eventId,
-        ]);
+            , [
+                'attendee_id' => $attendeeId,
+                'event_id' => $eventId,
+            ]);
 
         return $this->jsonResponse($timeline);
     }

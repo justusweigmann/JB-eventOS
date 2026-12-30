@@ -16,9 +16,7 @@ class CreateProductBundleAction extends BaseAction
 {
     public function __construct(
         private readonly ProductBundleRepositoryInterface $repository,
-    )
-    {
-    }
+    ) {}
 
     /**
      * @throws ValidationException

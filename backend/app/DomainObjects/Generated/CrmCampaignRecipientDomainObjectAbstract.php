@@ -17,10 +17,10 @@ abstract class CrmCampaignRecipientDomainObjectAbstract extends \HiEvents\Domain
     final public const EMAIL = 'email';
     final public const STATUS = 'status';
     final public const PROVIDER_MESSAGE_ID = 'provider_message_id';
+    final public const FAILURE_REASON = 'failure_reason';
     final public const SENT_AT = 'sent_at';
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
-    final public const FAILURE_REASON = 'failure_reason';
     final public const PHONE = 'phone';
     final public const PHONE_COUNTRY = 'phone_country';
     final public const DELIVERED_AT = 'delivered_at';
@@ -32,10 +32,10 @@ abstract class CrmCampaignRecipientDomainObjectAbstract extends \HiEvents\Domain
     protected string $email;
     protected string $status = 'PENDING';
     protected ?string $provider_message_id = null;
+    protected ?string $failure_reason = null;
     protected ?string $sent_at = null;
     protected ?string $created_at = null;
     protected ?string $updated_at = null;
-    protected ?string $failure_reason = null;
     protected ?string $phone = null;
     protected ?string $phone_country = null;
     protected ?string $delivered_at = null;
@@ -50,10 +50,10 @@ abstract class CrmCampaignRecipientDomainObjectAbstract extends \HiEvents\Domain
                     'email' => $this->email ?? null,
                     'status' => $this->status ?? null,
                     'provider_message_id' => $this->provider_message_id ?? null,
+                    'failure_reason' => $this->failure_reason ?? null,
                     'sent_at' => $this->sent_at ?? null,
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
-                    'failure_reason' => $this->failure_reason ?? null,
                     'phone' => $this->phone ?? null,
                     'phone_country' => $this->phone_country ?? null,
                     'delivered_at' => $this->delivered_at ?? null,
@@ -137,6 +137,17 @@ abstract class CrmCampaignRecipientDomainObjectAbstract extends \HiEvents\Domain
         return $this->provider_message_id;
     }
 
+    public function setFailureReason(?string $failure_reason): self
+    {
+        $this->failure_reason = $failure_reason;
+        return $this;
+    }
+
+    public function getFailureReason(): ?string
+    {
+        return $this->failure_reason;
+    }
+
     public function setSentAt(?string $sent_at): self
     {
         $this->sent_at = $sent_at;
@@ -168,17 +179,6 @@ abstract class CrmCampaignRecipientDomainObjectAbstract extends \HiEvents\Domain
     public function getUpdatedAt(): ?string
     {
         return $this->updated_at;
-    }
-
-    public function setFailureReason(?string $failure_reason): self
-    {
-        $this->failure_reason = $failure_reason;
-        return $this;
-    }
-
-    public function getFailureReason(): ?string
-    {
-        return $this->failure_reason;
     }
 
     public function setPhone(?string $phone): self

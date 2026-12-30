@@ -16,9 +16,7 @@ class CreateSiteWideVoucherAction extends BaseAction
 {
     public function __construct(
         private readonly CreateSiteWideVoucherService $service,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(CreateUpdatePromoCodeRequest $request): JsonResponse
     {

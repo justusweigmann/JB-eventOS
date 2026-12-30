@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace HiEvents\Http\Actions\Auth;
 
 use HiEvents\Http\Actions\BaseAction;
+use HiEvents\Models\User;
 use HiEvents\Services\Domain\Auth\MfaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class MfaDisableAction extends BaseAction
 {
     public function __construct(
         private readonly MfaService $mfaService,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {
@@ -24,9 +24,9 @@ class MfaDisableAction extends BaseAction
         ]);
 
         $user = $this->getAuthenticatedUser();
-        $userModel = \HiEvents\Models\User::findOrFail($user->getId());
+        $userModel = User::findOrFail($user->getId());
 
-        if (!$userModel->mfa_enabled) {
+        if (! $userModel->mfa_enabled) {
             return $this->errorResponse(
                 message: __('MFA is not enabled'),
                 statusCode: 409,
@@ -34,7 +34,7 @@ class MfaDisableAction extends BaseAction
         }
 
         // Verify password before allowing MFA disable
-        if (!\Illuminate\Support\Facades\Hash::check($request->input('password'), $userModel->password)) {
+        if (! Hash::check($request->input('password'), $userModel->password)) {
             return $this->errorResponse(
                 message: __('Invalid password'),
                 statusCode: 403,

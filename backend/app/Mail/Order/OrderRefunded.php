@@ -10,7 +10,6 @@ use HiEvents\Mail\BaseMail;
 use HiEvents\Mail\Concerns\ContainsEventContent;
 use HiEvents\Mail\Concerns\ProvidesEventContent;
 use HiEvents\Values\MoneyValue;
-use HiEvents\Helper\Url;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
@@ -22,13 +21,12 @@ class OrderRefunded extends BaseMail implements ContainsEventContent
     use ProvidesEventContent;
 
     public function __construct(
-        private readonly OrderDomainObject        $order,
-        private readonly EventDomainObject        $event,
-        private readonly OrganizerDomainObject    $organizer,
+        private readonly OrderDomainObject $order,
+        private readonly EventDomainObject $event,
+        private readonly OrganizerDomainObject $organizer,
         private readonly EventSettingDomainObject $eventSettings,
-        private readonly MoneyValue               $refundAmount,
-    )
-    {
+        private readonly MoneyValue $refundAmount,
+    ) {
         parent::__construct();
     }
 
@@ -45,11 +43,11 @@ class OrderRefunded extends BaseMail implements ContainsEventContent
         return new Content(
             markdown: 'emails.orders.order-refunded',
             with: [
-                'event'         => $this->event,
-                'order'         => $this->order,
-                'organizer'     => $this->organizer,
+                'event' => $this->event,
+                'order' => $this->order,
+                'organizer' => $this->organizer,
                 'eventSettings' => $this->eventSettings,
-                'refundAmount'  => $this->refundAmount,
+                'refundAmount' => $this->refundAmount,
             ],
         );
     }

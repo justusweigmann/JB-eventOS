@@ -28,30 +28,28 @@ use Throwable;
 class CreateStripeConnectAccountHandler
 {
     public function __construct(
-        private readonly AccountRepositoryInterface               $accountRepository,
+        private readonly AccountRepositoryInterface $accountRepository,
         private readonly AccountStripePlatformRepositoryInterface $accountStripePlatformRepository,
-        private readonly DatabaseManager                          $databaseManager,
-        private readonly LoggerInterface                          $logger,
-        private readonly Repository                               $config,
-        private readonly StripeClientFactory                      $stripeClientFactory,
-        private readonly StripeConfigurationService               $stripeConfigurationService,
-        private readonly StripeAccountSyncService                 $stripeAccountSyncService,
-    )
-    {
-    }
+        private readonly DatabaseManager $databaseManager,
+        private readonly LoggerInterface $logger,
+        private readonly Repository $config,
+        private readonly StripeClientFactory $stripeClientFactory,
+        private readonly StripeConfigurationService $stripeConfigurationService,
+        private readonly StripeAccountSyncService $stripeAccountSyncService,
+    ) {}
 
     /**
      * @throws Throwable
      */
     public function handle(CreateStripeConnectAccountDTO $command): CreateStripeConnectAccountResponse
     {
-        if (!$this->config->get('app.saas_mode_enabled')) {
+        if (! $this->config->get('app.saas_mode_enabled')) {
             throw new SaasModeEnabledException(
                 __('Stripe Connect Account creation is only available in Saas Mode.'),
             );
         }
 
-        return $this->databaseManager->transaction(fn() => $this->createOrGetStripeConnectAccount($command));
+        return $this->databaseManager->transaction(fn () => $this->createOrGetStripeConnectAccount($command));
     }
 
     /**
@@ -119,12 +117,11 @@ class CreateStripeConnectAccountHandler
      * @throws CreateStripeConnectAccountFailedException
      */
     private function getOrCreateStripeConnectAccount(
-        AccountDomainObject                $account,
+        AccountDomainObject $account,
         ?AccountStripePlatformDomainObject $accountStripePlatform,
-        StripeClient                       $stripeClient,
-        ?StripePlatform                    $platform
-    ): Account
-    {
+        StripeClient $stripeClient,
+        ?StripePlatform $platform
+    ): Account {
         try {
             if ($accountStripePlatform && $accountStripePlatform->getStripeAccountId() !== null) {
                 return $stripeClient->accounts->retrieve($accountStripePlatform->getStripeAccountId());
@@ -135,7 +132,7 @@ class CreateStripeConnectAccountHandler
                     ?? StripeConnectAccountType::EXPRESS->value,
             ]);
         } catch (Throwable $e) {
-            $this->logger->error('Failed to create or fetch Stripe Connect Account: ' . $e->getMessage(), [
+            $this->logger->error('Failed to create or fetch Stripe Connect Account: '.$e->getMessage(), [
                 'accountId' => $account->getId(),
                 'stripeAccountId' => $accountStripePlatform?->getStripeAccountId() ?? 'null',
                 'accountExists' => $accountStripePlatform?->getStripeAccountId() !== null ? 'true' : 'false',
@@ -150,7 +147,7 @@ class CreateStripeConnectAccountHandler
         }
 
         // Create or update account stripe platform record
-        if (!$accountStripePlatform) {
+        if (! $accountStripePlatform) {
             $this->accountStripePlatformRepository->create([
                 AccountStripePlatformDomainObjectAbstract::ACCOUNT_ID => $account->getId(),
                 AccountStripePlatformDomainObjectAbstract::STRIPE_ACCOUNT_ID => $stripeAccount->id,
@@ -171,6 +168,4 @@ class CreateStripeConnectAccountHandler
 
         return $stripeAccount;
     }
-
-
 }

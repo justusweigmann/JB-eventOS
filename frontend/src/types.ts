@@ -19,6 +19,7 @@ export type ConfigKeys =
     | 'VITE_CHATWOOT_WEBSITE_TOKEN'
     | 'VITE_HIDE_ABOUT_LINK'
     | 'VITE_TOS_URL'
+    | 'VITE_LEGAL_NOTICE_URL'
     | 'VITE_PRIVACY_URL'
     | 'VITE_PLATFORM_SUPPORT_EMAIL'
     | 'VITE_STRIPE_PUBLISHABLE_KEY'
@@ -488,9 +489,14 @@ export interface Account {
     timezone?: string;
     currency_code?: string;
     password?: string;
+    stripe_connect_setup_complete?: boolean;
+    stripe_account_id?: string | null;
     is_account_email_confirmed?: boolean;
     is_saas_mode_enabled?: boolean;
     is_hi_events_cloud?: boolean;
+    configuration?: AccountConfiguration;
+    stripe_platform?: string | null;
+    stripe_hi_events_primary_platform?: string | null;
     requires_manual_verification?: boolean;
     require_two_factor_authentication?: boolean;
     deletion_request?: AccountDeletionRequest | null;
@@ -702,12 +708,20 @@ export interface EventSettings {
     homepage_secondary_text_color: string;
     homepage_body_background_color: string;
     homepage_background_type: 'COLOR' | 'MIRROR_COVER_IMAGE';
+    location_details?: VenueAddress | null;
+    is_online_event?: boolean;
+    event_location_type?: 'venue' | 'online' | 'hybrid';
+    online_event_connection_details?: string;
     maps_url?: string;
     seo_title?: string;
     seo_description?: string;
     seo_keywords?: string;
     allow_search_engine_indexing?: boolean;
-    price_display_mode?: 'INCLUSIVE' | 'EXCLUSIVE';
+    meta_pixel_id?: string | null;
+    price_display_mode?: 'INCLUSIVE' | 'EXCLUSIVE' | 'TAX_INCLUSIVE';
+    hide_getting_started_page: boolean;
+    hide_start_date?: boolean;
+    disable_attendee_ticket_email?: boolean;
     attendee_details_collection_method?: AttendeeDetailsCollectionMethod;
 
     // Payment settings
@@ -769,6 +783,66 @@ export interface EventSettings {
 
     show_available_occurrence_capacity?: boolean;
     hide_sold_out_occurrences?: boolean;
+
+    social_media_handles?: Record<string, string>;
+    show_social_media_handles?: boolean;
+
+    event_password?: string | null;
+    is_password_protected?: boolean;
+
+    stripe_payment_method_order?: string[] | null;
+
+    require_order_approval?: boolean;
+
+    external_ticket_url?: string | null;
+
+    order_min_tickets?: number | null;
+    order_max_tickets?: number | null;
+
+    checkout_validation_webhook_url?: string | null;
+
+    require_attendee_name?: boolean;
+
+    free_ticket_expiration_minutes?: number | null;
+
+    sales_report_frequency?: 'DAILY' | 'WEEKLY' | 'MONTHLY' | null;
+    sales_report_recipient_emails?: string[] | null;
+
+    certificate_enabled?: boolean;
+    certificate_title?: string | null;
+    certificate_body_template?: string | null;
+    certificate_signatory_name?: string | null;
+    certificate_signatory_title?: string | null;
+
+    provisional_booking_enabled?: boolean;
+    provisional_booking_threshold?: number | null;
+    provisional_booking_deadline?: number | null;
+    provisional_booking_message?: string | null;
+
+    multi_step_checkout_enabled?: boolean;
+    checkout_steps_config?: CheckoutStepConfig[] | null;
+
+    is_private_event?: boolean;
+    private_access_code?: string | null;
+    hide_event_details_until_access?: boolean;
+    hide_location_until_purchase?: boolean;
+    show_promo_code_input_always?: boolean;
+
+    venue_latitude?: number | null;
+    venue_longitude?: number | null;
+    show_map_on_event_page?: boolean;
+    maps_embed_type?: string;
+
+    low_capacity_alerts_enabled?: boolean;
+    low_capacity_alert_sent_thresholds?: Record<string, number[]> | null;
+
+    invoice_hide_tax_details?: boolean;
+    invoice_show_fees_separately?: boolean;
+    invoice_custom_label?: string | null;
+    invoice_company_info?: string | null;
+
+    waitlist_auto_offer_seats?: number | null;
+    waitlist_auto_offer_delay_minutes?: number | null;
 }
 
 export interface VenueAddress {
@@ -1175,6 +1249,9 @@ export interface OrganizerSettings {
     homepage_theme_settings: HomepageThemeSettings;
     homepage_sections?: HomepageSection[] | null;
     website_url?: string;
+    location_details?: VenueAddress | null;
+    terms_of_service_url?: string | null;
+    privacy_policy_url?: string | null;
     social_media_handles?: {
         facebook?: string;
         instagram?: string;
@@ -1272,6 +1349,7 @@ export interface ProductPrice {
     is_discounted?: boolean;
     tax_total?: number;
     fee_total?: number;
+    inclusive_tax_total?: number;
     is_available?: boolean;
     is_before_sale_start_date?: boolean;
     is_after_sale_end_date?: boolean;
@@ -1467,6 +1545,7 @@ export interface Attendee {
     last_name: string;
     email: string | null;
     notes?: string;
+    cancellation_reason?: string | null;
     order?: Order;
     public_id: string;
     short_id: string;
@@ -2371,4 +2450,160 @@ export interface LookupTicket {
     event_title: string;
     event_timezone: string;
     start_date?: string | null;
+}
+
+
+export interface AuthConfigResponse {
+    oauth_enabled: boolean;
+    google_enabled: boolean;
+    apple_enabled: boolean;
+    google_client_id: string | null;
+    apple_client_id: string | null;
+    mfa_enabled: boolean;
+    passkey_enabled: boolean;
+    allowed_login_methods: string[];
+}
+
+export interface OAuthLoginRequest {
+    id_token: string;
+    account_id?: IdParam;
+    first_name?: string;
+    last_name?: string;
+}
+
+export interface PrivateEventAccessRequest {
+    access_code: string;
+}
+
+export interface CheckoutStepConfig {
+    id: string;
+    label: string;
+    product_category_ids?: number[];
+    type?: 'products' | 'details' | 'payment' | 'confirmation';
+    enabled?: boolean;
+}
+
+export type DocumentTemplateType = 'CERTIFICATE' | 'RECEIPT' | 'BADGE' | 'CUSTOM';
+
+export interface DocumentTemplate {
+    id?: number;
+    account_id?: number;
+    event_id?: number | null;
+    name: string;
+    type: DocumentTemplateType;
+    content: string;
+    settings?: Record<string, any> | null;
+    is_default?: boolean;
+    created_at?: string;
+    updated_at?: string;
+}
+
+export interface MfaSetupResponse {
+    secret: string;
+    qr_code_url: string;
+}
+
+export interface MfaStatusResponse {
+    mfa_enabled: boolean;
+    mfa_confirmed_at: string | null;
+    passkey_enabled: boolean;
+    oauth_provider: string | null;
+    webauthn_credentials: WebAuthnCredentialInfo[];
+}
+
+export interface MfaVerifyRequest {
+    mfa_token: string;
+    code: string;
+    account_id?: IdParam;
+}
+
+export interface WebAuthnCredentialInfo {
+    id: string;
+    name: string;
+    created_at: string;
+    last_used_at: string | null;
+}
+
+export interface WebAuthnRegistrationOptions {
+    challenge: string;
+    rp: { name: string; id: string };
+    user: { id: string; name: string; displayName: string };
+    pubKeyCredParams: Array<{ type: string; alg: number }>;
+    timeout: number;
+    authenticatorSelection: {
+        authenticatorAttachment?: string;
+        residentKey?: string;
+        requireResidentKey?: boolean;
+        userVerification?: string;
+    };
+    excludeCredentials: Array<{ type: string; id: string; transports?: string[] }>;
+}
+
+export interface WebAuthnAuthenticationOptions {
+    challenge: string;
+    timeout: number;
+    rpId: string;
+    allowCredentials: Array<{ type: string; id: string; transports?: string[] }>;
+    userVerification: string;
+}
+
+export interface ProductBundleItem {
+    id?: number;
+    product_bundle_id: number;
+    product_id: number;
+    product_price_id?: number | null;
+    quantity: number;
+}
+
+export interface ProductBundle {
+    id?: number;
+    event_id?: number;
+    name: string;
+    description?: string | null;
+    price: number;
+    currency?: string;
+    max_per_order?: number | null;
+    quantity_available?: number | null;
+    quantity_sold?: number;
+    sale_start_date?: string | null;
+    sale_end_date?: string | null;
+    is_active?: boolean;
+    sort_order?: number;
+    items?: ProductBundleItem[];
+    created_at?: string;
+    updated_at?: string;
+}
+
+export type SalesReportFrequency = 'DAILY' | 'WEEKLY' | 'MONTHLY';
+
+export interface StripeConnectAccount {
+    stripe_account_id: string;
+    connect_url: string | null;
+    is_setup_complete: boolean;
+    platform: string | null;
+    account_type: string | null;
+    is_primary: boolean;
+    country?: string;
+}
+
+export interface StripeConnectAccountsResponse {
+    account: {
+        id: IdParam;
+        stripe_platform: string | null;
+    };
+    stripe_connect_accounts: StripeConnectAccount[];
+    primary_stripe_account_id: string | null;
+    has_completed_setup: boolean;
+}
+
+export interface StripeConnectDetails {
+    account: Account;
+    stripe_account_id: string;
+    is_connect_setup_complete: boolean;
+    connect_url: string | null;
+}
+
+export enum TaxAndFeeApplicationType {
+    PerProduct = 'PER_PRODUCT',
+    PerOrder = 'PER_ORDER',
 }

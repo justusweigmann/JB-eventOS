@@ -13,8 +13,7 @@ class GetTrackingIntegrationsAction extends BaseAction
 {
     public function __construct(
         private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $event_id): JsonResponse
     {
@@ -32,7 +31,7 @@ class GetTrackingIntegrationsAction extends BaseAction
                 foreach (['api_secret', 'access_token', 'api_key'] as $field) {
                     if (isset($integrations[$provider][$field])) {
                         $val = $integrations[$provider][$field];
-                        $integrations[$provider][$field] = substr($val, 0, 4) . str_repeat('*', max(0, strlen($val) - 4));
+                        $integrations[$provider][$field] = substr($val, 0, 4).str_repeat('*', max(0, strlen($val) - 4));
                     }
                 }
             }

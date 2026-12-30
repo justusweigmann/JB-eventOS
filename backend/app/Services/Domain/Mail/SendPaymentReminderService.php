@@ -2,97 +2,76 @@
 
 namespace HiEvents\Services\Domain\Mail;
 
-use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\Helper\Url;
 use HiEvents\Mail\Order\PaymentReminderMail;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
-use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
+use HiEvents\Services\Domain\Order\PaymentLink\OrderPaymentLinkTokenService;
 use Illuminate\Mail\Mailer;
 
 class SendPaymentReminderService
 {
     public function __construct(
         private readonly EventRepositoryInterface $eventRepository,
-        private readonly OrderRepositoryInterface $orderRepository,
+        private readonly OrderPaymentLinkTokenService $paymentLinkTokenService,
         private readonly Mailer $mailer,
     ) {}
 
-    public function sendPaymentReminderEmail(OrderDomainObject $order, int $hoursUntilExpiry): void
-    {
-        $order = $this->orderRepository
-            ->loadRelation(new Relationship(
-                domainObject: \HiEvents\DomainObjects\OrderItemDomainObject::class,
-                nested: [
-                    new Relationship(
-                        domainObject: \HiEvents\DomainObjects\EventOccurrenceDomainObject::class,
-                        nested: [
-                            new Relationship(
-                                domainObject: \HiEvents\DomainObjects\EventLocationDomainObject::class,
-                                name: 'event_location',
-                                nested: [
-                                    new Relationship(
-                                        domainObject: \HiEvents\DomainObjects\LocationDomainObject::class,
-                                        name: 'location'
-                                    ),
-                                ],
-                            ),
-                        ],
-                        name: 'event_occurrence',
-                    ),
-                ],
-            ))
-            ->findById($order->getId());
-
+    public function sendPaymentReminderEmail(
+        OrderDomainObject $order,
+        string $paymentDueDate,
+        int $hoursUntilExpiry,
+    ): void {
         $event = $this->eventRepository
-            ->loadRelation(new Relationship(\HiEvents\DomainObjects\OrganizerDomainObject::class, name: 'organizer'))
-            ->loadRelation(new Relationship(\HiEvents\DomainObjects\EventSettingDomainObject::class))
-            ->loadRelation(new Relationship(
-                domainObject: \HiEvents\DomainObjects\EventLocationDomainObject::class,
-                name: 'event_location',
-                nested: [
-                    new Relationship(
-                        domainObject: \HiEvents\DomainObjects\LocationDomainObject::class,
-                        name: 'location'
-                    ),
-                ]
-            ))
-            ->loadRelation(new Relationship(
-                \HiEvents\DomainObjects\EventOccurrenceDomainObject::class,
-                nested: [
-                    new Relationship(
-                        domainObject: \HiEvents\DomainObjects\EventLocationDomainObject::class,
-                        name: 'event_location',
-                        nested: [
-                            new Relationship(
-                                domainObject: \HiEvents\DomainObjects\LocationDomainObject::class,
-                                name: 'location'
-                            ),
-                        ],
-                    ),
-                ]
-            ))
+            ->loadRelation(new Relationship(OrganizerDomainObject::class, name: 'organizer'))
+            ->loadRelation(new Relationship(EventSettingDomainObject::class))
             ->findById($order->getEventId());
 
         $organizer = $event->getOrganizer();
         $eventSettings = $event->getEventSettings();
 
-        $paymentExpiryTimestamp = $order->getPaymentExpiryTimestamp();
-        $paymentExpiryDate = date('Y-m-d H:i:s', $paymentExpiryTimestamp);
+        if ($organizer === null || $eventSettings === null) {
+            return;
+        }
 
-        $this->mailer
+        $mailer = $this->mailer
             ->to($order->getEmail())
-            ->cc($organizer->getEmail())
-            ->locale($order->getLocale())
-            ->send(new PaymentReminderMail(
-                order: $order,
-                event: $event,
-                eventSettings: $eventSettings,
-                organizer: $organizer,
-                paymentExpiryDate: $paymentExpiryDate,
-                hoursUntilExpiry: $hoursUntilExpiry,
-            ));
+            ->locale($order->getLocale());
+
+        if (trim($organizer->getEmail()) !== '') {
+            $mailer = $mailer->cc($organizer->getEmail());
+        }
+
+        $mailer->send(new PaymentReminderMail(
+            order: $order,
+            event: $event,
+            eventSettings: $eventSettings,
+            organizer: $organizer,
+            paymentDueDate: $paymentDueDate,
+            paymentUrl: $this->buildPaymentUrl($order),
+            hoursUntilExpiry: $hoursUntilExpiry,
+        ));
+    }
+
+    private function buildPaymentUrl(OrderDomainObject $order): string
+    {
+        $url = $this->paymentLinkTokenService->urlFor($order);
+
+        if ($url !== null) {
+            return $url;
+        }
+
+        $queryParams = $order->getSessionId() !== null
+            ? ['session_identifier' => $order->getSessionId()]
+            : [];
+
+        return sprintf(
+            Url::getFrontEndUrlFromConfig(Url::ORDER_SUMMARY, $queryParams),
+            $order->getEventId(),
+            $order->getShortId(),
+        );
     }
 }

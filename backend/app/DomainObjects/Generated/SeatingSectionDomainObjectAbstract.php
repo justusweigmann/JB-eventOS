@@ -28,11 +28,11 @@ abstract class SeatingSectionDomainObjectAbstract extends \HiEvents\DomainObject
     protected int $seating_chart_id;
     protected string $name;
     protected ?string $label = null;
-    protected ?string $color = null;
+    protected string $color = '#CD58DD';
     protected int $capacity = 0;
     protected int $row_count = 0;
     protected int $seats_per_row = 0;
-    protected ?array $position = null;
+    protected array|string|null $position = null;
     protected string $shape = 'rectangle';
     protected int $sort_order = 0;
     protected ?string $created_at = null;
@@ -41,20 +41,20 @@ abstract class SeatingSectionDomainObjectAbstract extends \HiEvents\DomainObject
     public function toArray(): array
     {
         return [
-            'id' => $this->id ?? null,
-            'seating_chart_id' => $this->seating_chart_id ?? null,
-            'name' => $this->name ?? null,
-            'label' => $this->label ?? null,
-            'color' => $this->color ?? null,
-            'capacity' => $this->capacity ?? null,
-            'row_count' => $this->row_count ?? null,
-            'seats_per_row' => $this->seats_per_row ?? null,
-            'position' => $this->position ?? null,
-            'shape' => $this->shape ?? null,
-            'sort_order' => $this->sort_order ?? null,
-            'created_at' => $this->created_at ?? null,
-            'updated_at' => $this->updated_at ?? null,
-        ];
+                    'id' => $this->id ?? null,
+                    'seating_chart_id' => $this->seating_chart_id ?? null,
+                    'name' => $this->name ?? null,
+                    'label' => $this->label ?? null,
+                    'color' => $this->color ?? null,
+                    'capacity' => $this->capacity ?? null,
+                    'row_count' => $this->row_count ?? null,
+                    'seats_per_row' => $this->seats_per_row ?? null,
+                    'position' => $this->position ?? null,
+                    'shape' => $this->shape ?? null,
+                    'sort_order' => $this->sort_order ?? null,
+                    'created_at' => $this->created_at ?? null,
+                    'updated_at' => $this->updated_at ?? null,
+                ];
     }
 
     public function setId(int $id): self
@@ -101,13 +101,13 @@ abstract class SeatingSectionDomainObjectAbstract extends \HiEvents\DomainObject
         return $this->label;
     }
 
-    public function setColor(?string $color): self
+    public function setColor(string $color): self
     {
         $this->color = $color;
         return $this;
     }
 
-    public function getColor(): ?string
+    public function getColor(): string
     {
         return $this->color;
     }
@@ -145,13 +145,13 @@ abstract class SeatingSectionDomainObjectAbstract extends \HiEvents\DomainObject
         return $this->seats_per_row;
     }
 
-    public function setPosition(?array $position): self
+    public function setPosition(array|string|null $position): self
     {
         $this->position = $position;
         return $this;
     }
 
-    public function getPosition(): ?array
+    public function getPosition(): array|string|null
     {
         return $this->position;
     }

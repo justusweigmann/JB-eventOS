@@ -28,6 +28,47 @@ msgstr "- Cliquez pour dépublier"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'Il n'y a encore rien à afficher'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "Un lien vers votre politique de confidentialité. Il sera affiché dans les pieds de page de l'événement et du paiement"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "Un lien vers vos conditions d'utilisation. Il sera affiché dans les pieds de page de l'événement et du paiement"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "Tous droits réservés."
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "Mentions légales"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "Mentions légales"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "URL de la politique de confidentialité"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "Définissez des URL personnalisées de conditions d'utilisation et de politique de confidentialité pour vos événements"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "Les paramètres légaux ont été mis à jour avec succès"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "URL des conditions d'utilisation"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "Le service Hi.Events App est fourni par"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "\"{eventTitle}\" est encore en cours de vérification avant de pouvoir être annoncé. L'annonce partira une fois la vérification terminée."

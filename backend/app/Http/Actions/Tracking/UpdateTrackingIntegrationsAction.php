@@ -13,8 +13,7 @@ class UpdateTrackingIntegrationsAction extends BaseAction
 {
     public function __construct(
         private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $event_id): JsonResponse
     {

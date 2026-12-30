@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Unit\Services\Domain\Pos;
 
 use HiEvents\Services\Domain\Pos\PosSessionReconciliationService;
-use Illuminate\Support\Collection;
 use Tests\TestCase;
 
 class PosSessionReconciliationServiceTest extends TestCase
@@ -15,7 +14,7 @@ class PosSessionReconciliationServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new PosSessionReconciliationService();
+        $this->service = new PosSessionReconciliationService;
     }
 
     public function test_summary_with_mixed_payment_methods(): void

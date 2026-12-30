@@ -17,16 +17,14 @@ class BulkUpdateEventStatusAction extends BaseAction
 {
     public function __construct(
         private readonly UpdateEventStatusHandler $updateEventStatusHandler,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'event_ids' => 'required|array|min:1|max:50',
             'event_ids.*' => 'required|integer',
-            'status' => 'required|string|in:' . implode(',', EventStatus::valuesArray()),
+            'status' => 'required|string|in:'.implode(',', EventStatus::valuesArray()),
         ]);
 
         if ($validator->fails()) {

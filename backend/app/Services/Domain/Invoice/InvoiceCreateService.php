@@ -79,7 +79,7 @@ class InvoiceCreateService
         $numberLength = strlen($startNumberString);
 
         if (! $latestInvoice) {
-            return $prefix . $this->formatInvoiceSequence(
+            return $prefix.$this->formatInvoiceSequence(
                 $startNumber,
                 $numberLength
             );
@@ -96,7 +96,7 @@ class InvoiceCreateService
 
         // Allow an optional separator like '-', '_' etc. directly after the prefix
         // e.g. "2026T-0001" or "2026T_0001" -> "0001"
-        $numberPart = ltrim($numberPart, "-_");
+        $numberPart = ltrim($numberPart, '-_');
 
         // Extract trailing digits if there are extra characters
         // e.g. "0001A" -> "0001", "2026T0001X" -> "0001"
@@ -106,7 +106,7 @@ class InvoiceCreateService
 
         if (! preg_match('/^\d+$/', $numberPart)) {
             // Fallback: ignore latest invoice and start from configured start number
-            return $prefix . $this->formatInvoiceSequence(
+            return $prefix.$this->formatInvoiceSequence(
                 $startNumber,
                 $numberLength
             );
@@ -122,7 +122,7 @@ class InvoiceCreateService
 
         $nextInvoiceNumber = $latestNumber + 1;
 
-        return $prefix . $this->formatInvoiceSequence(
+        return $prefix.$this->formatInvoiceSequence(
             $nextInvoiceNumber,
             $numberLength
         );

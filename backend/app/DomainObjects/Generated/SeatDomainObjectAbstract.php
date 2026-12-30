@@ -11,14 +11,14 @@ abstract class SeatDomainObjectAbstract extends \HiEvents\DomainObjects\Abstract
     final public const SINGULAR_NAME = 'seat';
     final public const PLURAL_NAME = 'seats';
     final public const ID = 'id';
-    final public const SECTION_ID = 'section_id';
-    final public const CHART_ID = 'chart_id';
+    final public const SEATING_SECTION_ID = 'seating_section_id';
+    final public const SEATING_CHART_ID = 'seating_chart_id';
+    final public const ATTENDEE_ID = 'attendee_id';
+    final public const PRODUCT_ID = 'product_id';
     final public const ROW_LABEL = 'row_label';
     final public const SEAT_NUMBER = 'seat_number';
     final public const LABEL = 'label';
     final public const STATUS = 'status';
-    final public const ATTENDEE_ID = 'attendee_id';
-    final public const PRODUCT_ID = 'product_id';
     final public const PRICE_OVERRIDE = 'price_override';
     final public const CATEGORY = 'category';
     final public const POSITION = 'position';
@@ -28,17 +28,17 @@ abstract class SeatDomainObjectAbstract extends \HiEvents\DomainObjects\Abstract
     final public const UPDATED_AT = 'updated_at';
 
     protected int $id;
-    protected int $section_id;
-    protected int $chart_id;
+    protected int $seating_section_id;
+    protected int $seating_chart_id;
+    protected ?int $attendee_id = null;
+    protected ?int $product_id = null;
     protected string $row_label;
     protected int $seat_number;
     protected ?string $label = null;
     protected string $status = 'available';
-    protected ?int $attendee_id = null;
-    protected ?int $product_id = null;
     protected ?float $price_override = null;
     protected ?string $category = null;
-    protected ?array $position = null;
+    protected array|string|null $position = null;
     protected bool $is_accessible = false;
     protected bool $is_aisle = false;
     protected ?string $created_at = null;
@@ -47,23 +47,23 @@ abstract class SeatDomainObjectAbstract extends \HiEvents\DomainObjects\Abstract
     public function toArray(): array
     {
         return [
-            'id' => $this->id ?? null,
-            'section_id' => $this->section_id ?? null,
-            'chart_id' => $this->chart_id ?? null,
-            'row_label' => $this->row_label ?? null,
-            'seat_number' => $this->seat_number ?? null,
-            'label' => $this->label ?? null,
-            'status' => $this->status ?? null,
-            'attendee_id' => $this->attendee_id ?? null,
-            'product_id' => $this->product_id ?? null,
-            'price_override' => $this->price_override ?? null,
-            'category' => $this->category ?? null,
-            'position' => $this->position ?? null,
-            'is_accessible' => $this->is_accessible ?? null,
-            'is_aisle' => $this->is_aisle ?? null,
-            'created_at' => $this->created_at ?? null,
-            'updated_at' => $this->updated_at ?? null,
-        ];
+                    'id' => $this->id ?? null,
+                    'seating_section_id' => $this->seating_section_id ?? null,
+                    'seating_chart_id' => $this->seating_chart_id ?? null,
+                    'attendee_id' => $this->attendee_id ?? null,
+                    'product_id' => $this->product_id ?? null,
+                    'row_label' => $this->row_label ?? null,
+                    'seat_number' => $this->seat_number ?? null,
+                    'label' => $this->label ?? null,
+                    'status' => $this->status ?? null,
+                    'price_override' => $this->price_override ?? null,
+                    'category' => $this->category ?? null,
+                    'position' => $this->position ?? null,
+                    'is_accessible' => $this->is_accessible ?? null,
+                    'is_aisle' => $this->is_aisle ?? null,
+                    'created_at' => $this->created_at ?? null,
+                    'updated_at' => $this->updated_at ?? null,
+                ];
     }
 
     public function setId(int $id): self
@@ -77,26 +77,48 @@ abstract class SeatDomainObjectAbstract extends \HiEvents\DomainObjects\Abstract
         return $this->id;
     }
 
-    public function setSectionId(int $section_id): self
+    public function setSeatingSectionId(int $seating_section_id): self
     {
-        $this->section_id = $section_id;
+        $this->seating_section_id = $seating_section_id;
         return $this;
     }
 
-    public function getSectionId(): int
+    public function getSeatingSectionId(): int
     {
-        return $this->section_id;
+        return $this->seating_section_id;
     }
 
-    public function setChartId(int $chart_id): self
+    public function setSeatingChartId(int $seating_chart_id): self
     {
-        $this->chart_id = $chart_id;
+        $this->seating_chart_id = $seating_chart_id;
         return $this;
     }
 
-    public function getChartId(): int
+    public function getSeatingChartId(): int
     {
-        return $this->chart_id;
+        return $this->seating_chart_id;
+    }
+
+    public function setAttendeeId(?int $attendee_id): self
+    {
+        $this->attendee_id = $attendee_id;
+        return $this;
+    }
+
+    public function getAttendeeId(): ?int
+    {
+        return $this->attendee_id;
+    }
+
+    public function setProductId(?int $product_id): self
+    {
+        $this->product_id = $product_id;
+        return $this;
+    }
+
+    public function getProductId(): ?int
+    {
+        return $this->product_id;
     }
 
     public function setRowLabel(string $row_label): self
@@ -143,28 +165,6 @@ abstract class SeatDomainObjectAbstract extends \HiEvents\DomainObjects\Abstract
         return $this->status;
     }
 
-    public function setAttendeeId(?int $attendee_id): self
-    {
-        $this->attendee_id = $attendee_id;
-        return $this;
-    }
-
-    public function getAttendeeId(): ?int
-    {
-        return $this->attendee_id;
-    }
-
-    public function setProductId(?int $product_id): self
-    {
-        $this->product_id = $product_id;
-        return $this;
-    }
-
-    public function getProductId(): ?int
-    {
-        return $this->product_id;
-    }
-
     public function setPriceOverride(?float $price_override): self
     {
         $this->price_override = $price_override;
@@ -187,13 +187,13 @@ abstract class SeatDomainObjectAbstract extends \HiEvents\DomainObjects\Abstract
         return $this->category;
     }
 
-    public function setPosition(?array $position): self
+    public function setPosition(array|string|null $position): self
     {
         $this->position = $position;
         return $this;
     }
 
-    public function getPosition(): ?array
+    public function getPosition(): array|string|null
     {
         return $this->position;
     }

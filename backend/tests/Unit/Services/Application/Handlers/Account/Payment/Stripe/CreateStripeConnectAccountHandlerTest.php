@@ -19,6 +19,7 @@ use Tests\TestCase;
 class CreateStripeConnectAccountHandlerTest extends TestCase
 {
     private CreateStripeConnectAccountHandler $handler;
+
     private Repository $config;
 
     protected function setUp(): void
@@ -46,7 +47,7 @@ class CreateStripeConnectAccountHandlerTest extends TestCase
         );
     }
 
-    public function testHandleThrowsExceptionWhenSaasModeDisabled(): void
+    public function test_handle_throws_exception_when_saas_mode_disabled(): void
     {
         $dto = new CreateStripeConnectAccountDTO(accountId: 1);
 
@@ -61,7 +62,7 @@ class CreateStripeConnectAccountHandlerTest extends TestCase
         $this->handler->handle($dto);
     }
 
-    public function testHandleAllowsExecutionWhenSaasModeEnabled(): void
+    public function test_handle_allows_execution_when_saas_mode_enabled(): void
     {
         $dto = new CreateStripeConnectAccountDTO(accountId: 1);
 

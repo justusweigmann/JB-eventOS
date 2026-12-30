@@ -16,9 +16,7 @@ class UpdateAccountVatSettingAction extends BaseAction
 {
     public function __construct(
         private readonly UpdateAdminAccountVatSettingHandler $handler,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $accountId): JsonResponse
     {

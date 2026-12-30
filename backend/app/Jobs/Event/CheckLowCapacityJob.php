@@ -10,7 +10,6 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 
 class CheckLowCapacityJob implements ShouldQueue
 {
@@ -61,11 +60,11 @@ SQL
         );
 
         foreach ($results as $row) {
-            $remainingPercent = (float)$row->remaining_percent;
+            $remainingPercent = (float) $row->remaining_percent;
             $sentThresholds = json_decode($row->low_capacity_alert_sent_thresholds ?? '[]', true) ?: [];
 
             foreach (self::THRESHOLDS as $threshold) {
-                if ($remainingPercent <= $threshold && !in_array("{$row->product_id}_{$threshold}", $sentThresholds)) {
+                if ($remainingPercent <= $threshold && ! in_array("{$row->product_id}_{$threshold}", $sentThresholds)) {
                     Log::info("Low capacity alert: Event {$row->event_title}, Product {$row->product_title} at {$remainingPercent}% ({$row->remaining} remaining)");
 
                     $sentThresholds[] = "{$row->product_id}_{$threshold}";

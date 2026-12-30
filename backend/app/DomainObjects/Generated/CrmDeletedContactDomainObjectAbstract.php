@@ -13,15 +13,15 @@ abstract class CrmDeletedContactDomainObjectAbstract extends \HiEvents\DomainObj
     final public const ID = 'id';
     final public const ORGANIZER_ID = 'organizer_id';
     final public const EMAIL_HASH = 'email_hash';
-    final public const CREATED_AT = 'created_at';
     final public const SUPPRESSION = 'suppression';
+    final public const CREATED_AT = 'created_at';
     final public const SMS_OPTED_OUT = 'sms_opted_out';
 
     protected int $id;
     protected int $organizer_id;
     protected string $email_hash;
-    protected ?string $created_at = null;
     protected ?string $suppression = null;
+    protected ?string $created_at = null;
     protected bool $sms_opted_out = false;
 
     public function toArray(): array
@@ -30,8 +30,8 @@ abstract class CrmDeletedContactDomainObjectAbstract extends \HiEvents\DomainObj
                     'id' => $this->id ?? null,
                     'organizer_id' => $this->organizer_id ?? null,
                     'email_hash' => $this->email_hash ?? null,
-                    'created_at' => $this->created_at ?? null,
                     'suppression' => $this->suppression ?? null,
+                    'created_at' => $this->created_at ?? null,
                     'sms_opted_out' => $this->sms_opted_out ?? null,
                 ];
     }
@@ -69,17 +69,6 @@ abstract class CrmDeletedContactDomainObjectAbstract extends \HiEvents\DomainObj
         return $this->email_hash;
     }
 
-    public function setCreatedAt(?string $created_at): self
-    {
-        $this->created_at = $created_at;
-        return $this;
-    }
-
-    public function getCreatedAt(): ?string
-    {
-        return $this->created_at;
-    }
-
     public function setSuppression(?string $suppression): self
     {
         $this->suppression = $suppression;
@@ -89,6 +78,17 @@ abstract class CrmDeletedContactDomainObjectAbstract extends \HiEvents\DomainObj
     public function getSuppression(): ?string
     {
         return $this->suppression;
+    }
+
+    public function setCreatedAt(?string $created_at): self
+    {
+        $this->created_at = $created_at;
+        return $this;
+    }
+
+    public function getCreatedAt(): ?string
+    {
+        return $this->created_at;
     }
 
     public function setSmsOptedOut(bool $sms_opted_out): self

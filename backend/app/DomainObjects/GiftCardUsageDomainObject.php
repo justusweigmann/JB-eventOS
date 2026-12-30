@@ -6,6 +6,4 @@ namespace HiEvents\DomainObjects;
 
 use HiEvents\DomainObjects\Generated\GiftCardUsageDomainObjectAbstract;
 
-class GiftCardUsageDomainObject extends GiftCardUsageDomainObjectAbstract
-{
-}
+class GiftCardUsageDomainObject extends GiftCardUsageDomainObjectAbstract {}

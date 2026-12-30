@@ -11,6 +11,5 @@ class CancelOrderPublicDTO extends BaseDataObject
         public readonly string $orderShortId,
         public readonly string $ipAddress,
         public readonly ?string $userAgent,
-    ) {
-    }
+    ) {}
 }

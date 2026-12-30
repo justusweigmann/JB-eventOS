@@ -22,7 +22,7 @@ export const CheckInStatusModal = ({
     isOpen,
     onClose
 }: CheckInStatusModalProps) => {
-    const {data: checkInListsResponse, isLoading, ...rest} = useGetEventCheckInLists(eventId);
+    const {data: checkInListsResponse, isLoading} = useGetEventCheckInLists(eventId);
 
     if (isLoading) {
         return (

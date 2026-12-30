@@ -20,7 +20,6 @@ import {
     IconArmchair,
     IconGripVertical,
     IconLayout2,
-    IconMinus,
     IconPlus,
     IconTrash,
     IconZoomIn,
@@ -29,7 +28,7 @@ import {
 } from '@tabler/icons-react';
 import {t} from '@lingui/macro';
 import {Card} from '../../../common/Card';
-import {HeadingCard} from '../../../common/Card/CardHeading';
+import {HeadingCard} from '../../../common/HeadingCard';
 import {showError, showSuccess} from '../../../../utilites/notifications.tsx';
 import {useGetSeatingCharts} from '../../../../queries/useGetSeatingCharts.ts';
 import {useCreateSeatingChart} from '../../../../mutations/useCreateSeatingChart.ts';
@@ -569,12 +568,10 @@ const SeatingCharts = () => {
         <Card>
             <HeadingCard
                 heading={t`Seating Charts`}
-                descriptionText={t`Design visual seating layouts for your venue. Create sections, arrange seats, and manage seat assignments.`}
-            >
-                <Button leftSection={<IconPlus size={16}/>} onClick={openBuilder}>
-                    {t`Create Seating Chart`}
-                </Button>
-            </HeadingCard>
+                subHeading={t`Design visual seating layouts for your venue. Create sections, arrange seats, and manage seat assignments.`}
+                buttonAction={openBuilder}
+                buttonText={t`Create Seating Chart`}
+            />
 
             {charts && charts.length > 0 ? (
                 <div className={classes.chartList}>

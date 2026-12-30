@@ -4,8 +4,8 @@ namespace HiEvents\Http\Actions\Vouchers;
 
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\DTO\QueryParamsDTO;
-use HiEvents\Resources\PromoCode\PromoCodeResource;
 use HiEvents\Repository\Interfaces\PromoCodeRepositoryInterface;
+use HiEvents\Resources\PromoCode\PromoCodeResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -13,9 +13,7 @@ class GetSiteWideVouchersAction extends BaseAction
 {
     public function __construct(
         private readonly PromoCodeRepositoryInterface $repository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {

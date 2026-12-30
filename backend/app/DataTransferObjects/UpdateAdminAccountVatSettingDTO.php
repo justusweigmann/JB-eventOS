@@ -12,7 +12,5 @@ class UpdateAdminAccountVatSettingDTO extends BaseDataObject
         public readonly ?string $businessName = null,
         public readonly ?string $businessAddress = null,
         public readonly ?string $vatCountryCode = null,
-    )
-    {
-    }
+    ) {}
 }

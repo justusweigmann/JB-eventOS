@@ -1,6 +1,8 @@
 import {Product, ProductPrice, TaxAndFee, TaxAndFeeCalculationType, TaxAndFeeType} from "../../../../types.ts";
 
-type PriceDisplayMode = 'INCLUSIVE' | 'EXCLUSIVE' | undefined;
+type PriceDisplayMode = 'INCLUSIVE' | 'EXCLUSIVE' | 'TAX_INCLUSIVE' | undefined;
+
+const isInclusive = (mode: PriceDisplayMode): boolean => mode === 'INCLUSIVE' || mode === 'TAX_INCLUSIVE';
 
 interface UnitTaxesAndFees {
     tax: number;
@@ -61,7 +63,7 @@ export const getLineTotal = (
 ): number => {
     const unitPrice = Number(price.price);
 
-    if (priceDisplayMode !== 'INCLUSIVE') {
+    if (!isInclusive(priceDisplayMode)) {
         return roundHalfUp(unitPrice * quantity);
     }
 
@@ -82,7 +84,7 @@ export const getBeforeDiscountDisplayPrice = (
         return null;
     }
 
-    if (priceDisplayMode !== 'INCLUSIVE') {
+    if (!isInclusive(priceDisplayMode)) {
         return Number(price.price_before_discount);
     }
 

@@ -16,10 +16,8 @@ class ExportPromoCodesAction extends BaseAction
 {
     public function __construct(
         private readonly PromoCodeRepositoryInterface $promoCodeRepository,
-        private readonly PromoCodesExport             $export
-    )
-    {
-    }
+        private readonly PromoCodesExport $export
+    ) {}
 
     public function __invoke(int $eventId): BinaryFileResponse
     {

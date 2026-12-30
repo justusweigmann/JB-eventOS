@@ -3,7 +3,6 @@
 namespace Tests\Unit\Services\Domain\Badge;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
-use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\Services\Domain\Badge\BadgeRenderService;
 use Tests\TestCase;
 
@@ -14,7 +13,7 @@ class BadgeRenderServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new BadgeRenderService();
+        $this->service = new BadgeRenderService;
     }
 
     public function test_render_badge_substitutes_name_placeholders(): void
@@ -109,7 +108,7 @@ class BadgeRenderServiceTest extends TestCase
             'last_name' => $lastName,
             'email' => $email,
             'short_id' => $shortId,
-            'public_id' => 'pub-' . $shortId,
+            'public_id' => 'pub-'.$shortId,
             'status' => 'ACTIVE',
             'event_id' => 10,
         ]);

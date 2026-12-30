@@ -37,6 +37,8 @@ class OrganizerSettingsResource extends BaseResource
             'tracking_pixels' => $this->getTrackingPixels(),
             'tracking_consent_acknowledged' => $this->getTrackingConsentAcknowledged(),
             'first_day_of_week' => $this->getFirstDayOfWeek(),
+            'terms_of_service_url' => $this->getTermsOfServiceUrl(),
+            'privacy_policy_url' => $this->getPrivacyPolicyUrl(),
         ];
     }
 }

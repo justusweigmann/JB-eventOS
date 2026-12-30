@@ -6,6 +6,7 @@ import {
     AccountSubscription,
     GenericDataResponse,
     IdParam,
+    StripeConnectAccountsResponse,
     SubscriptionBillingInterval,
     User,
 } from "../types.ts";
@@ -60,6 +61,16 @@ export const accountClient = {
     },
     createSubscriptionPortalSession: async (accountId: IdParam) => {
         const response = await api.post<{ url: string }>(`accounts/${accountId}/subscription/portal-session`);
+        return response.data;
+    },
+    getStripeConnectDetails: async (accountId: IdParam, platform?: string) => {
+        const response = await api.post<GenericDataResponse<any>>(`accounts/${accountId}/stripe/connect`, {
+            platform
+        });
+        return response.data;
+    },
+    getStripeConnectAccounts: async (accountId: IdParam) => {
+        const response = await api.get<GenericDataResponse<StripeConnectAccountsResponse>>(`accounts/${accountId}/stripe/connect_accounts`);
         return response.data;
     },
 }

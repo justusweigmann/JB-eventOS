@@ -16,8 +16,7 @@ class ResendOrderConfirmationPublicHandler
         private readonly OrderRepositoryInterface $orderRepository,
         private readonly EventRepositoryInterface $eventRepository,
         private readonly SelfServiceResendEmailService $selfServiceResendEmailService,
-    ) {
-    }
+    ) {}
 
     /**
      * @throws ResourceConflictException

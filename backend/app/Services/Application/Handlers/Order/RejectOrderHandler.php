@@ -16,10 +16,8 @@ class RejectOrderHandler
 {
     public function __construct(
         private readonly OrderRepositoryInterface $orderRepository,
-        private readonly LoggerInterface          $logger,
-    )
-    {
-    }
+        private readonly LoggerInterface $logger,
+    ) {}
 
     /**
      * @throws ResourceConflictException

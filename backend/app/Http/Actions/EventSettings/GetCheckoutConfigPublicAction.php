@@ -10,9 +10,7 @@ class GetCheckoutConfigPublicAction
 {
     public function __construct(
         private readonly EventSettingsRepositoryInterface $settingsRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId): JsonResponse
     {
@@ -20,7 +18,7 @@ class GetCheckoutConfigPublicAction
             EventSettingDomainObjectAbstract::EVENT_ID => $eventId,
         ]);
 
-        if (!$settings) {
+        if (! $settings) {
             return response()->json(['data' => ['multi_step_checkout_enabled' => false]]);
         }
 

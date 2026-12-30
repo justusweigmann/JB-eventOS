@@ -13,7 +13,7 @@ class CrmSyncServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new CrmSyncService();
+        $this->service = new CrmSyncService;
     }
 
     public function test_syncs_to_mailchimp_when_enabled(): void

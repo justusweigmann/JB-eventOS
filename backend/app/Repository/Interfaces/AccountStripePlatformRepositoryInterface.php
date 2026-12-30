@@ -9,6 +9,4 @@ use HiEvents\DomainObjects\AccountStripePlatformDomainObject;
 /**
  * @extends RepositoryInterface<AccountStripePlatformDomainObject>
  */
-interface AccountStripePlatformRepositoryInterface extends RepositoryInterface
-{
-}
+interface AccountStripePlatformRepositoryInterface extends RepositoryInterface {}

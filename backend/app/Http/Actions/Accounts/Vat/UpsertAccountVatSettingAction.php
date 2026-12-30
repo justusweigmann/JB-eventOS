@@ -16,8 +16,7 @@ class UpsertAccountVatSettingAction extends BaseAction
 {
     public function __construct(
         private readonly UpsertAccountVatSettingHandler $handler,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $accountId): JsonResponse
     {

@@ -12,9 +12,7 @@ class GetUpsellProductsPublicAction
 {
     public function __construct(
         private readonly ProductRepositoryInterface $productRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId): JsonResponse
     {
@@ -42,7 +40,7 @@ class GetUpsellProductsPublicAction
                 $targetIds = json_decode($targetIds, true) ?? [];
             }
 
-            return !empty(array_intersect($targetIds, $selectedProductIds));
+            return ! empty(array_intersect($targetIds, $selectedProductIds));
         });
 
         return response()->json([

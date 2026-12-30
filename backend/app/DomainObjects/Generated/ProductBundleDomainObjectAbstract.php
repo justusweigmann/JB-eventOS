@@ -40,77 +40,205 @@ abstract class ProductBundleDomainObjectAbstract extends \HiEvents\DomainObjects
     protected ?string $sale_end_date = null;
     protected bool $is_active = true;
     protected int $sort_order = 0;
-    protected string $created_at;
+    protected ?string $created_at = null;
     protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
 
     public function toArray(): array
     {
         return [
-            'id' => $this->id ?? null,
-            'event_id' => $this->event_id ?? null,
-            'name' => $this->name ?? null,
-            'description' => $this->description ?? null,
-            'price' => $this->price ?? null,
-            'currency' => $this->currency ?? null,
-            'max_per_order' => $this->max_per_order ?? null,
-            'quantity_available' => $this->quantity_available ?? null,
-            'quantity_sold' => $this->quantity_sold ?? null,
-            'sale_start_date' => $this->sale_start_date ?? null,
-            'sale_end_date' => $this->sale_end_date ?? null,
-            'is_active' => $this->is_active ?? null,
-            'sort_order' => $this->sort_order ?? null,
-            'created_at' => $this->created_at ?? null,
-            'updated_at' => $this->updated_at ?? null,
-            'deleted_at' => $this->deleted_at ?? null,
-        ];
+                    'id' => $this->id ?? null,
+                    'event_id' => $this->event_id ?? null,
+                    'name' => $this->name ?? null,
+                    'description' => $this->description ?? null,
+                    'price' => $this->price ?? null,
+                    'currency' => $this->currency ?? null,
+                    'max_per_order' => $this->max_per_order ?? null,
+                    'quantity_available' => $this->quantity_available ?? null,
+                    'quantity_sold' => $this->quantity_sold ?? null,
+                    'sale_start_date' => $this->sale_start_date ?? null,
+                    'sale_end_date' => $this->sale_end_date ?? null,
+                    'is_active' => $this->is_active ?? null,
+                    'sort_order' => $this->sort_order ?? null,
+                    'created_at' => $this->created_at ?? null,
+                    'updated_at' => $this->updated_at ?? null,
+                    'deleted_at' => $this->deleted_at ?? null,
+                ];
     }
 
-    public function setId(int $id): self { $this->id = $id; return $this; }
-    public function getId(): int { return $this->id; }
+    public function setId(int $id): self
+    {
+        $this->id = $id;
+        return $this;
+    }
 
-    public function setEventId(int $event_id): self { $this->event_id = $event_id; return $this; }
-    public function getEventId(): int { return $this->event_id; }
+    public function getId(): int
+    {
+        return $this->id;
+    }
 
-    public function setName(string $name): self { $this->name = $name; return $this; }
-    public function getName(): string { return $this->name; }
+    public function setEventId(int $event_id): self
+    {
+        $this->event_id = $event_id;
+        return $this;
+    }
 
-    public function setDescription(?string $description): self { $this->description = $description; return $this; }
-    public function getDescription(): ?string { return $this->description; }
+    public function getEventId(): int
+    {
+        return $this->event_id;
+    }
 
-    public function setPrice(float $price): self { $this->price = $price; return $this; }
-    public function getPrice(): float { return $this->price; }
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+        return $this;
+    }
 
-    public function setCurrency(string $currency): self { $this->currency = $currency; return $this; }
-    public function getCurrency(): string { return $this->currency; }
+    public function getName(): string
+    {
+        return $this->name;
+    }
 
-    public function setMaxPerOrder(?int $max_per_order): self { $this->max_per_order = $max_per_order; return $this; }
-    public function getMaxPerOrder(): ?int { return $this->max_per_order; }
+    public function setDescription(?string $description): self
+    {
+        $this->description = $description;
+        return $this;
+    }
 
-    public function setQuantityAvailable(?int $quantity_available): self { $this->quantity_available = $quantity_available; return $this; }
-    public function getQuantityAvailable(): ?int { return $this->quantity_available; }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
 
-    public function setQuantitySold(int $quantity_sold): self { $this->quantity_sold = $quantity_sold; return $this; }
-    public function getQuantitySold(): int { return $this->quantity_sold; }
+    public function setPrice(float $price): self
+    {
+        $this->price = $price;
+        return $this;
+    }
 
-    public function setSaleStartDate(?string $sale_start_date): self { $this->sale_start_date = $sale_start_date; return $this; }
-    public function getSaleStartDate(): ?string { return $this->sale_start_date; }
+    public function getPrice(): float
+    {
+        return $this->price;
+    }
 
-    public function setSaleEndDate(?string $sale_end_date): self { $this->sale_end_date = $sale_end_date; return $this; }
-    public function getSaleEndDate(): ?string { return $this->sale_end_date; }
+    public function setCurrency(string $currency): self
+    {
+        $this->currency = $currency;
+        return $this;
+    }
 
-    public function setIsActive(bool $is_active): self { $this->is_active = $is_active; return $this; }
-    public function getIsActive(): bool { return $this->is_active; }
+    public function getCurrency(): string
+    {
+        return $this->currency;
+    }
 
-    public function setSortOrder(int $sort_order): self { $this->sort_order = $sort_order; return $this; }
-    public function getSortOrder(): int { return $this->sort_order; }
+    public function setMaxPerOrder(?int $max_per_order): self
+    {
+        $this->max_per_order = $max_per_order;
+        return $this;
+    }
 
-    public function setCreatedAt(string $created_at): self { $this->created_at = $created_at; return $this; }
-    public function getCreatedAt(): string { return $this->created_at; }
+    public function getMaxPerOrder(): ?int
+    {
+        return $this->max_per_order;
+    }
 
-    public function setUpdatedAt(?string $updated_at): self { $this->updated_at = $updated_at; return $this; }
-    public function getUpdatedAt(): ?string { return $this->updated_at; }
+    public function setQuantityAvailable(?int $quantity_available): self
+    {
+        $this->quantity_available = $quantity_available;
+        return $this;
+    }
 
-    public function setDeletedAt(?string $deleted_at): self { $this->deleted_at = $deleted_at; return $this; }
-    public function getDeletedAt(): ?string { return $this->deleted_at; }
+    public function getQuantityAvailable(): ?int
+    {
+        return $this->quantity_available;
+    }
+
+    public function setQuantitySold(int $quantity_sold): self
+    {
+        $this->quantity_sold = $quantity_sold;
+        return $this;
+    }
+
+    public function getQuantitySold(): int
+    {
+        return $this->quantity_sold;
+    }
+
+    public function setSaleStartDate(?string $sale_start_date): self
+    {
+        $this->sale_start_date = $sale_start_date;
+        return $this;
+    }
+
+    public function getSaleStartDate(): ?string
+    {
+        return $this->sale_start_date;
+    }
+
+    public function setSaleEndDate(?string $sale_end_date): self
+    {
+        $this->sale_end_date = $sale_end_date;
+        return $this;
+    }
+
+    public function getSaleEndDate(): ?string
+    {
+        return $this->sale_end_date;
+    }
+
+    public function setIsActive(bool $is_active): self
+    {
+        $this->is_active = $is_active;
+        return $this;
+    }
+
+    public function getIsActive(): bool
+    {
+        return $this->is_active;
+    }
+
+    public function setSortOrder(int $sort_order): self
+    {
+        $this->sort_order = $sort_order;
+        return $this;
+    }
+
+    public function getSortOrder(): int
+    {
+        return $this->sort_order;
+    }
+
+    public function setCreatedAt(?string $created_at): self
+    {
+        $this->created_at = $created_at;
+        return $this;
+    }
+
+    public function getCreatedAt(): ?string
+    {
+        return $this->created_at;
+    }
+
+    public function setUpdatedAt(?string $updated_at): self
+    {
+        $this->updated_at = $updated_at;
+        return $this;
+    }
+
+    public function getUpdatedAt(): ?string
+    {
+        return $this->updated_at;
+    }
+
+    public function setDeletedAt(?string $deleted_at): self
+    {
+        $this->deleted_at = $deleted_at;
+        return $this;
+    }
+
+    public function getDeletedAt(): ?string
+    {
+        return $this->deleted_at;
+    }
 }

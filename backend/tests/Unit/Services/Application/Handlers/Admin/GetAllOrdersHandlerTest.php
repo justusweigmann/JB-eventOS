@@ -12,6 +12,7 @@ use Tests\TestCase;
 class GetAllOrdersHandlerTest extends TestCase
 {
     private OrderRepositoryInterface $repository;
+
     private GetAllOrdersHandler $handler;
 
     protected function setUp(): void
@@ -21,7 +22,7 @@ class GetAllOrdersHandlerTest extends TestCase
         $this->handler = new GetAllOrdersHandler($this->repository);
     }
 
-    public function testHandleReturnsPaginatedOrders(): void
+    public function test_handle_returns_paginated_orders(): void
     {
         $dto = new GetAllOrdersDTO(
             perPage: 20,
@@ -43,7 +44,7 @@ class GetAllOrdersHandlerTest extends TestCase
         $this->assertSame($paginator, $result);
     }
 
-    public function testHandleWithSearchQuery(): void
+    public function test_handle_with_search_query(): void
     {
         $dto = new GetAllOrdersDTO(
             perPage: 10,
@@ -65,7 +66,7 @@ class GetAllOrdersHandlerTest extends TestCase
         $this->assertSame($paginator, $result);
     }
 
-    public function testHandleWithCustomSorting(): void
+    public function test_handle_with_custom_sorting(): void
     {
         $dto = new GetAllOrdersDTO(
             perPage: 25,
@@ -87,9 +88,9 @@ class GetAllOrdersHandlerTest extends TestCase
         $this->assertSame($paginator, $result);
     }
 
-    public function testHandleWithDefaultValues(): void
+    public function test_handle_with_default_values(): void
     {
-        $dto = new GetAllOrdersDTO();
+        $dto = new GetAllOrdersDTO;
 
         $paginator = Mockery::mock(LengthAwarePaginator::class);
 
@@ -104,7 +105,7 @@ class GetAllOrdersHandlerTest extends TestCase
         $this->assertSame($paginator, $result);
     }
 
-    public function testHandleWithNameSearch(): void
+    public function test_handle_with_name_search(): void
     {
         $dto = new GetAllOrdersDTO(
             perPage: 20,

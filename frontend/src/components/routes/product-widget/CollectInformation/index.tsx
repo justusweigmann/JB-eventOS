@@ -1,6 +1,7 @@
 import {useMutation} from "@tanstack/react-query";
 import {FinaliseOrderPayload, orderClientPublic} from "../../../../api/order.client.ts";
 import {useNavigate, useParams, useSearchParams} from "react-router";
+import {AxiosError} from "axios";
 import {
     Button,
     Checkbox,
@@ -462,7 +463,7 @@ export const CollectInformation = () => {
         />;
     }
 
-    if (isOrderError && orderError?.response?.status === 404) {
+    if (isOrderError && (orderError as AxiosError | null)?.response?.status === 404) {
         if (isFromWaitlist && eventId) {
             clearWaitlistJoinedForEvent(eventId);
         }

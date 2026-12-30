@@ -14,17 +14,18 @@ class CrmSyncService
      */
     public function syncPurchase(array $integrations, array $contactData): void
     {
-        if (!empty($integrations['mailchimp']['enabled'])) {
+        if (! empty($integrations['mailchimp']['enabled'])) {
             $this->syncToMailchimp($integrations['mailchimp'], $contactData);
         }
 
-        if (!empty($integrations['hubspot']['enabled'])) {
+        if (! empty($integrations['hubspot']['enabled'])) {
             $this->syncToHubspot($integrations['hubspot'], $contactData);
         }
     }
 
     /**
      * Add/update a subscriber in a Mailchimp list.
+     *
      * @see https://mailchimp.com/developer/marketing/api/list-members/
      */
     private function syncToMailchimp(array $config, array $contactData): void
@@ -32,19 +33,20 @@ class CrmSyncService
         $apiKey = $config['api_key'] ?? null;
         $listId = $config['list_id'] ?? null;
 
-        if (!$apiKey || !$listId) {
+        if (! $apiKey || ! $listId) {
             return;
         }
 
         // Extract data center from API key (e.g., "abc123-us21" → "us21")
         $dc = substr(strrchr($apiKey, '-'), 1);
-        if (!$dc) {
+        if (! $dc) {
             Log::warning('Mailchimp API key missing data center suffix');
+
             return;
         }
 
         $email = $contactData['email'] ?? null;
-        if (!$email) {
+        if (! $email) {
             return;
         }
 
@@ -68,30 +70,31 @@ class CrmSyncService
                     ]
                 );
         } catch (\Throwable $e) {
-            Log::warning('Mailchimp sync failed: ' . $e->getMessage());
+            Log::warning('Mailchimp sync failed: '.$e->getMessage());
         }
     }
 
     /**
      * Create/update a contact in HubSpot.
+     *
      * @see https://developers.hubspot.com/docs/api/crm/contacts
      */
     private function syncToHubspot(array $config, array $contactData): void
     {
         $apiKey = $config['api_key'] ?? null;
 
-        if (!$apiKey) {
+        if (! $apiKey) {
             return;
         }
 
         $email = $contactData['email'] ?? null;
-        if (!$email) {
+        if (! $email) {
             return;
         }
 
         try {
             Http::withHeaders([
-                'Authorization' => 'Bearer ' . $apiKey,
+                'Authorization' => 'Bearer '.$apiKey,
                 'Content-Type' => 'application/json',
             ])->post('https://api.hubapi.com/crm/v3/objects/contacts', [
                 'properties' => [
@@ -107,7 +110,7 @@ class CrmSyncService
             if (str_contains($e->getMessage(), '409')) {
                 $this->updateHubspotContact($apiKey, $email, $contactData);
             } else {
-                Log::warning('HubSpot sync failed: ' . $e->getMessage());
+                Log::warning('HubSpot sync failed: '.$e->getMessage());
             }
         }
     }
@@ -116,7 +119,7 @@ class CrmSyncService
     {
         try {
             Http::withHeaders([
-                'Authorization' => 'Bearer ' . $apiKey,
+                'Authorization' => 'Bearer '.$apiKey,
                 'Content-Type' => 'application/json',
             ])->patch("https://api.hubapi.com/crm/v3/objects/contacts/{$email}?idProperty=email", [
                 'properties' => [
@@ -125,7 +128,7 @@ class CrmSyncService
                 ],
             ]);
         } catch (\Throwable $e) {
-            Log::warning('HubSpot contact update failed: ' . $e->getMessage());
+            Log::warning('HubSpot contact update failed: '.$e->getMessage());
         }
     }
 }

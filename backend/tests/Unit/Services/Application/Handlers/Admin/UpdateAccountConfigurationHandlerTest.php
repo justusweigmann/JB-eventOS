@@ -14,7 +14,9 @@ use Tests\TestCase;
 class UpdateAccountConfigurationHandlerTest extends TestCase
 {
     private AccountConfigurationRepositoryInterface $configurationRepository;
+
     private AccountRepositoryInterface $accountRepository;
+
     private UpdateAccountConfigurationHandler $handler;
 
     protected function setUp(): void
@@ -28,7 +30,7 @@ class UpdateAccountConfigurationHandlerTest extends TestCase
         );
     }
 
-    public function testHandleUpdatesExistingConfiguration(): void
+    public function test_handle_updates_existing_configuration(): void
     {
         $accountId = 123;
         $configurationId = 456;
@@ -70,7 +72,7 @@ class UpdateAccountConfigurationHandlerTest extends TestCase
         $this->assertSame($updatedConfig, $result);
     }
 
-    public function testHandleCreatesNewConfigurationWhenNoneExists(): void
+    public function test_handle_creates_new_configuration_when_none_exists(): void
     {
         $accountId = 123;
         $applicationFees = ['fixed' => 50, 'percentage' => 1.5];
@@ -120,7 +122,7 @@ class UpdateAccountConfigurationHandlerTest extends TestCase
         $this->assertSame($newConfig, $result);
     }
 
-    public function testHandleWithZeroFees(): void
+    public function test_handle_with_zero_fees(): void
     {
         $accountId = 123;
         $configurationId = 456;

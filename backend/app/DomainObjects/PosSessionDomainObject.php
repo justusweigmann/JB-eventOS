@@ -19,6 +19,7 @@ class PosSessionDomainObject extends PosSessionDomainObjectAbstract
     public function setTransactions(?Collection $transactions): self
     {
         $this->transactions = $transactions;
+
         return $this;
     }
 }

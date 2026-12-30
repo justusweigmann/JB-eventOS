@@ -8,9 +8,9 @@ use HiEvents\DomainObjects\Status\OrderStatus;
 
 final class SeatClaimLiveness
 {
-    public const ORDER_STATUSES_ALWAYS_LIVE = [OrderStatus::COMPLETED, OrderStatus::AWAITING_OFFLINE_PAYMENT];
+    public const ORDER_STATUSES_ALWAYS_LIVE = [OrderStatus::COMPLETED, OrderStatus::AWAITING_OFFLINE_PAYMENT, OrderStatus::AWAITING_APPROVAL];
 
-    public const ORDER_STATUSES_LIVE_UNTIL_EXPIRY = [OrderStatus::RESERVED];
+    public const ORDER_STATUSES_LIVE_UNTIL_EXPIRY = [OrderStatus::RESERVED, OrderStatus::PROVISIONAL];
 
     public const ORDER_STATUSES_DEAD = [OrderStatus::CANCELLED, OrderStatus::ABANDONED];
 

@@ -14,8 +14,7 @@ class GetPosSessionsAction extends BaseAction
 {
     public function __construct(
         private readonly PosSessionRepositoryInterface $posSessionRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $eventId, Request $request): JsonResponse
     {
@@ -23,6 +22,6 @@ class GetPosSessionsAction extends BaseAction
 
         $sessions = $this->posSessionRepository->findByEventId($eventId);
 
-        return $this->jsonResponse($sessions->map(fn($s) => $s->toArray())->toArray());
+        return $this->jsonResponse($sessions->map(fn ($s) => $s->toArray())->toArray());
     }
 }

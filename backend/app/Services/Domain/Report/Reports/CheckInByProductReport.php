@@ -8,7 +8,7 @@ use Illuminate\Support\Carbon;
 
 class CheckInByProductReport extends AbstractReportService
 {
-    protected function getSqlQuery(Carbon $startDate, Carbon $endDate): string
+    protected function getSqlQuery(Carbon $startDate, Carbon $endDate, ?int $occurrenceId = null): string
     {
         $activeStatus = AttendeeStatus::ACTIVE->name;
 

@@ -164,6 +164,9 @@ class PartialUpdateOrganizerSettingsRequest extends BaseRequest
             'tracking_consent_acknowledged' => ['sometimes', 'nullable', 'boolean'],
 
             'first_day_of_week' => ['sometimes', 'integer', 'between:0,6'],
+
+            'terms_of_service_url' => ['sometimes', 'nullable', 'url', 'max:500'],
+            'privacy_policy_url' => ['sometimes', 'nullable', 'url', 'max:500'],
         ];
     }
 

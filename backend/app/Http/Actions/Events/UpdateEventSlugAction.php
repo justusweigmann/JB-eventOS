@@ -13,8 +13,7 @@ class UpdateEventSlugAction extends BaseAction
 {
     public function __construct(
         private readonly EventRepositoryInterface $eventRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId): JsonResponse
     {

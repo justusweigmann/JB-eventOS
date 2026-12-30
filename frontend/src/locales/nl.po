@@ -28,6 +28,47 @@ msgstr "- Klik om te verwijderen"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'Er is nog niets om te tonen'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "Een link naar je Privacybeleid. Deze wordt getoond in de voetteksten van het evenement en de checkout"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "Een link naar je Servicevoorwaarden. Deze wordt getoond in de voetteksten van het evenement en de checkout"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "Alle rechten voorbehouden."
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "Juridisch"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "Juridische kennisgeving"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "URL van het Privacybeleid"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "Stel aangepaste URL's voor Servicevoorwaarden en Privacybeleid in voor je evenementen"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "Juridische instellingen zijn bijgewerkt"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "URL van de Servicevoorwaarden"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "De Hi.Events App-service wordt geleverd door"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "\"{eventTitle}\" wordt nog gecontroleerd voordat het kan worden aangekondigd. De aankondiging wordt verstuurd zodra de controle is geslaagd."

@@ -8,7 +8,6 @@ use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\Report\GetReportRequest;
 use HiEvents\Services\Application\Handlers\Reports\DTO\GetReportDTO;
 use HiEvents\Services\Application\Handlers\Reports\GetReportHandler;
-use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -17,9 +16,7 @@ class ExportEventReportAction extends BaseAction
 {
     private const MAX_EXPORT_ROWS = 15000;
 
-    public function __construct(private readonly GetReportHandler $reportHandler)
-    {
-    }
+    public function __construct(private readonly GetReportHandler $reportHandler) {}
 
     /**
      * @throws ValidationException
@@ -28,7 +25,7 @@ class ExportEventReportAction extends BaseAction
     {
         $this->isActionAuthorized($eventId, EventDomainObject::class);
 
-        if (!in_array($reportType, ReportTypes::valuesArray(), true)) {
+        if (! in_array($reportType, ReportTypes::valuesArray(), true)) {
             throw new BadRequestHttpException(__('Invalid report type.'));
         }
 
@@ -41,7 +38,7 @@ class ExportEventReportAction extends BaseAction
             ),
         );
 
-        $filename = $reportType . '_' . date('Y-m-d_H-i-s') . '.csv';
+        $filename = $reportType.'_'.date('Y-m-d_H-i-s').'.csv';
 
         return new StreamedResponse(function () use ($reportData, $reportType) {
             $handle = fopen('php://output', 'w');
@@ -50,7 +47,7 @@ class ExportEventReportAction extends BaseAction
             fputcsv($handle, $headers);
 
             foreach ($reportData as $row) {
-                fputcsv($handle, array_values((array)$row));
+                fputcsv($handle, array_values((array) $row));
             }
 
             fclose($handle);

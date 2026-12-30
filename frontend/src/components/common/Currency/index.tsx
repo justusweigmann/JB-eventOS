@@ -37,6 +37,32 @@ export const Currency: React.FC<CurrencyProps> = ({
     );
 };
 
+export const getDisplayPrice = (price: ProductPrice, taxAndServiceFeeDisplayType?: string): number => {
+    const inclusiveTaxTotal = price.inclusive_tax_total || 0;
+    const exclusiveTaxTotal = (price.tax_total || 0) - inclusiveTaxTotal;
+    const totalTaxAndFees = exclusiveTaxTotal + (price.fee_total || 0);
+
+    if (taxAndServiceFeeDisplayType === 'INCLUSIVE' || taxAndServiceFeeDisplayType === 'TAX_INCLUSIVE') {
+        return Number(price.price) + totalTaxAndFees;
+    }
+
+    return Number(price.price);
+};
+
+export const getInclusiveFeeNote = (hasFees: boolean, hasTax: boolean): string => {
+    if (hasFees && hasTax) {
+        return t`incl. fees & tax`;
+    }
+    return hasFees ? t`incl. fees` : t`incl. tax`;
+};
+
+export const getExclusiveFeeNote = (formattedAmount: string, hasFees: boolean, hasTax: boolean): string => {
+    if (hasFees && hasTax) {
+        return t`+ ${formattedAmount} fees & tax`;
+    }
+    return hasFees ? t`+ ${formattedAmount} fees` : t`+ ${formattedAmount} tax`;
+};
+
 interface ProductPriceProps {
     product: Product;
     price: ProductPrice;
@@ -44,6 +70,7 @@ interface ProductPriceProps {
     className?: string;
     freeLabel?: string | null;
     taxAndServiceFeeDisplayType?: 'INCLUSIVE' | 'EXCLUSIVE' | 'TAX_INCLUSIVE';
+    feeDisplay?: 'popover' | 'none';
 }
 
 export const ProductPriceDisplay: React.FC<ProductPriceProps> = ({
@@ -52,30 +79,39 @@ export const ProductPriceDisplay: React.FC<ProductPriceProps> = ({
                                                                    currency = 'USD',
                                                                    className,
                                                                    freeLabel,
-                                                                   taxAndServiceFeeDisplayType = 'exclusive',
+                                                                   taxAndServiceFeeDisplayType = 'EXCLUSIVE',
+                                                                   feeDisplay = 'popover',
                                                                }) => {
-    let displayPrice = price.price;
     const inclusiveTaxTotal = price.inclusive_tax_total || 0;
     const taxTotal = price.tax_total || 0;
     const feeTotal = price.fee_total || 0;
     const exclusiveTaxTotal = taxTotal - inclusiveTaxTotal;
     const totalTaxAndFees = exclusiveTaxTotal + feeTotal;
+    const displayPrice = getDisplayPrice(price, taxAndServiceFeeDisplayType);
 
-    // Order taxes and service fees for display
     const orderedFees = [...(product.taxes || [])].sort((a, b) => a.type.localeCompare(b.type));
     const taxes = orderedFees.filter(f => f.type === 'TAX');
     const fees = orderedFees.filter(f => f.type === 'FEE');
     const feeDescriptions = orderedFees.map(fee => fee.name).join(', ');
 
+    if (feeDisplay === 'none') {
+        if (displayPrice === 0 && totalTaxAndFees === 0) {
+            return <span className={className}>{freeLabel || t`Free`}</span>;
+        }
+
+        return (
+            <span className={className}>
+                <span className={'hi-price-amount'}>{formatCurrency(displayPrice, currency)}</span>
+            </span>
+        );
+    }
+
     const getTextAppendage = () => {
         if (taxAndServiceFeeDisplayType === 'INCLUSIVE') {
-            displayPrice += totalTaxAndFees;
             return `incl. ${feeDescriptions}`;
         } else if (taxAndServiceFeeDisplayType === 'TAX_INCLUSIVE') {
-            // Only add exclusive taxes to display price; inclusive taxes are already in the price
-            displayPrice += exclusiveTaxTotal;
-            const taxNames = taxes.map(t => t.name).join(', ');
-            const feeNames = fees.map(f => f.name).join(', ');
+            const taxNames = taxes.map(tax => tax.name).join(', ');
+            const feeNames = fees.map(fee => fee.name).join(', ');
             const parts = [];
             if (taxNames) parts.push(`incl. ${taxNames}`);
             if (feeTotal > 0 && feeNames) parts.push(`excl. ${formatCurrency(feeTotal, currency)} ${feeNames}`);
@@ -97,7 +133,7 @@ export const ProductPriceDisplay: React.FC<ProductPriceProps> = ({
                 </Popover.Dropdown>
             </Popover>
         </>
-    )
+    );
 
     const formattedPrice = formatCurrency(displayPrice, currency);
 

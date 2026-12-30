@@ -16,9 +16,7 @@ class GetEventConnectionDetailsPublicAction extends BaseAction
         private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
         private readonly ProductRepositoryInterface $productRepository,
         private readonly HybridEventService $hybridEventService,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $productId): JsonResponse
     {

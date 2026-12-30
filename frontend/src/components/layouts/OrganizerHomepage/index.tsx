@@ -258,6 +258,7 @@ export const OrganizerHomepage = ({
                 footerSource="app-organizer-footer"
                 width="medium"
                 brandingRemoved={organizer.branding_removed}
+                organizer={organizer}
                 outside={(
                     <ContactOrganizerModal
                         opened={contactModalOpen}

@@ -41,20 +41,26 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
     public function toArray(): array
     {
         return [
-            'id' => $this->id ?? null,
-            'organizer_id' => $this->organizer_id ?? null,
-            'event_id' => $this->event_id ?? null,
-            'email' => $this->email ?? null,
-            'first_name' => $this->first_name ?? null,
-            'last_name' => $this->last_name ?? null,
-            'token' => $this->token ?? null,
-            'source' => $this->source ?? null,
-            'is_confirmed' => $this->is_confirmed ?? null,
-            'confirmed_at' => $this->confirmed_at ?? null,
-            'unsubscribed_at' => $this->unsubscribed_at ?? null,
-            'created_at' => $this->created_at ?? null,
-            'updated_at' => $this->updated_at ?? null,
-        ];
+                    'id' => $this->id ?? null,
+                    'organizer_id' => $this->organizer_id ?? null,
+                    'event_id' => $this->event_id ?? null,
+                    'email' => $this->email ?? null,
+                    'first_name' => $this->first_name ?? null,
+                    'last_name' => $this->last_name ?? null,
+                    'token' => $this->token ?? null,
+                    'source' => $this->source ?? null,
+                    'is_confirmed' => $this->is_confirmed ?? null,
+                    'confirmed_at' => $this->confirmed_at ?? null,
+                    'unsubscribed_at' => $this->unsubscribed_at ?? null,
+                    'created_at' => $this->created_at ?? null,
+                    'updated_at' => $this->updated_at ?? null,
+                ];
+    }
+
+    public function setId(int $id): self
+    {
+        $this->id = $id;
+        return $this;
     }
 
     public function getId(): int
@@ -62,9 +68,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->id;
     }
 
-    public function setId(int $id): static
+    public function setOrganizerId(int $organizer_id): self
     {
-        $this->id = $id;
+        $this->organizer_id = $organizer_id;
         return $this;
     }
 
@@ -73,9 +79,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->organizer_id;
     }
 
-    public function setOrganizerId(int $organizer_id): static
+    public function setEventId(?int $event_id): self
     {
-        $this->organizer_id = $organizer_id;
+        $this->event_id = $event_id;
         return $this;
     }
 
@@ -84,9 +90,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->event_id;
     }
 
-    public function setEventId(?int $event_id): static
+    public function setEmail(string $email): self
     {
-        $this->event_id = $event_id;
+        $this->email = $email;
         return $this;
     }
 
@@ -95,9 +101,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->email;
     }
 
-    public function setEmail(string $email): static
+    public function setFirstName(?string $first_name): self
     {
-        $this->email = $email;
+        $this->first_name = $first_name;
         return $this;
     }
 
@@ -106,9 +112,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->first_name;
     }
 
-    public function setFirstName(?string $first_name): static
+    public function setLastName(?string $last_name): self
     {
-        $this->first_name = $first_name;
+        $this->last_name = $last_name;
         return $this;
     }
 
@@ -117,9 +123,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->last_name;
     }
 
-    public function setLastName(?string $last_name): static
+    public function setToken(string $token): self
     {
-        $this->last_name = $last_name;
+        $this->token = $token;
         return $this;
     }
 
@@ -128,9 +134,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->token;
     }
 
-    public function setToken(string $token): static
+    public function setSource(string $source): self
     {
-        $this->token = $token;
+        $this->source = $source;
         return $this;
     }
 
@@ -139,9 +145,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->source;
     }
 
-    public function setSource(string $source): static
+    public function setIsConfirmed(bool $is_confirmed): self
     {
-        $this->source = $source;
+        $this->is_confirmed = $is_confirmed;
         return $this;
     }
 
@@ -150,9 +156,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->is_confirmed;
     }
 
-    public function setIsConfirmed(bool $is_confirmed): static
+    public function setConfirmedAt(?string $confirmed_at): self
     {
-        $this->is_confirmed = $is_confirmed;
+        $this->confirmed_at = $confirmed_at;
         return $this;
     }
 
@@ -161,9 +167,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->confirmed_at;
     }
 
-    public function setConfirmedAt(?string $confirmed_at): static
+    public function setUnsubscribedAt(?string $unsubscribed_at): self
     {
-        $this->confirmed_at = $confirmed_at;
+        $this->unsubscribed_at = $unsubscribed_at;
         return $this;
     }
 
@@ -172,9 +178,9 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->unsubscribed_at;
     }
 
-    public function setUnsubscribedAt(?string $unsubscribed_at): static
+    public function setCreatedAt(?string $created_at): self
     {
-        $this->unsubscribed_at = $unsubscribed_at;
+        $this->created_at = $created_at;
         return $this;
     }
 
@@ -183,20 +189,14 @@ abstract class EventSubscriberDomainObjectAbstract extends \HiEvents\DomainObjec
         return $this->created_at;
     }
 
-    public function setCreatedAt(?string $created_at): static
+    public function setUpdatedAt(?string $updated_at): self
     {
-        $this->created_at = $created_at;
+        $this->updated_at = $updated_at;
         return $this;
     }
 
     public function getUpdatedAt(): ?string
     {
         return $this->updated_at;
-    }
-
-    public function setUpdatedAt(?string $updated_at): static
-    {
-        $this->updated_at = $updated_at;
-        return $this;
     }
 }

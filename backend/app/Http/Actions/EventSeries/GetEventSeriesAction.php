@@ -13,10 +13,9 @@ use Illuminate\Http\Request;
 class GetEventSeriesAction extends BaseAction
 {
     public function __construct(
-        private readonly EventSeriesRepositoryInterface     $eventSeriesRepository,
+        private readonly EventSeriesRepositoryInterface $eventSeriesRepository,
         private readonly EventOccurrenceRepositoryInterface $eventOccurrenceRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $event_id): JsonResponse
     {
@@ -24,7 +23,7 @@ class GetEventSeriesAction extends BaseAction
 
         $series = $this->eventSeriesRepository->findByEventId($event_id);
 
-        if (!$series) {
+        if (! $series) {
             return $this->jsonResponse(['series' => null, 'occurrences' => []]);
         }
 
@@ -32,7 +31,7 @@ class GetEventSeriesAction extends BaseAction
 
         return $this->jsonResponse([
             'series' => $series->toArray(),
-            'occurrences' => $occurrences->map(fn($o) => $o->toArray())->toArray(),
+            'occurrences' => $occurrences->map(fn ($o) => $o->toArray())->toArray(),
         ]);
     }
 }

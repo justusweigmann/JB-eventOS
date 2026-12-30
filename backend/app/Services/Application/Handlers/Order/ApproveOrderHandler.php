@@ -19,13 +19,11 @@ use Psr\Log\LoggerInterface;
 class ApproveOrderHandler
 {
     public function __construct(
-        private readonly OrderRepositoryInterface      $orderRepository,
-        private readonly ProductQuantityUpdateService   $productQuantityUpdateService,
-        private readonly DomainEventDispatcherService   $domainEventDispatcherService,
-        private readonly LoggerInterface                $logger,
-    )
-    {
-    }
+        private readonly OrderRepositoryInterface $orderRepository,
+        private readonly ProductQuantityUpdateService $productQuantityUpdateService,
+        private readonly DomainEventDispatcherService $domainEventDispatcherService,
+        private readonly LoggerInterface $logger,
+    ) {}
 
     /**
      * @throws ResourceConflictException

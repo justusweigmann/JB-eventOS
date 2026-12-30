@@ -42,13 +42,13 @@ class PosSessionReconciliationService
 
         $totalSales = array_sum($breakdown);
 
-        $createdAts = $transactions->map(fn($tx) => is_array($tx) ? ($tx['created_at'] ?? null) : ($tx->created_at ?? null))->filter();
+        $createdAts = $transactions->map(fn ($tx) => is_array($tx) ? ($tx['created_at'] ?? null) : ($tx->created_at ?? null))->filter();
 
         return [
             'session_id' => $sessionId,
             'total_transactions' => $transactions->count(),
             'total_sales' => round($totalSales, 2),
-            'breakdown' => array_map(fn($v) => round($v, 2), $breakdown),
+            'breakdown' => array_map(fn ($v) => round($v, 2), $breakdown),
             'transaction_count' => $counts,
             'first_transaction_at' => $createdAts->min(),
             'last_transaction_at' => $createdAts->max(),

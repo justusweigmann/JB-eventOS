@@ -16,8 +16,7 @@ class SelfServiceCancelOrderService
     public function __construct(
         private readonly CancelOrderHandler $cancelOrderHandler,
         private readonly OrderAuditLogService $orderAuditLogService,
-    ) {
-    }
+    ) {}
 
     /**
      * @throws ResourceConflictException
@@ -33,11 +32,11 @@ class SelfServiceCancelOrderService
             throw new ResourceConflictException(__('Order already cancelled'));
         }
 
-        if (!$event->isEventInFuture()) {
+        if (! $event->isEventInFuture()) {
             throw new ResourceConflictException(__('Self-service cancellation is only available before the event starts'));
         }
 
-        if (!in_array($order->getStatus(), [
+        if (! in_array($order->getStatus(), [
             OrderStatus::COMPLETED->name,
             OrderStatus::AWAITING_OFFLINE_PAYMENT->name,
             OrderStatus::AWAITING_APPROVAL->name,

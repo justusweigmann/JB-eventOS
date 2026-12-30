@@ -11,11 +11,9 @@ use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 readonly class SortProductsHandler
 {
     public function __construct(
-        private ProductRepositoryInterface         $productRepository,
+        private ProductRepositoryInterface $productRepository,
         private ProductCategoryRepositoryInterface $productCategoryRepository,
-    )
-    {
-    }
+    ) {}
 
     /**
      * @throws ResourceConflictException
@@ -26,16 +24,14 @@ readonly class SortProductsHandler
             ->loadRelation(ProductDomainObject::class)
             ->findWhere(['event_id' => $eventId]);
 
-        // Separate visible and hidden categories. Hidden categories are not exposed
-        // to the client, so they cannot be included in the sort request.
-        $visibleCategories = $categories->reject(fn(ProductCategoryDomainObject $c) => $c->getIsHidden());
+        $visibleCategories = $categories->reject(fn (ProductCategoryDomainObject $c) => $c->getIsHidden());
 
-        $existingCategoryIds = $visibleCategories->map(fn($category) => $category->getId())->toArray();
-        $existingProductIds = $visibleCategories->flatMap(fn($category) => $category->products->map(fn($product) => $product->getId()))->toArray();
+        $existingCategoryIds = $visibleCategories->map(fn ($category) => $category->getId())->toArray();
+        $existingProductIds = $visibleCategories->flatMap(fn ($category) => $category->products->map(fn ($product) => $product->getId()))->toArray();
 
         $orderedCategoryIds = collect($sortData)->pluck('product_category_id')->toArray();
         $orderedProductIds = collect($sortData)
-            ->flatMap(fn($category) => collect($category['sorted_products'])->pluck('id'))
+            ->flatMap(fn ($category) => collect($category['sorted_products'])->pluck('id'))
             ->toArray();
 
         if (array_diff($existingCategoryIds, $orderedCategoryIds) || array_diff($orderedCategoryIds, $existingCategoryIds)) {

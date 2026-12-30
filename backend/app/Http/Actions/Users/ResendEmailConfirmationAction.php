@@ -14,21 +14,19 @@ class ResendEmailConfirmationAction extends BaseAction
 {
     public function __construct(
         private readonly ResendEmailConfirmationHandler $resendEmailConfirmationHandler,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $userId): Response
     {
         $user = $this->getAuthenticatedUser();
-        $cacheKey = 'resend_email_confirmation:' . $user->getId();
+        $cacheKey = 'resend_email_confirmation:'.$user->getId();
 
         if (Cache::has($cacheKey)) {
             $remainingSeconds = Cache::get($cacheKey) - now()->timestamp;
             throw new TooManyRequestsHttpException($remainingSeconds, __(
                 'Please wait :seconds seconds before requesting another code.', [
-                'seconds' => $remainingSeconds,
-            ]));
+                    'seconds' => $remainingSeconds,
+                ]));
         }
 
         Cache::put($cacheKey, now()->addSeconds(30)->timestamp, 30);

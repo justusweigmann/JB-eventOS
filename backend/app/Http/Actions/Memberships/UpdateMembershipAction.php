@@ -14,8 +14,7 @@ class UpdateMembershipAction extends BaseAction
 {
     public function __construct(
         private readonly MembershipRepositoryInterface $membershipRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $organizerId, int $planId, int $membershipId, Request $request): JsonResponse
     {

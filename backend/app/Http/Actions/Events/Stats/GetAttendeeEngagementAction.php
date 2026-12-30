@@ -2,7 +2,6 @@
 
 namespace HiEvents\Http\Actions\Events\Stats;
 
-use Carbon\Carbon;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
@@ -12,9 +11,7 @@ use Illuminate\Http\JsonResponse;
 
 class GetAttendeeEngagementAction extends BaseAction
 {
-    public function __construct(private readonly DatabaseManager $db)
-    {
-    }
+    public function __construct(private readonly DatabaseManager $db) {}
 
     public function __invoke(int $eventId): JsonResponse
     {
@@ -49,9 +46,9 @@ class GetAttendeeEngagementAction extends BaseAction
                 AND o.status = '$completedStatus'
                 AND o.deleted_at IS NULL
 SQL
-        , ['event_id' => $eventId]);
+            , ['event_id' => $eventId]);
 
-        return $this->jsonResponse($results[0] ?? (object)[
+        return $this->jsonResponse($results[0] ?? (object) [
             'total_attendees' => 0,
             'checked_in_count' => 0,
             'check_in_rate' => 0,

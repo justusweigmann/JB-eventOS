@@ -14,9 +14,7 @@ class UpdateProductBundleAction extends BaseAction
 {
     public function __construct(
         private readonly ProductBundleRepositoryInterface $repository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId, int $bundleId): JsonResponse
     {

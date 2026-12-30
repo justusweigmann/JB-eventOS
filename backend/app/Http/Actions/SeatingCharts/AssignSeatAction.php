@@ -10,15 +10,12 @@ use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Services\Domain\Seating\SeatHoldService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class AssignSeatAction extends BaseAction
 {
     public function __construct(
         private readonly SeatHoldService $seatHoldService,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $seatingChartId, int $seatId, Request $request): JsonResponse
     {

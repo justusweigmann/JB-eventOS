@@ -14,19 +14,14 @@ class AppleWalletPassService
     /**
      * Generate an Apple Wallet pass (.pkpass) for an attendee ticket.
      *
-     * @param AttendeeDomainObject $attendee
-     * @param EventDomainObject $event
-     * @param EventSettingDomainObject $eventSettings
-     * @param OrganizerDomainObject $organizer
      * @return array{content: string, filename: string, mime: string}
      */
     public function generatePass(
-        AttendeeDomainObject    $attendee,
-        EventDomainObject       $event,
+        AttendeeDomainObject $attendee,
+        EventDomainObject $event,
         EventSettingDomainObject $eventSettings,
-        OrganizerDomainObject   $organizer,
-    ): array
-    {
+        OrganizerDomainObject $organizer,
+    ): array {
         $passData = $this->buildPassJson($attendee, $event, $eventSettings, $organizer);
 
         return [
@@ -37,12 +32,11 @@ class AppleWalletPassService
     }
 
     private function buildPassJson(
-        AttendeeDomainObject    $attendee,
-        EventDomainObject       $event,
+        AttendeeDomainObject $attendee,
+        EventDomainObject $event,
         EventSettingDomainObject $eventSettings,
-        OrganizerDomainObject   $organizer,
-    ): array
-    {
+        OrganizerDomainObject $organizer,
+    ): array {
         $pass = [
             'formatVersion' => 1,
             'passTypeIdentifier' => config('services.apple_wallet.pass_type_id', 'pass.com.hievents.ticket'),
@@ -74,7 +68,7 @@ class AppleWalletPassService
                     [
                         'key' => 'attendee-name',
                         'label' => 'ATTENDEE',
-                        'value' => trim($attendee->getFirstName() . ' ' . $attendee->getLastName()),
+                        'value' => trim($attendee->getFirstName().' '.$attendee->getLastName()),
                     ],
                     [
                         'key' => 'ticket-type',

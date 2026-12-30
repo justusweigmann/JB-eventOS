@@ -14,9 +14,7 @@ class GetSeatAvailabilityPublicAction extends BaseAction
     public function __construct(
         private readonly SeatingChartRepositoryInterface $seatingChartRepository,
         private readonly SeatRepositoryInterface $seatRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $seatingChartId): JsonResponse
     {
@@ -28,10 +26,10 @@ class GetSeatAvailabilityPublicAction extends BaseAction
 
         $seats = $this->seatRepository->findByChartId($seatingChartId);
 
-        $seatsBySection = $seats->groupBy(fn($seat) => $seat->getSectionId());
+        $seatsBySection = $seats->groupBy(fn ($seat) => $seat->getSectionId());
 
         $availability = $seatsBySection->map(function ($sectionSeats) {
-            return $sectionSeats->map(fn($seat) => [
+            return $sectionSeats->map(fn ($seat) => [
                 'id' => $seat->getId(),
                 'row_label' => $seat->getRowLabel(),
                 'seat_number' => $seat->getSeatNumber(),

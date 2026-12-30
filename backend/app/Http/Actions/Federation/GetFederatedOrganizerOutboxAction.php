@@ -4,7 +4,6 @@ namespace HiEvents\Http\Actions\Federation;
 
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
-use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Eloquent\Value\Relationship;
@@ -18,11 +17,9 @@ class GetFederatedOrganizerOutboxAction extends BaseAction
 {
     public function __construct(
         private readonly OrganizerRepositoryInterface $organizerRepository,
-        private readonly EventRepositoryInterface     $eventRepository,
-        private readonly ActivityPubTransformer       $transformer,
-    )
-    {
-    }
+        private readonly EventRepositoryInterface $eventRepository,
+        private readonly ActivityPubTransformer $transformer,
+    ) {}
 
     public function __invoke(int $organizerId, Request $request): JsonResponse
     {
@@ -52,7 +49,7 @@ class GetFederatedOrganizerOutboxAction extends BaseAction
 
         $outbox = [
             '@context' => 'https://www.w3.org/ns/activitystreams',
-            'id' => $actorId . '/outbox',
+            'id' => $actorId.'/outbox',
             'type' => 'OrderedCollection',
             'totalItems' => count($items),
             'orderedItems' => $items,

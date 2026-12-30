@@ -2,21 +2,18 @@
 
 namespace HiEvents\Http\Actions\Attendees;
 
-use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 
 class BulkUpdateAttendeesAction extends BaseAction
 {
     public function __construct(
         private readonly AttendeeRepositoryInterface $attendeeRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId): JsonResponse
     {
@@ -38,7 +35,7 @@ class BulkUpdateAttendeesAction extends BaseAction
                 'event_id' => $eventId,
             ]);
 
-            if (!$attendee) {
+            if (! $attendee) {
                 continue;
             }
 

@@ -2,13 +2,7 @@
 
 namespace HiEvents\Http\Actions\Federation;
 
-use HiEvents\DomainObjects\EventDomainObject;
-use HiEvents\DomainObjects\EventSettingDomainObject;
-use HiEvents\DomainObjects\OrganizerDomainObject;
-use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Http\Actions\BaseAction;
-use HiEvents\Repository\Eloquent\Value\Relationship;
-use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Services\Domain\Federation\ActivityPubTransformer;
 use Illuminate\Http\JsonResponse;
@@ -18,10 +12,8 @@ class GetFederatedOrganizerAction extends BaseAction
 {
     public function __construct(
         private readonly OrganizerRepositoryInterface $organizerRepository,
-        private readonly ActivityPubTransformer       $transformer,
-    )
-    {
-    }
+        private readonly ActivityPubTransformer $transformer,
+    ) {}
 
     public function __invoke(int $organizerId, Request $request): JsonResponse
     {

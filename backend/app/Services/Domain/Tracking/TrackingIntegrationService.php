@@ -12,22 +12,23 @@ class TrackingIntegrationService
     /**
      * Fire a purchase/conversion event to all configured tracking providers.
      *
-     * @param array $integrations The tracking_integrations config from event_settings
-     * @param array $eventData    Standardized event payload
+     * @param  array  $integrations  The tracking_integrations config from event_settings
+     * @param  array  $eventData  Standardized event payload
      */
     public function firePurchaseEvent(array $integrations, array $eventData): void
     {
-        if (!empty($integrations['ga4']['enabled'])) {
+        if (! empty($integrations['ga4']['enabled'])) {
             $this->fireGa4Event($integrations['ga4'], $eventData);
         }
 
-        if (!empty($integrations['tiktok']['enabled'])) {
+        if (! empty($integrations['tiktok']['enabled'])) {
             $this->fireTikTokEvent($integrations['tiktok'], $eventData);
         }
     }
 
     /**
      * GA4 Measurement Protocol server-side event.
+     *
      * @see https://developers.google.com/analytics/devguides/collection/protocol/ga4
      */
     private function fireGa4Event(array $config, array $eventData): void
@@ -35,7 +36,7 @@ class TrackingIntegrationService
         $measurementId = $config['measurement_id'] ?? null;
         $apiSecret = $config['api_secret'] ?? null;
 
-        if (!$measurementId || !$apiSecret) {
+        if (! $measurementId || ! $apiSecret) {
             return;
         }
 
@@ -48,7 +49,7 @@ class TrackingIntegrationService
                         'transaction_id' => $eventData['order_id'] ?? '',
                         'value' => $eventData['total'] ?? 0,
                         'currency' => $eventData['currency'] ?? 'USD',
-                        'items' => array_map(fn($item) => [
+                        'items' => array_map(fn ($item) => [
                             'item_id' => (string) ($item['product_id'] ?? ''),
                             'item_name' => $item['product_name'] ?? '',
                             'quantity' => $item['quantity'] ?? 1,
@@ -65,12 +66,13 @@ class TrackingIntegrationService
                 $payload
             );
         } catch (\Throwable $e) {
-            Log::warning('GA4 tracking failed: ' . $e->getMessage());
+            Log::warning('GA4 tracking failed: '.$e->getMessage());
         }
     }
 
     /**
      * TikTok Events API server-side event.
+     *
      * @see https://business-api.tiktok.com/portal/docs?id=1741601162187777
      */
     private function fireTikTokEvent(array $config, array $eventData): void
@@ -78,7 +80,7 @@ class TrackingIntegrationService
         $pixelId = $config['pixel_id'] ?? null;
         $accessToken = $config['access_token'] ?? null;
 
-        if (!$pixelId || !$accessToken) {
+        if (! $pixelId || ! $accessToken) {
             return;
         }
 
@@ -92,7 +94,7 @@ class TrackingIntegrationService
                 'ip' => $eventData['ip'] ?? '',
             ],
             'properties' => [
-                'contents' => array_map(fn($item) => [
+                'contents' => array_map(fn ($item) => [
                     'content_id' => (string) ($item['product_id'] ?? ''),
                     'content_name' => $item['product_name'] ?? '',
                     'quantity' => $item['quantity'] ?? 1,
@@ -116,7 +118,7 @@ class TrackingIntegrationService
                 'properties' => $payload['properties'],
             ]);
         } catch (\Throwable $e) {
-            Log::warning('TikTok tracking failed: ' . $e->getMessage());
+            Log::warning('TikTok tracking failed: '.$e->getMessage());
         }
     }
 

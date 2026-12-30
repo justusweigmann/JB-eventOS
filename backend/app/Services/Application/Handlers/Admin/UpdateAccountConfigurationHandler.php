@@ -12,9 +12,7 @@ class UpdateAccountConfigurationHandler
     public function __construct(
         private readonly AccountConfigurationRepositoryInterface $configurationRepository,
         private readonly AccountRepositoryInterface $accountRepository,
-    )
-    {
-    }
+    ) {}
 
     public function handle(UpdateAccountConfigurationDTO $dto): AccountConfigurationDomainObject
     {

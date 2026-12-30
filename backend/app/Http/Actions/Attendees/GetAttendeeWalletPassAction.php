@@ -2,7 +2,6 @@
 
 namespace HiEvents\Http\Actions\Attendees;
 
-use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
@@ -20,12 +19,10 @@ class GetAttendeeWalletPassAction extends BaseAction
 {
     public function __construct(
         private readonly AttendeeRepositoryInterface $attendeeRepository,
-        private readonly EventRepositoryInterface    $eventRepository,
-        private readonly AppleWalletPassService      $appleWalletService,
-        private readonly GoogleWalletPassService     $googleWalletService,
-    )
-    {
-    }
+        private readonly EventRepositoryInterface $eventRepository,
+        private readonly AppleWalletPassService $appleWalletService,
+        private readonly GoogleWalletPassService $googleWalletService,
+    ) {}
 
     public function __invoke(Request $request, int $eventId, int $attendeeId): Response|JsonResponse
     {
@@ -49,6 +46,7 @@ class GetAttendeeWalletPassAction extends BaseAction
             $pass = $this->googleWalletService->generatePass(
                 $attendee, $event, $eventSettings, $organizer
             );
+
             return $this->jsonResponse($pass);
         }
 

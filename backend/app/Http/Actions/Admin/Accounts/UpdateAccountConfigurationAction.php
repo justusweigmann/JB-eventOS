@@ -16,9 +16,7 @@ class UpdateAccountConfigurationAction extends BaseAction
 {
     public function __construct(
         private readonly UpdateAccountConfigurationHandler $handler,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $accountId): JsonResponse
     {

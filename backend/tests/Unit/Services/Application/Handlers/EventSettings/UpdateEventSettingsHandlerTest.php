@@ -22,8 +22,11 @@ class UpdateEventSettingsHandlerTest extends TestCase
     use MockeryPHPUnitIntegration;
 
     private EventSettingsRepositoryInterface $eventSettingsRepository;
+
     private HtmlPurifierService $purifier;
+
     private DatabaseManager $databaseManager;
+
     private UpdateEventSettingsHandler $handler;
 
     protected function setUp(): void
@@ -34,11 +37,11 @@ class UpdateEventSettingsHandlerTest extends TestCase
         $this->purifier = Mockery::mock(HtmlPurifierService::class);
         $this->databaseManager = Mockery::mock(DatabaseManager::class);
 
-        $this->purifier->shouldReceive('purify')->andReturnUsing(fn($v) => $v);
+        $this->purifier->shouldReceive('purify')->andReturnUsing(fn ($v) => $v);
 
         $this->databaseManager
             ->shouldReceive('transaction')
-            ->andReturnUsing(fn($callback) => $callback());
+            ->andReturnUsing(fn ($callback) => $callback());
 
         $this->handler = new UpdateEventSettingsHandler(
             eventSettingsRepository: $this->eventSettingsRepository,
@@ -49,11 +52,11 @@ class UpdateEventSettingsHandlerTest extends TestCase
         );
     }
 
-    public function testDispatchesCapacityEventWhenAutoProcessToggledOn(): void
+    public function test_dispatches_capacity_event_when_auto_process_toggled_on(): void
     {
         Event::fake();
 
-        $existingSettings = new EventSettingDomainObject();
+        $existingSettings = new EventSettingDomainObject;
         $existingSettings->setWaitlistAutoProcess(false);
 
         $this->eventSettingsRepository
@@ -76,11 +79,11 @@ class UpdateEventSettingsHandlerTest extends TestCase
         });
     }
 
-    public function testDoesNotDispatchEventWhenAutoProcessAlreadyEnabled(): void
+    public function test_does_not_dispatch_event_when_auto_process_already_enabled(): void
     {
         Event::fake();
 
-        $existingSettings = new EventSettingDomainObject();
+        $existingSettings = new EventSettingDomainObject;
         $existingSettings->setWaitlistAutoProcess(true);
 
         $this->eventSettingsRepository
@@ -99,11 +102,11 @@ class UpdateEventSettingsHandlerTest extends TestCase
         Event::assertNotDispatched(CapacityChangedEvent::class);
     }
 
-    public function testDoesNotDispatchEventWhenAutoProcessDisabled(): void
+    public function test_does_not_dispatch_event_when_auto_process_disabled(): void
     {
         Event::fake();
 
-        $existingSettings = new EventSettingDomainObject();
+        $existingSettings = new EventSettingDomainObject;
         $existingSettings->setWaitlistAutoProcess(true);
 
         $this->eventSettingsRepository

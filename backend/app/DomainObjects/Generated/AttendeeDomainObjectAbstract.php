@@ -30,6 +30,7 @@ abstract class AttendeeDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
     final public const DELETED_AT = 'deleted_at';
     final public const LOCALE = 'locale';
     final public const NOTES = 'notes';
+    final public const CANCELLATION_REASON = 'cancellation_reason';
     final public const SEAT_UID = 'seat_uid';
     final public const SEAT_LABEL = 'seat_label';
     final public const TRANSFERRED_AT = 'transferred_at';
@@ -54,6 +55,7 @@ abstract class AttendeeDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
     protected ?string $deleted_at = null;
     protected string $locale = 'en';
     protected ?string $notes = null;
+    protected ?string $cancellation_reason = null;
     protected ?string $seat_uid = null;
     protected ?string $seat_label = null;
     protected ?string $transferred_at = null;
@@ -81,6 +83,7 @@ abstract class AttendeeDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
                     'deleted_at' => $this->deleted_at ?? null,
                     'locale' => $this->locale ?? null,
                     'notes' => $this->notes ?? null,
+                    'cancellation_reason' => $this->cancellation_reason ?? null,
                     'seat_uid' => $this->seat_uid ?? null,
                     'seat_label' => $this->seat_label ?? null,
                     'transferred_at' => $this->transferred_at ?? null,
@@ -305,6 +308,17 @@ abstract class AttendeeDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
     public function getNotes(): ?string
     {
         return $this->notes;
+    }
+
+    public function setCancellationReason(?string $cancellation_reason): self
+    {
+        $this->cancellation_reason = $cancellation_reason;
+        return $this;
+    }
+
+    public function getCancellationReason(): ?string
+    {
+        return $this->cancellation_reason;
     }
 
     public function setSeatUid(?string $seat_uid): self

@@ -18,7 +18,9 @@ use Tests\TestCase;
 class SelfServiceCancelOrderServiceTest extends TestCase
 {
     private SelfServiceCancelOrderService $service;
+
     private MockInterface|CancelOrderHandler $cancelOrderHandler;
+
     private MockInterface|OrderAuditLogService $orderAuditLogService;
 
     protected function setUp(): void
@@ -34,7 +36,7 @@ class SelfServiceCancelOrderServiceTest extends TestCase
         );
     }
 
-    public function testCancelsFutureRefundableOrderAndLogsAuditEntry(): void
+    public function test_cancels_future_refundable_order_and_logs_audit_entry(): void
     {
         $event = Mockery::mock(EventDomainObject::class);
         $event->shouldReceive('getId')->andReturn(789);
@@ -66,8 +68,8 @@ class SelfServiceCancelOrderServiceTest extends TestCase
         $this->orderAuditLogService
             ->shouldReceive('logOrderSelfCancelled')
             ->once()
-            ->withArgs(function ($loggedOrder, $oldValues, $newValues, $ipAddress, $userAgent) use ($updatedOrder) {
-                return $loggedOrder === $updatedOrder
+            ->withArgs(function ($order, $oldValues, $newValues, $ipAddress, $userAgent) use ($updatedOrder) {
+                return $order === $updatedOrder
                     && $oldValues['status'] === OrderStatus::COMPLETED->name
                     && $oldValues['refund_status'] === null
                     && $oldValues['total_refunded'] === 0.0
@@ -89,7 +91,7 @@ class SelfServiceCancelOrderServiceTest extends TestCase
         $this->assertTrue($result->refunded);
     }
 
-    public function testCancelsFutureNonRefundableOrderWithoutRefund(): void
+    public function test_cancels_future_non_refundable_order_without_refund(): void
     {
         $event = Mockery::mock(EventDomainObject::class);
         $event->shouldReceive('getId')->andReturn(321);
@@ -133,7 +135,7 @@ class SelfServiceCancelOrderServiceTest extends TestCase
         $this->assertFalse($result->refunded);
     }
 
-    public function testRejectsSelfServiceCancellationForPastEvents(): void
+    public function test_rejects_self_service_cancellation_for_past_events(): void
     {
         $event = Mockery::mock(EventDomainObject::class);
         $event->shouldReceive('isEventInFuture')->andReturnFalse();
@@ -155,7 +157,7 @@ class SelfServiceCancelOrderServiceTest extends TestCase
         );
     }
 
-    public function testRejectsUnsupportedOrderStatuses(): void
+    public function test_rejects_unsupported_order_statuses(): void
     {
         $event = Mockery::mock(EventDomainObject::class);
         $event->shouldReceive('isEventInFuture')->andReturnTrue();

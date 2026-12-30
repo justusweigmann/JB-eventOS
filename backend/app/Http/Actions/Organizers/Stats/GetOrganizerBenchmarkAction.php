@@ -10,9 +10,7 @@ use Illuminate\Http\JsonResponse;
 
 class GetOrganizerBenchmarkAction extends BaseAction
 {
-    public function __construct(private readonly DatabaseManager $db)
-    {
-    }
+    public function __construct(private readonly DatabaseManager $db) {}
 
     public function __invoke(int $organizerId): JsonResponse
     {
@@ -78,8 +76,8 @@ class GetOrganizerBenchmarkAction extends BaseAction
                 ROUND(pm.platform_avg_refund_rate::numeric, 1) AS platform_avg_refund_rate
             FROM organizer_metrics om, platform_metrics pm
 SQL
-        , ['organizer_id' => $organizerId]);
+            , ['organizer_id' => $organizerId]);
 
-        return $this->jsonResponse($results[0] ?? (object)[]);
+        return $this->jsonResponse($results[0] ?? (object) []);
     }
 }

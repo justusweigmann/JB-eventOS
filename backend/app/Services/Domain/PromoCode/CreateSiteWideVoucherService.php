@@ -12,24 +12,21 @@ class CreateSiteWideVoucherService
 {
     public function __construct(
         private readonly PromoCodeRepositoryInterface $promoCodeRepository,
-    )
-    {
-    }
+    ) {}
 
     /**
      * @throws ResourceConflictException
      */
     public function createVoucher(
-        int                       $accountId,
-        string                    $code,
+        int $accountId,
+        string $code,
         PromoCodeDiscountTypeEnum $discountType,
-        ?float                    $discount,
-        ?string                   $expiryDate,
-        ?int                      $maxAllowedUsages,
-        ?string                   $validFrom = null,
-        ?string                   $message = null,
-    ): PromoCodeDomainObject
-    {
+        ?float $discount,
+        ?string $expiryDate,
+        ?int $maxAllowedUsages,
+        ?string $validFrom = null,
+        ?string $message = null,
+    ): PromoCodeDomainObject {
         $existing = $this->promoCodeRepository->findSiteWideByCode($code, $accountId);
 
         if ($existing !== null) {

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace HiEvents\Http\Actions\SeatingCharts;
 
 use HiEvents\DomainObjects\EventDomainObject;
-use HiEvents\DomainObjects\Generated\SeatingChartDomainObjectAbstract;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\ResponseCodes;
 use HiEvents\Repository\Interfaces\SeatingChartRepositoryInterface;
@@ -17,9 +16,7 @@ class CreateSeatingChartAction extends BaseAction
 {
     public function __construct(
         private readonly SeatingChartRepositoryInterface $seatingChartRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, Request $request): JsonResponse
     {
@@ -52,7 +49,7 @@ class CreateSeatingChartAction extends BaseAction
                 'is_active' => $validated['is_active'] ?? true,
             ]);
 
-            if (!empty($validated['sections'])) {
+            if (! empty($validated['sections'])) {
                 $sortOrder = 0;
                 foreach ($validated['sections'] as $sectionData) {
                     $section = DB::table('seating_sections')->insertGetId([
@@ -80,7 +77,7 @@ class CreateSeatingChartAction extends BaseAction
                                 'chart_id' => $chart->getId(),
                                 'row_label' => $rowLabel,
                                 'seat_number' => $seat,
-                                'label' => $rowLabel . $seat,
+                                'label' => $rowLabel.$seat,
                                 'status' => 'available',
                                 'is_accessible' => false,
                                 'is_aisle' => ($seat === 1 || $seat === $sectionData['seats_per_row']),
@@ -90,7 +87,7 @@ class CreateSeatingChartAction extends BaseAction
                         }
                     }
 
-                    if (!empty($seats)) {
+                    if (! empty($seats)) {
                         DB::table('seats')->insert($seats);
                     }
                 }

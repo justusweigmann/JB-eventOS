@@ -11,7 +11,7 @@ export const useGetAccountVatSetting = (
     return useQuery({
         queryKey: [GET_ACCOUNT_VAT_SETTING_QUERY_KEY, accountId],
         queryFn: async () => {
-            const {data} = await vatClient.getVatSetting(accountId);
+            const {data} = await vatClient.getAccountVatSetting(accountId);
             return data;
         },
         ...options,

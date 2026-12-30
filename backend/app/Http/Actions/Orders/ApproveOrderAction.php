@@ -15,9 +15,7 @@ class ApproveOrderAction extends BaseAction
 {
     public function __construct(
         private readonly ApproveOrderHandler $approveOrderHandler,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $orderId): JsonResponse|Response
     {

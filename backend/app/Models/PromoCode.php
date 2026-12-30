@@ -24,11 +24,15 @@ class PromoCode extends BaseModel
             PromoCodeDomainObjectAbstract::CODE,
             PromoCodeDomainObjectAbstract::DISCOUNT,
             PromoCodeDomainObjectAbstract::DISCOUNT_TYPE,
+            PromoCodeDomainObjectAbstract::DISCOUNT_APPLIES_TO,
             PromoCodeDomainObjectAbstract::APPLICABLE_PRODUCT_IDS,
             PromoCodeDomainObjectAbstract::EXPIRY_DATE,
+            PromoCodeDomainObjectAbstract::VALID_FROM,
             PromoCodeDomainObjectAbstract::EVENT_ID,
             PromoCodeDomainObjectAbstract::ACCOUNT_ID,
             PromoCodeDomainObjectAbstract::MAX_ALLOWED_USAGES,
+            PromoCodeDomainObjectAbstract::MAX_ATTENDEE_USAGES,
+            PromoCodeDomainObjectAbstract::MESSAGE,
         ];
     }
 }

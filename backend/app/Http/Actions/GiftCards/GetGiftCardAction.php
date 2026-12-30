@@ -14,8 +14,7 @@ class GetGiftCardAction extends BaseAction
 {
     public function __construct(
         private readonly GiftCardRepositoryInterface $giftCardRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $giftCardId, Request $request): JsonResponse
     {

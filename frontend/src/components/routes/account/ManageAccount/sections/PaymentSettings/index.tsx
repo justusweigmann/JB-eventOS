@@ -823,7 +823,7 @@ const PaymentSettings = () => {
             <Card className={classes.tabContent}>
                 <LoadingMask/>
                 {(accountQuery.data) && (
-                    <Grid gutter="xl">
+                    <Grid gap="xl">
 
                         <Grid.Col span={{base: 12, md: 6}}>
                             {accountQuery.isFetched && (

@@ -18,12 +18,12 @@ class SeatHoldService
      * @throws SeatNotAvailableException
      */
     public function holdSeat(
-        int    $seatId,
-        int    $chartId,
-        int    $eventId,
+        int $seatId,
+        int $chartId,
+        int $eventId,
         string $sessionToken,
         ?string $heldByIp = null,
-        int    $holdMinutes = self::DEFAULT_HOLD_MINUTES,
+        int $holdMinutes = self::DEFAULT_HOLD_MINUTES,
     ): array {
         return DB::transaction(function () use ($seatId, $chartId, $eventId, $sessionToken, $heldByIp, $holdMinutes) {
             // Pessimistic lock on the seat row
@@ -33,7 +33,7 @@ class SeatHoldService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$seat) {
+            if (! $seat) {
                 throw new SeatNotAvailableException('Seat not found.');
             }
 
@@ -86,7 +86,7 @@ class SeatHoldService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$hold) {
+            if (! $hold) {
                 return false;
             }
 
@@ -118,7 +118,7 @@ class SeatHoldService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$hold) {
+            if (! $hold) {
                 throw new SeatNotAvailableException('No active hold found for this seat and session.');
             }
 

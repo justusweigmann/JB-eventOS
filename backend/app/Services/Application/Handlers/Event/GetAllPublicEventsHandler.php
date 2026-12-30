@@ -19,9 +19,7 @@ class GetAllPublicEventsHandler
 {
     public function __construct(
         private readonly EventRepositoryInterface $eventRepository,
-    )
-    {
-    }
+    ) {}
 
     public function handle(QueryParamsDTO $queryParams): LengthAwarePaginator
     {

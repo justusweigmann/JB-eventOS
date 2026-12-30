@@ -13,9 +13,7 @@ class VerifyEventPasswordAction extends BaseAction
 {
     public function __construct(
         private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, Request $request): JsonResponse
     {
@@ -29,7 +27,7 @@ class VerifyEventPasswordAction extends BaseAction
             EventSettingDomainObject::EVENT_ID => $eventId,
         ]);
 
-        if (!$settings || empty($settings->getEventPassword())) {
+        if (! $settings || empty($settings->getEventPassword())) {
             return $this->jsonResponse(['valid' => true]);
         }
 

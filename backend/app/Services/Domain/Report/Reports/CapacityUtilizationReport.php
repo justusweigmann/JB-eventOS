@@ -8,7 +8,7 @@ use Illuminate\Support\Carbon;
 
 class CapacityUtilizationReport extends AbstractReportService
 {
-    protected function getSqlQuery(Carbon $startDate, Carbon $endDate): string
+    protected function getSqlQuery(Carbon $startDate, Carbon $endDate, ?int $occurrenceId = null): string
     {
         $completedStatus = OrderStatus::COMPLETED->name;
 

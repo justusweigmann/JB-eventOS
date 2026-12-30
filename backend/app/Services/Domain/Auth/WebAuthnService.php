@@ -18,9 +18,7 @@ readonly class WebAuthnService
     public function __construct(
         private MfaAuditService $auditService,
         private LoggerInterface $logger,
-    )
-    {
-    }
+    ) {}
 
     /**
      * Generate registration options for a new passkey.
@@ -34,7 +32,7 @@ readonly class WebAuthnService
         $cacheKey = "webauthn_reg_{$user->id}";
         Cache::put($cacheKey, $challengeB64, 300);
 
-        $existingCredentials = $user->webAuthnCredentials->map(fn(WebAuthnCredential $cred) => [
+        $existingCredentials = $user->webAuthnCredentials->map(fn (WebAuthnCredential $cred) => [
             'type' => 'public-key',
             'id' => $cred->credential_id,
         ])->toArray();
@@ -46,9 +44,9 @@ readonly class WebAuthnService
                 'id' => parse_url(config('app.frontend_url', config('app.url')), PHP_URL_HOST),
             ],
             'user' => [
-                'id' => rtrim(strtr(base64_encode((string)$user->id), '+/', '-_'), '='),
+                'id' => rtrim(strtr(base64_encode((string) $user->id), '+/', '-_'), '='),
                 'name' => $user->email,
-                'displayName' => $user->first_name . ' ' . ($user->last_name ?? ''),
+                'displayName' => $user->first_name.' '.($user->last_name ?? ''),
             ],
             'pubKeyCredParams' => [
                 ['type' => 'public-key', 'alg' => -7],   // ES256
@@ -74,7 +72,7 @@ readonly class WebAuthnService
         $cacheKey = "webauthn_reg_{$user->id}";
         $expectedChallenge = Cache::get($cacheKey);
 
-        if (!$expectedChallenge) {
+        if (! $expectedChallenge) {
             throw new \RuntimeException(__('Registration challenge expired. Please try again.'));
         }
 
@@ -114,7 +112,7 @@ readonly class WebAuthnService
         ]);
 
         // Enable passkey on user if first credential
-        if (!$user->passkey_enabled) {
+        if (! $user->passkey_enabled) {
             $user->update(['passkey_enabled' => true]);
         }
 
@@ -144,7 +142,7 @@ readonly class WebAuthnService
         if ($email) {
             $user = User::where('email', strtolower($email))->first();
             if ($user) {
-                $allowCredentials = $user->webAuthnCredentials->map(fn(WebAuthnCredential $cred) => [
+                $allowCredentials = $user->webAuthnCredentials->map(fn (WebAuthnCredential $cred) => [
                     'type' => 'public-key',
                     'id' => $cred->credential_id,
                     'transports' => $cred->transports ?? [],
@@ -169,7 +167,7 @@ readonly class WebAuthnService
     {
         $expectedChallenge = Cache::get("webauthn_auth_{$sessionId}");
 
-        if (!$expectedChallenge) {
+        if (! $expectedChallenge) {
             throw new \RuntimeException(__('Authentication challenge expired. Please try again.'));
         }
 
@@ -199,7 +197,7 @@ readonly class WebAuthnService
         // Find the credential
         $credential = WebAuthnCredential::where('credential_id', $assertion['id'])->first();
 
-        if (!$credential) {
+        if (! $credential) {
             throw new \RuntimeException(__('Unknown credential'));
         }
 

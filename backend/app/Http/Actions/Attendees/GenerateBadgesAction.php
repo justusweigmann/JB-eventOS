@@ -17,8 +17,7 @@ class GenerateBadgesAction extends BaseAction
         private readonly AttendeeRepositoryInterface $attendeeRepository,
         private readonly DocumentTemplateRepositoryInterface $templateRepository,
         private readonly BadgeRenderService $badgeRenderService,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId): Response|JsonResponse
     {
@@ -35,7 +34,7 @@ class GenerateBadgesAction extends BaseAction
             'account_id' => $this->getAuthenticatedAccountId(),
         ]);
 
-        if (!$template) {
+        if (! $template) {
             return $this->errorResponse('Template not found', 404);
         }
 

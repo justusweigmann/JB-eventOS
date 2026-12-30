@@ -20,6 +20,7 @@ export const clientBuildEnv: { [K in ConfigKeys]: string } = {
     'VITE_HIDE_ABOUT_LINK': import.meta.env.VITE_HIDE_ABOUT_LINK,
     'VITE_TOS_URL': import.meta.env.VITE_TOS_URL,
     'VITE_PRIVACY_URL': import.meta.env.VITE_PRIVACY_URL,
+    'VITE_LEGAL_NOTICE_URL': import.meta.env.VITE_LEGAL_NOTICE_URL,
     'VITE_PLATFORM_SUPPORT_EMAIL': import.meta.env.VITE_PLATFORM_SUPPORT_EMAIL,
     'VITE_STRIPE_PUBLISHABLE_KEY': import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY,
     'VITE_TURNSTILE_SITE_KEY': import.meta.env.VITE_TURNSTILE_SITE_KEY,

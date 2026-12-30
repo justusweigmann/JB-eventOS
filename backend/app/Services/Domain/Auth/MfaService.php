@@ -20,9 +20,8 @@ readonly class MfaService
     public function __construct(
         private MfaAuditService $auditService,
         private LoggerInterface $logger,
-    )
-    {
-        $this->google2fa = new Google2FA();
+    ) {
+        $this->google2fa = new Google2FA;
     }
 
     /**
@@ -53,7 +52,7 @@ readonly class MfaService
     public function verifyCode(string $secret, string $code): bool
     {
         // Allow for 1 window of clock drift (30 seconds before/after)
-        return (bool)$this->google2fa->verifyKey($secret, $code, 1);
+        return (bool) $this->google2fa->verifyKey($secret, $code, 1);
     }
 
     /**
@@ -61,13 +60,14 @@ readonly class MfaService
      */
     public function enableMfa(User $user, string $secret, string $code, Request $request): array
     {
-        if (!$this->verifyCode($secret, $code)) {
+        if (! $this->verifyCode($secret, $code)) {
             $this->auditService->log(
                 userId: $user->id,
                 action: MfaAuditAction::MFA_CHALLENGE_FAILED,
                 request: $request,
                 metadata: ['reason' => 'invalid_code_during_setup'],
             );
+
             return ['success' => false, 'error' => __('Invalid verification code')];
         }
 
@@ -77,7 +77,7 @@ readonly class MfaService
             'mfa_enabled' => true,
             'mfa_secret' => Crypt::encryptString($secret),
             'mfa_recovery_codes' => Crypt::encryptString(json_encode(
-                $recoveryCodes->map(fn(string $code) => hash('sha256', $code))->toArray()
+                $recoveryCodes->map(fn (string $code) => hash('sha256', $code))->toArray()
             )),
             'mfa_confirmed_at' => now(),
         ]);
@@ -118,7 +118,7 @@ readonly class MfaService
      */
     public function verifyMfaChallenge(User $user, string $code, Request $request): bool
     {
-        if (!$user->mfa_enabled || !$user->mfa_secret) {
+        if (! $user->mfa_enabled || ! $user->mfa_secret) {
             return false;
         }
 
@@ -139,7 +139,7 @@ readonly class MfaService
      */
     public function verifyRecoveryCode(User $user, string $recoveryCode, Request $request): bool
     {
-        if (!$user->mfa_recovery_codes) {
+        if (! $user->mfa_recovery_codes) {
             return false;
         }
 
@@ -154,6 +154,7 @@ readonly class MfaService
                 request: $request,
                 metadata: ['reason' => 'invalid_recovery_code'],
             );
+
             return false;
         }
 
@@ -182,7 +183,7 @@ readonly class MfaService
 
         $user->update([
             'mfa_recovery_codes' => Crypt::encryptString(json_encode(
-                $recoveryCodes->map(fn(string $code) => hash('sha256', $code))->toArray()
+                $recoveryCodes->map(fn (string $code) => hash('sha256', $code))->toArray()
             )),
         ]);
 
@@ -201,6 +202,6 @@ readonly class MfaService
      */
     private function generateRecoveryCodes(): Collection
     {
-        return collect(range(1, 10))->map(fn() => Str::upper(Str::random(4) . '-' . Str::random(4)));
+        return collect(range(1, 10))->map(fn () => Str::upper(Str::random(4).'-'.Str::random(4)));
     }
 }

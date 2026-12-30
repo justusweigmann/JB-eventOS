@@ -35,3 +35,6 @@ test_results/
 
 .amp/portals/*
 .cloudflare/
+
+# Docker all-in-one runtime data
+docker/all-in-one/data/

@@ -12,11 +12,10 @@ use Illuminate\Http\Response;
 class GenerateCertificateService
 {
     public function generate(
-        AttendeeDomainObject   $attendee,
-        EventDomainObject      $event,
+        AttendeeDomainObject $attendee,
+        EventDomainObject $event,
         EventSettingDomainObject $settings,
-    ): Response
-    {
+    ): Response {
         $title = $settings->getCertificateTitle() ?: __('Certificate of Attendance');
 
         $bodyTemplate = $settings->getCertificateBodyTemplate();
@@ -29,16 +28,16 @@ class GenerateCertificateService
             : '';
 
         if ($event->getEndDate()) {
-            $eventDate .= ' — ' . Carbon::parse($event->getEndDate())->format('F j, Y');
+            $eventDate .= ' — '.Carbon::parse($event->getEndDate())->format('F j, Y');
         }
 
         $certificateId = strtoupper(substr(md5(
-            $attendee->getId() . '-' . $event->getId() . '-' . $attendee->getPublicId()
+            $attendee->getId().'-'.$event->getId().'-'.$attendee->getPublicId()
         ), 0, 12));
 
         $pdf = Pdf::loadView('certificates.attendance', [
             'title' => $title,
-            'attendeeName' => $attendee->getFirstName() . ' ' . $attendee->getLastName(),
+            'attendeeName' => $attendee->getFirstName().' '.$attendee->getLastName(),
             'bodyText' => e($bodyText),
             'eventTitle' => $event->getTitle(),
             'eventDate' => $eventDate,
@@ -59,13 +58,12 @@ class GenerateCertificateService
     }
 
     private function renderTemplate(
-        string                 $template,
-        AttendeeDomainObject   $attendee,
-        EventDomainObject      $event,
-    ): string
-    {
+        string $template,
+        AttendeeDomainObject $attendee,
+        EventDomainObject $event,
+    ): string {
         $replacements = [
-            '{{ attendee_name }}' => $attendee->getFirstName() . ' ' . $attendee->getLastName(),
+            '{{ attendee_name }}' => $attendee->getFirstName().' '.$attendee->getLastName(),
             '{{ attendee_first_name }}' => $attendee->getFirstName(),
             '{{ attendee_last_name }}' => $attendee->getLastName(),
             '{{ event_title }}' => $event->getTitle(),

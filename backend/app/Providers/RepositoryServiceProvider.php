@@ -61,10 +61,12 @@ use HiEvents\Repository\Eloquent\AccountFeatureFlagOverrideRepository;
 use HiEvents\Repository\Eloquent\AccountLifecycleNudgeRepository;
 use HiEvents\Repository\Eloquent\AccountMessagingTierRepository;
 use HiEvents\Repository\Eloquent\AccountRepository;
+use HiEvents\Repository\Eloquent\AccountStripePlatformRepository;
 use HiEvents\Repository\Eloquent\AccountSubscriptionRepository;
 use HiEvents\Repository\Eloquent\AccountUserAccessGrantRepository;
 use HiEvents\Repository\Eloquent\AccountUserPermissionRepository;
 use HiEvents\Repository\Eloquent\AccountUserRepository;
+use HiEvents\Repository\Eloquent\AccountVatSettingRepository;
 use HiEvents\Repository\Eloquent\AffiliateRepository;
 use HiEvents\Repository\Eloquent\AnnouncementRepository;
 use HiEvents\Repository\Eloquent\AnnouncementUserRepository;
@@ -72,6 +74,7 @@ use HiEvents\Repository\Eloquent\AttendeeCheckInRepository;
 use HiEvents\Repository\Eloquent\AttendeeRepository;
 use HiEvents\Repository\Eloquent\CapacityAssignmentRepository;
 use HiEvents\Repository\Eloquent\CheckInListRepository;
+use HiEvents\Repository\Eloquent\DocumentTemplateRepository;
 use HiEvents\Repository\Eloquent\EmailDeliveryRepository;
 use HiEvents\Repository\Eloquent\EmailTemplateRepository;
 use HiEvents\Repository\Eloquent\EventDailyStatisticRepository;
@@ -83,16 +86,21 @@ use HiEvents\Repository\Eloquent\EventOccurrenceStatisticRepository;
 use HiEvents\Repository\Eloquent\EventRepository;
 use HiEvents\Repository\Eloquent\EventScheduleItemPerformerRepository;
 use HiEvents\Repository\Eloquent\EventScheduleItemRepository;
+use HiEvents\Repository\Eloquent\EventSeriesRepository;
 use HiEvents\Repository\Eloquent\EventSettingsRepository;
 use HiEvents\Repository\Eloquent\EventSpaceRepository;
 use HiEvents\Repository\Eloquent\EventSpamCheckRepository;
 use HiEvents\Repository\Eloquent\EventStatisticRepository;
+use HiEvents\Repository\Eloquent\EventSubscriberRepository;
 use HiEvents\Repository\Eloquent\FeatureFlagRepository;
 use HiEvents\Repository\Eloquent\FeatureTipDismissalRepository;
+use HiEvents\Repository\Eloquent\GiftCardRepository;
 use HiEvents\Repository\Eloquent\ImageRepository;
 use HiEvents\Repository\Eloquent\InvoiceRepository;
 use HiEvents\Repository\Eloquent\LifecycleEmailTemplateRepository;
 use HiEvents\Repository\Eloquent\LocationRepository;
+use HiEvents\Repository\Eloquent\MembershipPlanRepository;
+use HiEvents\Repository\Eloquent\MembershipRepository;
 use HiEvents\Repository\Eloquent\MessageRepository;
 use HiEvents\Repository\Eloquent\OauthClientRepository;
 use HiEvents\Repository\Eloquent\OauthConnectionRepository;
@@ -113,6 +121,8 @@ use HiEvents\Repository\Eloquent\OutgoingMessageRepository;
 use HiEvents\Repository\Eloquent\PasswordResetRepository;
 use HiEvents\Repository\Eloquent\PasswordResetTokenRepository;
 use HiEvents\Repository\Eloquent\PersonalAccessTokenRepository;
+use HiEvents\Repository\Eloquent\PosSessionRepository;
+use HiEvents\Repository\Eloquent\ProductBundleRepository;
 use HiEvents\Repository\Eloquent\ProductCategoryRepository;
 use HiEvents\Repository\Eloquent\ProductOccurrenceVisibilityRepository;
 use HiEvents\Repository\Eloquent\ProductPriceOccurrenceOverrideRepository;
@@ -123,6 +133,9 @@ use HiEvents\Repository\Eloquent\PromoCodeRepository;
 use HiEvents\Repository\Eloquent\QuestionAndAnswerViewRepository;
 use HiEvents\Repository\Eloquent\QuestionAnswerRepository;
 use HiEvents\Repository\Eloquent\QuestionRepository;
+use HiEvents\Repository\Eloquent\ReportPresetRepository;
+use HiEvents\Repository\Eloquent\SeatingChartRepository;
+use HiEvents\Repository\Eloquent\SeatRepository;
 use HiEvents\Repository\Eloquent\SelfServiceVerificationRepository;
 use HiEvents\Repository\Eloquent\StripeCustomerRepository;
 use HiEvents\Repository\Eloquent\StripePaymentsRepository;
@@ -146,10 +159,12 @@ use HiEvents\Repository\Interfaces\AccountFeatureFlagOverrideRepositoryInterface
 use HiEvents\Repository\Interfaces\AccountLifecycleNudgeRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountMessagingTierRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
+use HiEvents\Repository\Interfaces\AccountStripePlatformRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountSubscriptionRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountUserAccessGrantRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountUserPermissionRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountUserRepositoryInterface;
+use HiEvents\Repository\Interfaces\AccountVatSettingRepositoryInterface;
 use HiEvents\Repository\Interfaces\AffiliateRepositoryInterface;
 use HiEvents\Repository\Interfaces\AnnouncementRepositoryInterface;
 use HiEvents\Repository\Interfaces\AnnouncementUserRepositoryInterface;
@@ -157,6 +172,7 @@ use HiEvents\Repository\Interfaces\AttendeeCheckInRepositoryInterface;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\CapacityAssignmentRepositoryInterface;
 use HiEvents\Repository\Interfaces\CheckInListRepositoryInterface;
+use HiEvents\Repository\Interfaces\DocumentTemplateRepositoryInterface;
 use HiEvents\Repository\Interfaces\EmailDeliveryRepositoryInterface;
 use HiEvents\Repository\Interfaces\EmailTemplateRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventDailyStatisticRepositoryInterface;
@@ -168,16 +184,21 @@ use HiEvents\Repository\Interfaces\EventOccurrenceStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventScheduleItemPerformerRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventScheduleItemRepositoryInterface;
+use HiEvents\Repository\Interfaces\EventSeriesRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSpaceRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSpamCheckRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
+use HiEvents\Repository\Interfaces\EventSubscriberRepositoryInterface;
 use HiEvents\Repository\Interfaces\FeatureFlagRepositoryInterface;
 use HiEvents\Repository\Interfaces\FeatureTipDismissalRepositoryInterface;
+use HiEvents\Repository\Interfaces\GiftCardRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\InvoiceRepositoryInterface;
 use HiEvents\Repository\Interfaces\LifecycleEmailTemplateRepositoryInterface;
 use HiEvents\Repository\Interfaces\LocationRepositoryInterface;
+use HiEvents\Repository\Interfaces\MembershipPlanRepositoryInterface;
+use HiEvents\Repository\Interfaces\MembershipRepositoryInterface;
 use HiEvents\Repository\Interfaces\MessageRepositoryInterface;
 use HiEvents\Repository\Interfaces\OauthClientRepositoryInterface;
 use HiEvents\Repository\Interfaces\OauthConnectionRepositoryInterface;
@@ -198,6 +219,8 @@ use HiEvents\Repository\Interfaces\OutgoingMessageRepositoryInterface;
 use HiEvents\Repository\Interfaces\PasswordResetRepositoryInterface;
 use HiEvents\Repository\Interfaces\PasswordResetTokenRepositoryInterface;
 use HiEvents\Repository\Interfaces\PersonalAccessTokenRepositoryInterface;
+use HiEvents\Repository\Interfaces\PosSessionRepositoryInterface;
+use HiEvents\Repository\Interfaces\ProductBundleRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductCategoryRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductOccurrenceVisibilityRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductPriceOccurrenceOverrideRepositoryInterface;
@@ -208,6 +231,9 @@ use HiEvents\Repository\Interfaces\PromoCodeRepositoryInterface;
 use HiEvents\Repository\Interfaces\QuestionAndAnswerViewRepositoryInterface;
 use HiEvents\Repository\Interfaces\QuestionAnswerRepositoryInterface;
 use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
+use HiEvents\Repository\Interfaces\ReportPresetRepositoryInterface;
+use HiEvents\Repository\Interfaces\SeatingChartRepositoryInterface;
+use HiEvents\Repository\Interfaces\SeatRepositoryInterface;
 use HiEvents\Repository\Interfaces\SelfServiceVerificationRepositoryInterface;
 use HiEvents\Repository\Interfaces\StripeCustomerRepositoryInterface;
 use HiEvents\Repository\Interfaces\StripePaymentsRepositoryInterface;
@@ -342,6 +368,19 @@ class RepositoryServiceProvider extends ServiceProvider
         EventSeatMapRepositoryInterface::class => EventSeatMapRepository::class,
         EventSeatMapBandProductRepositoryInterface::class => EventSeatMapBandProductRepository::class,
         EventLocationRepositoryInterface::class => EventLocationRepository::class,
+        AccountStripePlatformRepositoryInterface::class => AccountStripePlatformRepository::class,
+        AccountVatSettingRepositoryInterface::class => AccountVatSettingRepository::class,
+        DocumentTemplateRepositoryInterface::class => DocumentTemplateRepository::class,
+        EventSeriesRepositoryInterface::class => EventSeriesRepository::class,
+        EventSubscriberRepositoryInterface::class => EventSubscriberRepository::class,
+        GiftCardRepositoryInterface::class => GiftCardRepository::class,
+        MembershipPlanRepositoryInterface::class => MembershipPlanRepository::class,
+        MembershipRepositoryInterface::class => MembershipRepository::class,
+        PosSessionRepositoryInterface::class => PosSessionRepository::class,
+        ProductBundleRepositoryInterface::class => ProductBundleRepository::class,
+        ReportPresetRepositoryInterface::class => ReportPresetRepository::class,
+        SeatingChartRepositoryInterface::class => SeatingChartRepository::class,
+        SeatRepositoryInterface::class => SeatRepository::class,
     ];
 
     public function register(): void

@@ -13,9 +13,7 @@ class GetEventInvoicesAction extends BaseAction
 {
     public function __construct(
         private readonly InvoiceRepositoryInterface $invoiceRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId): JsonResponse
     {

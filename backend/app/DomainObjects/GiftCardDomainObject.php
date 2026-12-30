@@ -19,6 +19,7 @@ class GiftCardDomainObject extends GiftCardDomainObjectAbstract
     public function setUsages(?Collection $usages): self
     {
         $this->usages = $usages;
+
         return $this;
     }
 
@@ -29,6 +30,6 @@ class GiftCardDomainObject extends GiftCardDomainObjectAbstract
 
     public function isActive(): bool
     {
-        return $this->status === 'active' && !$this->isExpired() && $this->balance > 0;
+        return $this->status === 'active' && ! $this->isExpired() && $this->balance > 0;
     }
 }

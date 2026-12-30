@@ -12,9 +12,7 @@ class SubscribeToOrganizerPublicAction extends BaseAction
 {
     public function __construct(
         private readonly EventSubscriberRepositoryInterface $subscriberRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $organizerId, Request $request): JsonResponse
     {

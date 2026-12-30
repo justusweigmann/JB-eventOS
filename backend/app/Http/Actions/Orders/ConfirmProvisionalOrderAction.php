@@ -13,9 +13,7 @@ class ConfirmProvisionalOrderAction extends BaseAction
 {
     public function __construct(
         private readonly ProvisionalReservationService $provisionalService,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $eventId, int $orderId): JsonResponse
     {

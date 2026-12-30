@@ -10,15 +10,14 @@ use HiEvents\Services\Domain\Auth\LoginService;
 use HiEvents\Services\Domain\Auth\MfaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class MfaVerifyAction extends BaseAuthAction
 {
     public function __construct(
-        private readonly MfaService   $mfaService,
+        private readonly MfaService $mfaService,
         private readonly LoginService $loginService,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {
@@ -31,9 +30,9 @@ class MfaVerifyAction extends BaseAuthAction
         ]);
 
         // The mfa_token is a short-lived token issued after password validation
-        $userId = \Illuminate\Support\Facades\Cache::get("mfa_pending_{$request->input('mfa_token')}");
+        $userId = Cache::get("mfa_pending_{$request->input('mfa_token')}");
 
-        if (!$userId) {
+        if (! $userId) {
             return $this->errorResponse(
                 message: __('MFA session expired. Please log in again.'),
                 statusCode: ResponseCodes::HTTP_UNAUTHORIZED,
@@ -50,7 +49,7 @@ class MfaVerifyAction extends BaseAuthAction
             $verified = $this->mfaService->verifyRecoveryCode($user, $request->input('recovery_code'), $request);
         }
 
-        if (!$verified) {
+        if (! $verified) {
             return $this->errorResponse(
                 message: __('Invalid verification code'),
                 statusCode: ResponseCodes::HTTP_UNAUTHORIZED,
@@ -58,12 +57,12 @@ class MfaVerifyAction extends BaseAuthAction
         }
 
         // Clean up pending MFA session
-        \Illuminate\Support\Facades\Cache::forget("mfa_pending_{$request->input('mfa_token')}");
+        Cache::forget("mfa_pending_{$request->input('mfa_token')}");
 
         // Complete login
         $loginResponse = $this->loginService->authenticateOAuthUser(
             $user,
-            $request->input('account_id') ? (int)$request->input('account_id') : null,
+            $request->input('account_id') ? (int) $request->input('account_id') : null,
         );
 
         return $this->respondWithToken($loginResponse->token, $loginResponse->accounts);

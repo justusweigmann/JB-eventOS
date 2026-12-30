@@ -2,8 +2,8 @@
 
 namespace HiEvents\Repository\Eloquent;
 
-use HiEvents\DomainObjects\ProductBundleDomainObject;
 use HiEvents\DomainObjects\Generated\ProductBundleDomainObjectAbstract;
+use HiEvents\DomainObjects\ProductBundleDomainObject;
 use HiEvents\Http\DTO\QueryParamsDTO;
 use HiEvents\Models\ProductBundle;
 use HiEvents\Repository\Interfaces\ProductBundleRepositoryInterface;

@@ -11,6 +11,7 @@ class ProductBundleDomainObject extends Generated\ProductBundleDomainObjectAbstr
     public function setBundleItems(Collection $bundleItems): self
     {
         $this->bundleItems = $bundleItems;
+
         return $this;
     }
 

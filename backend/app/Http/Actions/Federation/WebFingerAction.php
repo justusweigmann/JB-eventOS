@@ -16,7 +16,7 @@ class WebFingerAction extends BaseAction
     {
         $resource = $request->query('resource', '');
 
-        if (!str_starts_with($resource, 'acct:')) {
+        if (! str_starts_with($resource, 'acct:')) {
             return response()->json(['error' => 'Invalid resource'], 400);
         }
 

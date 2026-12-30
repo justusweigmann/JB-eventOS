@@ -11,7 +11,6 @@ use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\PromoCodeDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
-use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\PromoCodeDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
@@ -38,20 +37,18 @@ use Throwable;
 class CreateManualOrderHandler
 {
     public function __construct(
-        private readonly EventRepositoryInterface               $eventRepository,
-        private readonly OrderRepositoryInterface               $orderRepository,
-        private readonly AttendeeRepositoryInterface            $attendeeRepository,
-        private readonly PromoCodeRepositoryInterface           $promoCodeRepository,
-        private readonly ProductPriceRepositoryInterface        $productPriceRepository,
-        private readonly OrderManagementService                 $orderManagementService,
-        private readonly OrderItemProcessingService             $orderItemProcessingService,
+        private readonly EventRepositoryInterface $eventRepository,
+        private readonly OrderRepositoryInterface $orderRepository,
+        private readonly AttendeeRepositoryInterface $attendeeRepository,
+        private readonly PromoCodeRepositoryInterface $promoCodeRepository,
+        private readonly ProductPriceRepositoryInterface $productPriceRepository,
+        private readonly OrderManagementService $orderManagementService,
+        private readonly OrderItemProcessingService $orderItemProcessingService,
         private readonly AvailableProductQuantitiesFetchService $availableProductQuantitiesFetchService,
-        private readonly ProductQuantityUpdateService           $productQuantityUpdateService,
-        private readonly DomainEventDispatcherService           $domainEventDispatcherService,
-        private readonly DatabaseManager                        $databaseManager,
-    )
-    {
-    }
+        private readonly ProductQuantityUpdateService $productQuantityUpdateService,
+        private readonly DomainEventDispatcherService $domainEventDispatcherService,
+        private readonly DatabaseManager $databaseManager,
+    ) {}
 
     /**
      * @throws Throwable
@@ -137,7 +134,7 @@ class CreateManualOrderHandler
             }
         }
 
-        if (!empty($inserts)) {
+        if (! empty($inserts)) {
             $this->attendeeRepository->insert($inserts);
         }
     }
@@ -208,7 +205,7 @@ class CreateManualOrderHandler
                     ->where('price_id', $priceQuantity->price_id)
                     ->first();
 
-                if (!$available || $available->quantity_available < $priceQuantity->quantity) {
+                if (! $available || $available->quantity_available < $priceQuantity->quantity) {
                     throw ValidationException::withMessages([
                         'products' => __('Insufficient availability for the selected products.'),
                     ]);

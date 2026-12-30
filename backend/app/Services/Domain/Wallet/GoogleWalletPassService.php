@@ -4,6 +4,7 @@ namespace HiEvents\Services\Domain\Wallet;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 
@@ -12,19 +13,14 @@ class GoogleWalletPassService
     /**
      * Generate a Google Wallet save link / JWT for an attendee ticket.
      *
-     * @param AttendeeDomainObject $attendee
-     * @param EventDomainObject $event
-     * @param EventSettingDomainObject $eventSettings
-     * @param OrganizerDomainObject $organizer
      * @return array{save_url: string, jwt: string}
      */
     public function generatePass(
-        AttendeeDomainObject     $attendee,
-        EventDomainObject        $event,
+        AttendeeDomainObject $attendee,
+        EventDomainObject $event,
         EventSettingDomainObject $eventSettings,
-        OrganizerDomainObject    $organizer,
-    ): array
-    {
+        OrganizerDomainObject $organizer,
+    ): array {
         $issuerId = config('services.google_wallet.issuer_id', '');
         $classId = sprintf('%s.event-%d', $issuerId, $event->getId());
         $objectId = sprintf('%s.attendee-%s', $issuerId, $attendee->getPublicId());
@@ -45,7 +41,9 @@ class GoogleWalletPassService
             $eventTicketClass['dateTime'] = [
                 'start' => $event->getStartDate(),
             ];
-            if ($event->getEndDate()) {
+            $hasEndDate = ($event->getEventOccurrences() ?? collect())
+                ->contains(fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getEndDate() !== null);
+            if ($hasEndDate && $event->getEndDate()) {
                 $eventTicketClass['dateTime']['end'] = $event->getEndDate();
             }
         }
@@ -77,7 +75,7 @@ class GoogleWalletPassService
             'id' => $objectId,
             'classId' => $classId,
             'state' => 'ACTIVE',
-            'ticketHolderName' => trim($attendee->getFirstName() . ' ' . $attendee->getLastName()),
+            'ticketHolderName' => trim($attendee->getFirstName().' '.$attendee->getLastName()),
             'ticketNumber' => $attendee->getShortId(),
             'barcode' => [
                 'type' => 'QR_CODE',

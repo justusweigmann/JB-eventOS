@@ -16,8 +16,7 @@ class CreateMembershipAction extends BaseAction
 {
     public function __construct(
         private readonly MembershipRepositoryInterface $membershipRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $organizerId, int $planId, Request $request): JsonResponse
     {
@@ -37,7 +36,7 @@ class CreateMembershipAction extends BaseAction
             'account_id' => $this->getAuthenticatedAccountId(),
             'member_email' => $validated['member_email'],
             'member_name' => $validated['member_name'],
-            'membership_number' => 'MEM-' . strtoupper(Str::random(8)),
+            'membership_number' => 'MEM-'.strtoupper(Str::random(8)),
             'status' => 'active',
             'starts_at' => $validated['starts_at'],
             'expires_at' => $validated['expires_at'] ?? null,

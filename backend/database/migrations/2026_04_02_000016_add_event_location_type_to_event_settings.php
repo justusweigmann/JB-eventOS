@@ -2,9 +2,11 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::table('event_settings', function (Blueprint $table) {
@@ -12,7 +14,7 @@ return new class extends Migration {
         });
 
         // Backfill from is_online_event boolean
-        \Illuminate\Support\Facades\DB::statement(
+        DB::statement(
             "UPDATE event_settings SET event_location_type = CASE WHEN is_online_event = true THEN 'ONLINE' ELSE 'IN_PERSON' END"
         );
     }

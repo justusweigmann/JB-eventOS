@@ -14,6 +14,7 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     final public const EVENT_ID = 'event_id';
     final public const PROMO_CODE_ID = 'promo_code_id';
     final public const AFFILIATE_ID = 'affiliate_id';
+    final public const EVENT_OCCURRENCE_ID = 'event_occurrence_id';
     final public const BOX_OFFICE_ID = 'box_office_id';
     final public const WIDGET_ID = 'widget_id';
     final public const SHORT_ID = 'short_id';
@@ -63,6 +64,7 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     protected int $event_id;
     protected ?int $promo_code_id = null;
     protected ?int $affiliate_id = null;
+    protected ?int $event_occurrence_id = null;
     protected ?int $box_office_id = null;
     protected ?int $widget_id = null;
     protected string $short_id;
@@ -115,6 +117,7 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
                     'event_id' => $this->event_id ?? null,
                     'promo_code_id' => $this->promo_code_id ?? null,
                     'affiliate_id' => $this->affiliate_id ?? null,
+                    'event_occurrence_id' => $this->event_occurrence_id ?? null,
                     'box_office_id' => $this->box_office_id ?? null,
                     'widget_id' => $this->widget_id ?? null,
                     'short_id' => $this->short_id ?? null,
@@ -204,6 +207,17 @@ abstract class OrderDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     public function getAffiliateId(): ?int
     {
         return $this->affiliate_id;
+    }
+
+    public function setEventOccurrenceId(?int $event_occurrence_id): self
+    {
+        $this->event_occurrence_id = $event_occurrence_id;
+        return $this;
+    }
+
+    public function getEventOccurrenceId(): ?int
+    {
+        return $this->event_occurrence_id;
     }
 
     public function setBoxOfficeId(?int $box_office_id): self

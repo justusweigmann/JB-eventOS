@@ -22,7 +22,7 @@ class EventSeriesRepository extends BaseRepository implements EventSeriesReposit
     {
         $model = $this->model->where('event_id', $eventId)->first();
 
-        if (!$model) {
+        if (! $model) {
             return null;
         }
 

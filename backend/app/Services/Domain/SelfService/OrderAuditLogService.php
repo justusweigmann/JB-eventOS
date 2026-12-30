@@ -190,4 +190,24 @@ class OrderAuditLogService
             'user_agent' => $userAgent,
         ]);
     }
+
+    public function logOrderSelfCancelled(
+        OrderDomainObject $order,
+        array $oldValues,
+        array $newValues,
+        string $ipAddress,
+        ?string $userAgent
+    ): void {
+        $this->orderAuditLogRepository->create([
+            'event_id' => $order->getEventId(),
+            'order_id' => $order->getId(),
+            'attendee_id' => null,
+            'action' => OrderAuditAction::ORDER_SELF_CANCELLED->value,
+            'old_values' => $oldValues,
+            'new_values' => $newValues,
+            'changed_fields' => implode(',', array_keys($newValues)),
+            'ip_address' => $ipAddress,
+            'user_agent' => $userAgent,
+        ]);
+    }
 }

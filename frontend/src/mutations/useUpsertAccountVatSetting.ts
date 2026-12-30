@@ -8,7 +8,7 @@ export const useUpsertAccountVatSetting = (accountId: IdParam) => {
 
     return useMutation({
         mutationFn: async (data: UpsertVatSettingRequest) => {
-            return await vatClient.upsertVatSetting(accountId, data);
+            return await vatClient.upsertAccountVatSetting(accountId, data);
         },
         onSuccess: () => {
             queryClient.invalidateQueries({

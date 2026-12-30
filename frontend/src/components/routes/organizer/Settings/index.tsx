@@ -7,10 +7,11 @@ import { EventDefaults } from "./Sections/EventDefaults";
 import { PayoutsSettings } from "./Sections/PayoutsSettings";
 import { PlatformFeesSettings } from "./Sections/PlatformFeesSettings";
 import { DangerZoneSettings } from "./Sections/DangerZoneSettings";
+import { LegalSettings } from "./Sections/LegalSettings";
 import { TerminalReadersSettings } from "../../../../ee/box-office/components/routes/organizer/Payments/TerminalReaders";
 import { TrackingPixelSettings } from "./Sections/TrackingPixelSettings";
 import { t } from "@lingui/macro";
-import {IconAlertTriangle, IconDeviceMobile, IconBrandGoogleAnalytics, IconBrandStripe, IconInfoCircle, IconMapPin, IconShare, IconMail, IconCalendarEvent, IconPercentage, IconChartBar, IconMessage} from "@tabler/icons-react";
+import {IconAlertTriangle, IconDeviceMobile, IconBrandGoogleAnalytics, IconBrandStripe, IconInfoCircle, IconMapPin, IconShare, IconMail, IconCalendarEvent, IconPercentage, IconChartBar, IconMessage, IconScale} from "@tabler/icons-react";
 import { useMemo } from "react";
 import { useParams } from "react-router";
 import {SectionedSettings, SettingsSectionGroup} from "../../../common/SectionedSettings";
@@ -127,6 +128,13 @@ const Settings = () => {
                     label: t`Tracking & Analytics`,
                     icon: IconChartBar,
                     component: TrackingPixelSettings,
+                },
+                {
+                    slug: 'legal',
+                    anchorId: 'legal-settings',
+                    label: t`Legal`,
+                    icon: IconScale,
+                    component: LegalSettings,
                 },
                 {
                     slug: 'danger-zone',

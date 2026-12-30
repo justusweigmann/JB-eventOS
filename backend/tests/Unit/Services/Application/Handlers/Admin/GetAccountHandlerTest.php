@@ -5,12 +5,14 @@ namespace Tests\Unit\Services\Application\Handlers\Admin;
 use HiEvents\Models\Account;
 use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Admin\GetAccountHandler;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Mockery;
 use Tests\TestCase;
 
 class GetAccountHandlerTest extends TestCase
 {
     private AccountRepositoryInterface $repository;
+
     private GetAccountHandler $handler;
 
     protected function setUp(): void
@@ -20,7 +22,7 @@ class GetAccountHandlerTest extends TestCase
         $this->handler = new GetAccountHandler($this->repository);
     }
 
-    public function testHandleReturnsAccountWithDetails(): void
+    public function test_handle_returns_account_with_details(): void
     {
         $accountId = 123;
         $account = Mockery::mock(Account::class);
@@ -36,7 +38,7 @@ class GetAccountHandlerTest extends TestCase
         $this->assertSame($account, $result);
     }
 
-    public function testHandleThrowsExceptionWhenAccountNotFound(): void
+    public function test_handle_throws_exception_when_account_not_found(): void
     {
         $accountId = 999;
 
@@ -44,9 +46,9 @@ class GetAccountHandlerTest extends TestCase
             ->shouldReceive('getAccountWithDetails')
             ->with($accountId)
             ->once()
-            ->andThrow(new \Illuminate\Database\Eloquent\ModelNotFoundException());
+            ->andThrow(new ModelNotFoundException);
 
-        $this->expectException(\Illuminate\Database\Eloquent\ModelNotFoundException::class);
+        $this->expectException(ModelNotFoundException::class);
 
         $this->handler->handle($accountId);
     }

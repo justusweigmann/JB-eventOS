@@ -15,6 +15,7 @@ use Tests\TestCase;
 class GetStripeConnectAccountsHandlerTest extends TestCase
 {
     private GetStripeConnectAccountsHandler $handler;
+
     private AccountRepositoryInterface $accountRepository;
 
     protected function setUp(): void
@@ -34,7 +35,7 @@ class GetStripeConnectAccountsHandlerTest extends TestCase
         );
     }
 
-    public function testHandleReturnsEmptyCollectionWhenNoStripePlatforms(): void
+    public function test_handle_returns_empty_collection_when_no_stripe_platforms(): void
     {
         $accountId = 1;
         $account = m::mock(AccountDomainObject::class);
@@ -69,7 +70,7 @@ class GetStripeConnectAccountsHandlerTest extends TestCase
         $this->assertFalse($result->hasCompletedSetup);
     }
 
-    public function testHandleReturnsEmptyCollectionWhenStripePlatformsEmpty(): void
+    public function test_handle_returns_empty_collection_when_stripe_platforms_empty(): void
     {
         $accountId = 1;
         $account = m::mock(AccountDomainObject::class);
@@ -102,7 +103,7 @@ class GetStripeConnectAccountsHandlerTest extends TestCase
         $this->assertTrue($result->stripeConnectAccounts->isEmpty());
     }
 
-    public function testHandleSkipsAccountWithoutStripeAccountId(): void
+    public function test_handle_skips_account_without_stripe_account_id(): void
     {
         $accountId = 1;
         $account = m::mock(AccountDomainObject::class);

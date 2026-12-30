@@ -16,8 +16,7 @@ class CreateGiftCardAction extends BaseAction
 {
     public function __construct(
         private readonly GiftCardRepositoryInterface $giftCardRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {
@@ -39,12 +38,12 @@ class CreateGiftCardAction extends BaseAction
         for ($i = 0; $i < $quantity; $i++) {
             $card = $this->giftCardRepository->create([
                 'account_id' => $this->getAuthenticatedAccountId(),
-                'code' => strtoupper(Str::random(4) . '-' . Str::random(4) . '-' . Str::random(4)),
+                'code' => strtoupper(Str::random(4).'-'.Str::random(4).'-'.Str::random(4)),
                 'original_amount' => $validated['original_amount'],
                 'balance' => $validated['original_amount'],
                 'currency' => strtoupper($validated['currency']),
                 'status' => 'active',
-                'purchaser_name' => $this->getAuthenticatedUser()->getFirstName() . ' ' . $this->getAuthenticatedUser()->getLastName(),
+                'purchaser_name' => $this->getAuthenticatedUser()->getFirstName().' '.$this->getAuthenticatedUser()->getLastName(),
                 'purchaser_email' => $this->getAuthenticatedUser()->getEmail(),
                 'recipient_name' => $validated['recipient_name'] ?? null,
                 'recipient_email' => $validated['recipient_email'] ?? null,

@@ -15,8 +15,7 @@ class CreateEventSeriesAction extends BaseAction
 {
     public function __construct(
         private readonly OccurrenceGenerationService $occurrenceGenerationService,
-    ) {
-    }
+    ) {}
 
     /**
      * @throws Throwable

@@ -17,8 +17,7 @@ class CreatePosTransactionAction extends BaseAction
 {
     public function __construct(
         private readonly PosSessionRepositoryInterface $posSessionRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $sessionId, Request $request): JsonResponse
     {
@@ -34,7 +33,7 @@ class CreatePosTransactionAction extends BaseAction
         ]);
 
         $transaction = DB::transaction(function () use ($eventId, $sessionId, $validated) {
-            $receiptNumber = 'POS-' . strtoupper(Str::random(8));
+            $receiptNumber = 'POS-'.strtoupper(Str::random(8));
 
             $transactionId = DB::table('pos_transactions')->insertGetId([
                 'pos_session_id' => $sessionId,

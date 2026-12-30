@@ -24,6 +24,8 @@ abstract class QuestionDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
     final public const ORDER = 'order';
     final public const IS_HIDDEN = 'is_hidden';
     final public const DESCRIPTION = 'description';
+    final public const CONDITIONS = 'conditions';
+    final public const VALIDATION_RULES = 'validation_rules';
     final public const APPLIES_TO_ALL_TICKETS = 'applies_to_all_tickets';
     final public const CONDITION_VALUES = 'condition_values';
     final public const DISQUALIFYING_OPTIONS = 'disqualifying_options';
@@ -43,6 +45,8 @@ abstract class QuestionDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
     protected int $order = 1;
     protected bool $is_hidden = false;
     protected ?string $description = null;
+    protected array|string|null $conditions = null;
+    protected array|string|null $validation_rules = null;
     protected bool $applies_to_all_tickets = false;
     protected array|string|null $condition_values = null;
     protected array|string|null $disqualifying_options = null;
@@ -65,6 +69,8 @@ abstract class QuestionDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
                     'order' => $this->order ?? null,
                     'is_hidden' => $this->is_hidden ?? null,
                     'description' => $this->description ?? null,
+                    'conditions' => $this->conditions ?? null,
+                    'validation_rules' => $this->validation_rules ?? null,
                     'applies_to_all_tickets' => $this->applies_to_all_tickets ?? null,
                     'condition_values' => $this->condition_values ?? null,
                     'disqualifying_options' => $this->disqualifying_options ?? null,
@@ -224,6 +230,28 @@ abstract class QuestionDomainObjectAbstract extends \HiEvents\DomainObjects\Abst
     public function getDescription(): ?string
     {
         return $this->description;
+    }
+
+    public function setConditions(array|string|null $conditions): self
+    {
+        $this->conditions = $conditions;
+        return $this;
+    }
+
+    public function getConditions(): array|string|null
+    {
+        return $this->conditions;
+    }
+
+    public function setValidationRules(array|string|null $validation_rules): self
+    {
+        $this->validation_rules = $validation_rules;
+        return $this;
+    }
+
+    public function getValidationRules(): array|string|null
+    {
+        return $this->validation_rules;
     }
 
     public function setAppliesToAllTickets(bool $applies_to_all_tickets): self

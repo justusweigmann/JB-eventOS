@@ -30,57 +30,145 @@ abstract class DocumentTemplateDomainObjectAbstract extends \HiEvents\DomainObje
     protected string $content;
     protected array|string|null $settings = null;
     protected bool $is_default = false;
-    protected string $created_at;
+    protected ?string $created_at = null;
     protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
 
     public function toArray(): array
     {
         return [
-            'id' => $this->id ?? null,
-            'account_id' => $this->account_id ?? null,
-            'event_id' => $this->event_id ?? null,
-            'name' => $this->name ?? null,
-            'type' => $this->type ?? null,
-            'content' => $this->content ?? null,
-            'settings' => $this->settings ?? null,
-            'is_default' => $this->is_default ?? null,
-            'created_at' => $this->created_at ?? null,
-            'updated_at' => $this->updated_at ?? null,
-            'deleted_at' => $this->deleted_at ?? null,
-        ];
+                    'id' => $this->id ?? null,
+                    'account_id' => $this->account_id ?? null,
+                    'event_id' => $this->event_id ?? null,
+                    'name' => $this->name ?? null,
+                    'type' => $this->type ?? null,
+                    'content' => $this->content ?? null,
+                    'settings' => $this->settings ?? null,
+                    'is_default' => $this->is_default ?? null,
+                    'created_at' => $this->created_at ?? null,
+                    'updated_at' => $this->updated_at ?? null,
+                    'deleted_at' => $this->deleted_at ?? null,
+                ];
     }
 
-    public function setId(int $id): self { $this->id = $id; return $this; }
-    public function getId(): int { return $this->id; }
+    public function setId(int $id): self
+    {
+        $this->id = $id;
+        return $this;
+    }
 
-    public function setAccountId(int $account_id): self { $this->account_id = $account_id; return $this; }
-    public function getAccountId(): int { return $this->account_id; }
+    public function getId(): int
+    {
+        return $this->id;
+    }
 
-    public function setEventId(?int $event_id): self { $this->event_id = $event_id; return $this; }
-    public function getEventId(): ?int { return $this->event_id; }
+    public function setAccountId(int $account_id): self
+    {
+        $this->account_id = $account_id;
+        return $this;
+    }
 
-    public function setName(string $name): self { $this->name = $name; return $this; }
-    public function getName(): string { return $this->name; }
+    public function getAccountId(): int
+    {
+        return $this->account_id;
+    }
 
-    public function setType(string $type): self { $this->type = $type; return $this; }
-    public function getType(): string { return $this->type; }
+    public function setEventId(?int $event_id): self
+    {
+        $this->event_id = $event_id;
+        return $this;
+    }
 
-    public function setContent(string $content): self { $this->content = $content; return $this; }
-    public function getContent(): string { return $this->content; }
+    public function getEventId(): ?int
+    {
+        return $this->event_id;
+    }
 
-    public function setSettings(array|string|null $settings): self { $this->settings = $settings; return $this; }
-    public function getSettings(): array|string|null { return $this->settings; }
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+        return $this;
+    }
 
-    public function setIsDefault(bool $is_default): self { $this->is_default = $is_default; return $this; }
-    public function getIsDefault(): bool { return $this->is_default; }
+    public function getName(): string
+    {
+        return $this->name;
+    }
 
-    public function setCreatedAt(string $created_at): self { $this->created_at = $created_at; return $this; }
-    public function getCreatedAt(): string { return $this->created_at; }
+    public function setType(string $type): self
+    {
+        $this->type = $type;
+        return $this;
+    }
 
-    public function setUpdatedAt(?string $updated_at): self { $this->updated_at = $updated_at; return $this; }
-    public function getUpdatedAt(): ?string { return $this->updated_at; }
+    public function getType(): string
+    {
+        return $this->type;
+    }
 
-    public function setDeletedAt(?string $deleted_at): self { $this->deleted_at = $deleted_at; return $this; }
-    public function getDeletedAt(): ?string { return $this->deleted_at; }
+    public function setContent(string $content): self
+    {
+        $this->content = $content;
+        return $this;
+    }
+
+    public function getContent(): string
+    {
+        return $this->content;
+    }
+
+    public function setSettings(array|string|null $settings): self
+    {
+        $this->settings = $settings;
+        return $this;
+    }
+
+    public function getSettings(): array|string|null
+    {
+        return $this->settings;
+    }
+
+    public function setIsDefault(bool $is_default): self
+    {
+        $this->is_default = $is_default;
+        return $this;
+    }
+
+    public function getIsDefault(): bool
+    {
+        return $this->is_default;
+    }
+
+    public function setCreatedAt(?string $created_at): self
+    {
+        $this->created_at = $created_at;
+        return $this;
+    }
+
+    public function getCreatedAt(): ?string
+    {
+        return $this->created_at;
+    }
+
+    public function setUpdatedAt(?string $updated_at): self
+    {
+        $this->updated_at = $updated_at;
+        return $this;
+    }
+
+    public function getUpdatedAt(): ?string
+    {
+        return $this->updated_at;
+    }
+
+    public function setDeletedAt(?string $deleted_at): self
+    {
+        $this->deleted_at = $deleted_at;
+        return $this;
+    }
+
+    public function getDeletedAt(): ?string
+    {
+        return $this->deleted_at;
+    }
 }

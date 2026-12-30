@@ -12,8 +12,7 @@ class DeleteReportPresetAction extends BaseAction
 {
     public function __construct(
         private readonly ReportPresetRepositoryInterface $repository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $presetId): JsonResponse
     {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace HiEvents\Http\Actions\Events;
 
-use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Exceptions\UnauthorizedException;
+use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Services\Domain\Event\PrivateEventAccessService;
 use Illuminate\Http\JsonResponse;
@@ -15,10 +15,8 @@ class ValidatePrivateEventAccessAction extends BaseAction
 {
     public function __construct(
         private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
-        private readonly PrivateEventAccessService        $privateEventAccessService,
-    )
-    {
-    }
+        private readonly PrivateEventAccessService $privateEventAccessService,
+    ) {}
 
     public function __invoke(Request $request, int $eventId): JsonResponse
     {
@@ -30,7 +28,7 @@ class ValidatePrivateEventAccessAction extends BaseAction
             'event_id' => $eventId,
         ]);
 
-        if (!$settings) {
+        if (! $settings) {
             return $this->errorResponse(
                 message: __('Event not found'),
                 statusCode: 404,

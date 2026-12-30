@@ -3,6 +3,7 @@
 namespace HiEvents\Repository\Interfaces;
 
 use HiEvents\DomainObjects\InvoiceDomainObject;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * @extends RepositoryInterface<InvoiceDomainObject>
@@ -13,5 +14,5 @@ interface InvoiceRepositoryInterface extends RepositoryInterface
 
     public function findLatestInvoiceForOrder(int $orderId): ?InvoiceDomainObject;
 
-    public function findByEventId(int $eventId, int $page = 1, int $perPage = 20): \Illuminate\Pagination\LengthAwarePaginator;
+    public function findByEventId(int $eventId, int $page = 1, int $perPage = 20): LengthAwarePaginator;
 }

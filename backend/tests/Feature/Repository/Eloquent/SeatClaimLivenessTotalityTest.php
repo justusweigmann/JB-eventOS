@@ -114,7 +114,7 @@ class SeatClaimLivenessTotalityTest extends TestCase
 
         $orderIsLive = $this->orderIsLive($status, $reservedUntil, $softDeleted);
         $expectedStatus = match (true) {
-            $orderIsLive && $status === OrderStatus::RESERVED->name => SeatClaimStatus::HELD->name,
+            $orderIsLive && in_array(OrderStatus::fromName($status), SeatClaimLiveness::ORDER_STATUSES_LIVE_UNTIL_EXPIRY, true) => SeatClaimStatus::HELD->name,
             $orderIsLive => SeatClaimStatus::SOLD->name,
             $heldBack => SeatClaimStatus::BLOCKED->name,
             default => null,

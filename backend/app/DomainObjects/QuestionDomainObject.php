@@ -12,6 +12,7 @@ class QuestionDomainObject extends Generated\QuestionDomainObjectAbstract
     public function setProducts(?Collection $products): QuestionDomainObject
     {
         $this->products = $products;
+
         return $this;
     }
 
@@ -37,6 +38,7 @@ class QuestionDomainObject extends Generated\QuestionDomainObjectAbstract
         }
 
         $this->options = $options;
+
         return $this;
     }
 
@@ -66,11 +68,11 @@ class QuestionDomainObject extends Generated\QuestionDomainObjectAbstract
 
     public function isAnswerValid(mixed $answer): bool
     {
-        if (!isset($answer)) {
+        if (! isset($answer)) {
             return false;
         }
 
-        if (!$this->isPreDefinedChoice()) {
+        if (! $this->isPreDefinedChoice()) {
             return true;
         }
 
@@ -78,7 +80,7 @@ class QuestionDomainObject extends Generated\QuestionDomainObjectAbstract
             return in_array($answer, $this->getOptions(), true);
         }
 
-        return array_diff((array)$answer, $this->getOptions()) === [];
+        return array_diff((array) $answer, $this->getOptions()) === [];
     }
 
     private function toStringList(mixed $value): array

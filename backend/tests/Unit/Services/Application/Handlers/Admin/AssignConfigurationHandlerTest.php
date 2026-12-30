@@ -14,7 +14,9 @@ use Tests\TestCase;
 class AssignConfigurationHandlerTest extends TestCase
 {
     private AccountRepositoryInterface $accountRepository;
+
     private AccountConfigurationRepositoryInterface $configurationRepository;
+
     private AssignConfigurationHandler $handler;
 
     protected function setUp(): void
@@ -28,7 +30,7 @@ class AssignConfigurationHandlerTest extends TestCase
         );
     }
 
-    public function testHandleSuccessfullyAssignsConfiguration(): void
+    public function test_handle_successfully_assigns_configuration(): void
     {
         $accountId = 123;
         $configurationId = 456;
@@ -52,7 +54,7 @@ class AssignConfigurationHandlerTest extends TestCase
         $this->assertTrue(true);
     }
 
-    public function testHandleThrowsExceptionWhenConfigurationNotFound(): void
+    public function test_handle_throws_exception_when_configuration_not_found(): void
     {
         $accountId = 123;
         $configurationId = 999;
@@ -61,7 +63,7 @@ class AssignConfigurationHandlerTest extends TestCase
             ->shouldReceive('findById')
             ->with($configurationId)
             ->once()
-            ->andThrow(new ModelNotFoundException());
+            ->andThrow(new ModelNotFoundException);
 
         $this->accountRepository
             ->shouldNotReceive('updateFromArray');

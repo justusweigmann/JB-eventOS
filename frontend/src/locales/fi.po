@@ -28,6 +28,47 @@ msgstr "– Napsauta poistaaksesi julkaisun"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'Ei vielä näytettävää'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "Linkki tietosuojaselosteeseesi. Se näytetään tapahtuman ja kassan alatunnisteissa"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "Linkki käyttöehtoihisi. Se näytetään tapahtuman ja kassan alatunnisteissa"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "Kaikki oikeudet pidätetään."
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "Oikeudelliset tiedot"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "Oikeudellinen ilmoitus"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "Tietosuojaselosteen URL"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "Aseta mukautetut käyttöehtojen ja tietosuojaselosteen URL-osoitteet tapahtumillesi"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "Oikeudelliset asetukset päivitettiin onnistuneesti"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "Käyttöehtojen URL"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "Hi.Events App -palvelun tarjoaa"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "”{eventTitle}” on vielä tarkistettavana, ennen kuin siitä voidaan ilmoittaa. Ilmoitus lähtee, kun tarkistus on läpäisty."

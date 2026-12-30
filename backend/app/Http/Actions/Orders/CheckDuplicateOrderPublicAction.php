@@ -13,15 +13,13 @@ class CheckDuplicateOrderPublicAction extends BaseAction
 {
     public function __construct(
         private readonly OrderRepositoryInterface $orderRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, Request $request): JsonResponse
     {
         $email = $request->query('email');
 
-        if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        if (! $email || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return response()->json(['is_duplicate' => false]);
         }
 

@@ -8,22 +8,20 @@ use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Helper\StringHelper;
 use HiEvents\Http\Actions\BaseAction;
+use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Spatie\IcalendarGenerator\Components\Calendar;
 use Spatie\IcalendarGenerator\Components\Event;
-use HiEvents\Repository\Eloquent\Value\Relationship;
 
 class GetOrganizerEventsIcsAction extends BaseAction
 {
     public function __construct(
-        private readonly EventRepositoryInterface     $eventRepository,
+        private readonly EventRepositoryInterface $eventRepository,
         private readonly OrganizerRepositoryInterface $organizerRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $organizerId, Request $request): Response
     {
@@ -37,12 +35,12 @@ class GetOrganizerEventsIcsAction extends BaseAction
             ]);
 
         $calendar = Calendar::create()
-            ->name($organizer->getName() . ' Events')
+            ->name($organizer->getName().' Events')
             ->refreshInterval(60);
 
         /** @var EventDomainObject $event */
         foreach ($events as $event) {
-            if (!$event->getStartDate()) {
+            if (! $event->getStartDate()) {
                 continue;
             }
 
@@ -53,7 +51,7 @@ class GetOrganizerEventsIcsAction extends BaseAction
 
             $icsEvent = Event::create()
                 ->name($event->getTitle())
-                ->uniqueIdentifier('event-' . $event->getId())
+                ->uniqueIdentifier('event-'.$event->getId())
                 ->startsAt($startDateTime)
                 ->url($event->getEventUrl());
 

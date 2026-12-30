@@ -13,9 +13,7 @@ class GetSeatingChartsAction extends BaseAction
 {
     public function __construct(
         private readonly SeatingChartRepositoryInterface $seatingChartRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId): JsonResponse
     {
@@ -23,6 +21,6 @@ class GetSeatingChartsAction extends BaseAction
 
         $charts = $this->seatingChartRepository->findByEventId($eventId);
 
-        return $this->jsonResponse($charts->map(fn($chart) => $chart->toArray()));
+        return $this->jsonResponse($charts->map(fn ($chart) => $chart->toArray()));
     }
 }

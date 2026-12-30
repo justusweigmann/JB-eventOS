@@ -44,6 +44,8 @@ return [
             'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN'),
+            'auto_tls' => env('MAIL_AUTO_TLS', true),
+            'verify_peer' => env('MAIL_VERIFY_PEER', true),
         ],
 
         'ses' => [
@@ -106,13 +108,12 @@ return [
     | the same address. Here, you may specify a name and address that is
     | used globally for all e-mails that are sent by your application.
     |
-
+    */
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@hi.events'),
         'name' => env('MAIL_FROM_NAME', 'Hi.Events'),
     ],
-    */
 
     'campaigns' => [
         'mailer' => env('MAIL_CAMPAIGNS_MAILER') ?: null,

@@ -13,8 +13,7 @@ class GetOccurrencesPublicAction extends BaseAction
 {
     public function __construct(
         private readonly EventOccurrenceRepositoryInterface $eventOccurrenceRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $event_id): JsonResponse
     {
@@ -24,7 +23,7 @@ class GetOccurrencesPublicAction extends BaseAction
         );
 
         return $this->jsonResponse([
-            'occurrences' => $occurrences->map(fn($o) => $o->toArray())->toArray(),
+            'occurrences' => $occurrences->map(fn ($o) => $o->toArray())->toArray(),
         ]);
     }
 }

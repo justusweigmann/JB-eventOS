@@ -101,6 +101,9 @@ class PartialUpdateOrganizerSettingsHandler
             'tracking_consent_acknowledged' => $dto->getProvided('trackingConsentAcknowledged', $organizerSettings->getTrackingConsentAcknowledged()),
 
             'first_day_of_week' => $dto->getProvided('firstDayOfWeek', $organizerSettings->getFirstDayOfWeek()),
+
+            'terms_of_service_url' => $dto->getProvided('termsOfServiceUrl', $organizerSettings->getTermsOfServiceUrl()),
+            'privacy_policy_url' => $dto->getProvided('privacyPolicyUrl', $organizerSettings->getPrivacyPolicyUrl()),
         ], [
             'organizer_id' => $dto->organizerId,
             'id' => $organizerSettings->getId(),

@@ -19,12 +19,10 @@ class GetStripeConnectAccountsHandler
 {
     public function __construct(
         private readonly AccountRepositoryInterface $accountRepository,
-        private readonly StripeClientFactory        $stripeClientFactory,
-        private readonly StripeAccountSyncService   $stripeAccountSyncService,
-        private readonly LoggerInterface            $logger,
-    )
-    {
-    }
+        private readonly StripeClientFactory $stripeClientFactory,
+        private readonly StripeAccountSyncService $stripeAccountSyncService,
+        private readonly LoggerInterface $logger,
+    ) {}
 
     public function handle(int $accountId): GetStripeConnectAccountsResponseDTO
     {
@@ -49,7 +47,7 @@ class GetStripeConnectAccountsHandler
         $stripeAccounts = collect();
         $stripePlatforms = $account->getAccountStripePlatforms();
 
-        if (!$stripePlatforms || $stripePlatforms->isEmpty()) {
+        if (! $stripePlatforms || $stripePlatforms->isEmpty()) {
             return $stripeAccounts;
         }
 
@@ -65,7 +63,7 @@ class GetStripeConnectAccountsHandler
 
     private function getStripeAccount(AccountStripePlatformDomainObject $stripePlatform): ?StripeConnectAccountDTO
     {
-        if (!$stripePlatform->getStripeAccountId()) {
+        if (! $stripePlatform->getStripeAccountId()) {
             return null;
         }
 
@@ -86,7 +84,7 @@ class GetStripeConnectAccountsHandler
             }
 
             // Generate connect URL if setup is not complete
-            if (!$isSetupComplete) {
+            if (! $isSetupComplete) {
                 $connectUrl = $this->stripeAccountSyncService->createStripeAccountSetupUrl($stripeAccount, $stripeClient);
             }
 
@@ -105,6 +103,7 @@ class GetStripeConnectAccountsHandler
                 'platform' => $stripePlatform->getStripeConnectPlatform(),
                 'error' => $e->getMessage(),
             ]);
+
             return null;
         } catch (Throwable $e) {
             $this->logger->error('Failed to retrieve Stripe account', [
@@ -112,6 +111,7 @@ class GetStripeConnectAccountsHandler
                 'platform' => $stripePlatform->getStripeConnectPlatform(),
                 'error' => $e->getMessage(),
             ]);
+
             return null;
         }
     }

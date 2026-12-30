@@ -17,6 +17,7 @@ class SeatingChartDomainObject extends SeatingChartDomainObjectAbstract
     public function setSections(?Collection $sections): self
     {
         $this->sections = $sections;
+
         return $this;
     }
 }

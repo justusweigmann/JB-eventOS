@@ -18,10 +18,9 @@ class CheckoutValidationWebhookService
      */
     public function validate(
         EventSettingDomainObject $eventSettings,
-        string                   $orderShortId,
-        array                    $orderData,
-    ): void
-    {
+        string $orderShortId,
+        array $orderData,
+    ): void {
         $webhookUrl = $eventSettings->getCheckoutValidationWebhookUrl();
 
         if (empty($webhookUrl)) {

@@ -6,6 +6,7 @@ namespace Tests\Unit\Services\Domain\Wallet;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\Services\Domain\Wallet\AppleWalletPassService;
@@ -18,7 +19,7 @@ class AppleWalletPassServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new AppleWalletPassService();
+        $this->service = new AppleWalletPassService;
     }
 
     private function makeAttendee(array $overrides = []): AttendeeDomainObject
@@ -38,14 +39,19 @@ class AppleWalletPassServiceTest extends TestCase
 
     private function makeEvent(array $overrides = []): EventDomainObject
     {
-        $data = array_merge([
-            'id' => 10,
-            'title' => 'Summer Music Festival',
-            'start_date' => '2026-07-15T18:00:00Z',
-            'end_date' => '2026-07-15T23:00:00Z',
-        ], $overrides);
+        $startDate = $overrides['start_date'] ?? '2026-07-15T18:00:00Z';
+        $endDate = array_key_exists('end_date', $overrides) ? $overrides['end_date'] : '2026-07-15T23:00:00Z';
 
-        return EventDomainObject::hydrateFromArray($data);
+        return (new EventDomainObject)
+            ->setId($overrides['id'] ?? 10)
+            ->setTitle($overrides['title'] ?? 'Summer Music Festival')
+            ->setEventOccurrences(collect([
+                (new EventOccurrenceDomainObject)
+                    ->setId(1)
+                    ->setEventId(10)
+                    ->setStartDate($startDate)
+                    ->setEndDate($endDate),
+            ]));
     }
 
     private function makeSettings(array $overrides = []): EventSettingDomainObject

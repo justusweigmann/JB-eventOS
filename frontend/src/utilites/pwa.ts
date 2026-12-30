@@ -12,7 +12,7 @@ export function initPWA(): void {
         onOfflineReady() {
             console.log("[PWA] App ready to work offline");
         },
-        onRegisteredSW(swUrl, registration) {
+        onRegisteredSW(_swUrl, registration) {
             if (registration) {
                 // Check for service worker updates every hour
                 setInterval(() => {

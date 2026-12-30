@@ -3,7 +3,6 @@
 namespace HiEvents\Http\Actions\Events;
 
 use Carbon\Carbon;
-use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\Helper\StringHelper;
 use HiEvents\Http\Actions\BaseAction;
@@ -19,9 +18,7 @@ class GetEventIcsAction extends BaseAction
 {
     public function __construct(
         private readonly EventRepositoryInterface $eventRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, Request $request): Response
     {
@@ -42,7 +39,7 @@ class GetEventIcsAction extends BaseAction
 
             $icsEvent = Event::create()
                 ->name($event->getTitle())
-                ->uniqueIdentifier('event-' . $event->getId())
+                ->uniqueIdentifier('event-'.$event->getId())
                 ->startsAt($startDateTime)
                 ->url($event->getEventUrl())
                 ->status(EventStatus::confirmed());

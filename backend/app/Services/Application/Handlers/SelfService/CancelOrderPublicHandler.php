@@ -16,8 +16,7 @@ class CancelOrderPublicHandler
         private readonly OrderRepositoryInterface $orderRepository,
         private readonly EventRepositoryInterface $eventRepository,
         private readonly SelfServiceCancelOrderService $selfServiceCancelOrderService,
-    ) {
-    }
+    ) {}
 
     public function handle(CancelOrderPublicDTO $dto): CancelOrderResultDTO
     {

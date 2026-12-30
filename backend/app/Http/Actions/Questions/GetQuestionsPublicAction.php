@@ -32,7 +32,7 @@ class GetQuestionsPublicAction extends BasePublicEventAction
                 QuestionDomainObjectAbstract::EVENT_ID => $eventId,
                 QuestionDomainObjectAbstract::IS_HIDDEN => false,
             ])
-            ->sortBy(fn(QuestionDomainObjectAbstract $question) => $question->getOrder());
+            ->sortBy(fn (QuestionDomainObjectAbstract $question) => $question->getOrder());
 
         return $this->resourceResponse(QuestionResourcePublic::class, $questions);
     }

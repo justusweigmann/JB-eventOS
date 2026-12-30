@@ -63,6 +63,7 @@ const ConfettiAnimation: FC<ConfettiAnimationProps> = ({ duration = 4000 }) => {
             }
 
             draw(): void {
+                if (!ctx) return;
                 ctx.save();
                 ctx.globalAlpha = this.opacity;
                 ctx.font = `${this.size}px sans-serif`;

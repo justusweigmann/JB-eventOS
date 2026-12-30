@@ -19,9 +19,9 @@ publicApi.interceptors.request.use(rejectUnsafeRequestPath);
 publicApi.interceptors.request.use(applySsrRequestHeaders);
 
 publicApi.interceptors.request.use((config) => {
-    const baseUrl = isSsr()
+    const baseUrl = (isSsr()
         ? getConfig('VITE_API_URL_SERVER')
-        : getConfig('VITE_API_URL_CLIENT');
+        : getConfig('VITE_API_URL_CLIENT')) || '/api';
 
     config.baseURL = `${baseUrl}/public`;
 

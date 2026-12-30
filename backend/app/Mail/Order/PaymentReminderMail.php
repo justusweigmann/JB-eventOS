@@ -2,10 +2,12 @@
 
 namespace HiEvents\Mail\Order;
 
+use Carbon\Carbon;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\Helper\DateHelper;
 use HiEvents\Mail\BaseMail;
 use HiEvents\Mail\Concerns\ContainsEventContent;
 use HiEvents\Mail\Concerns\ProvidesEventContent;
@@ -24,7 +26,8 @@ class PaymentReminderMail extends BaseMail implements ContainsEventContent
         private readonly EventDomainObject $event,
         private readonly EventSettingDomainObject $eventSettings,
         private readonly OrganizerDomainObject $organizer,
-        private readonly string $paymentExpiryDate,
+        private readonly string $paymentDueDate,
+        private readonly string $paymentUrl,
         private readonly int $hoursUntilExpiry,
     ) {
         parent::__construct();
@@ -44,15 +47,22 @@ class PaymentReminderMail extends BaseMail implements ContainsEventContent
 
     public function content(): Content
     {
+        $dueDate = Carbon::parse($this->paymentDueDate)
+            ->setTimezone($this->event->getTimezone());
+
         return new Content(
             markdown: 'emails.orders.payment-reminder',
             with: [
-                'event'             => $this->event,
-                'order'             => $this->order,
-                'organizer'         => $this->organizer,
-                'eventSettings'     => $this->eventSettings,
-                'paymentExpiryDate' => $this->paymentExpiryDate,
-                'hoursUntilExpiry'  => $this->hoursUntilExpiry,
+                'event' => $this->event,
+                'order' => $this->order,
+                'organizer' => $this->organizer,
+                'eventSettings' => $this->eventSettings,
+                'paymentDueDate' => __(':date at :time', [
+                    'date' => DateHelper::formatDate($dueDate),
+                    'time' => DateHelper::formatTime($dueDate),
+                ]),
+                'paymentUrl' => $this->paymentUrl,
+                'hoursUntilExpiry' => $this->hoursUntilExpiry,
             ],
         );
     }

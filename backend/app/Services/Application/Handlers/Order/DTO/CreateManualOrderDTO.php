@@ -11,17 +11,15 @@ use Illuminate\Support\Collection;
 class CreateManualOrderDTO extends BaseDTO
 {
     public function __construct(
-        public readonly int        $event_id,
-        public readonly string     $first_name,
-        public readonly string     $last_name,
-        public readonly string     $email,
-        public readonly string     $locale,
-        public readonly bool       $send_confirmation_email = true,
+        public readonly int $event_id,
+        public readonly string $first_name,
+        public readonly string $last_name,
+        public readonly string $email,
+        public readonly string $locale,
+        public readonly bool $send_confirmation_email = true,
         #[CollectionOf(ProductOrderDetailsDTO::class)]
-        public readonly Collection $products = new \Illuminate\Support\Collection(),
-        public readonly ?string    $promo_code = null,
-        public readonly ?string    $notes = null,
-    )
-    {
-    }
+        public readonly Collection $products = new Collection,
+        public readonly ?string $promo_code = null,
+        public readonly ?string $notes = null,
+    ) {}
 }

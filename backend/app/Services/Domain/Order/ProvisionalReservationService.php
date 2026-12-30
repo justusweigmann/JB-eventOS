@@ -15,11 +15,9 @@ use Illuminate\Support\Collection;
 class ProvisionalReservationService
 {
     public function __construct(
-        private readonly OrderRepositoryInterface          $orderRepository,
-        private readonly EventSettingsRepositoryInterface   $eventSettingsRepository,
-    )
-    {
-    }
+        private readonly OrderRepositoryInterface $orderRepository,
+        private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
+    ) {}
 
     public function isProvisionalBookingEnabled(int $eventId): bool
     {
@@ -41,7 +39,7 @@ class ProvisionalReservationService
 
     public function shouldCreateProvisionalOrder(int $eventId, float $orderTotal): bool
     {
-        if (!$this->isProvisionalBookingEnabled($eventId)) {
+        if (! $this->isProvisionalBookingEnabled($eventId)) {
             return false;
         }
 

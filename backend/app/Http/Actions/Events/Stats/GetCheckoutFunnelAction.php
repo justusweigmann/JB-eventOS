@@ -10,9 +10,7 @@ use Illuminate\Http\JsonResponse;
 
 class GetCheckoutFunnelAction extends BaseAction
 {
-    public function __construct(private readonly DatabaseManager $db)
-    {
-    }
+    public function __construct(private readonly DatabaseManager $db) {}
 
     public function __invoke(int $eventId): JsonResponse
     {
@@ -48,9 +46,9 @@ class GetCheckoutFunnelAction extends BaseAction
             WHERE o.event_id = :event_id
                 AND o.deleted_at IS NULL
 SQL
-        , ['event_id' => $eventId]);
+            , ['event_id' => $eventId]);
 
-        return $this->jsonResponse($results[0] ?? (object)[
+        return $this->jsonResponse($results[0] ?? (object) [
             'total_orders_initiated' => 0,
             'completed_orders' => 0,
             'cancelled_orders' => 0,

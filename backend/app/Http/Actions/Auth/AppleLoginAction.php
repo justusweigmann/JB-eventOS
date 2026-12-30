@@ -14,9 +14,7 @@ class AppleLoginAction extends BaseAuthAction
 {
     public function __construct(
         private readonly OAuthService $oAuthService,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {
@@ -30,7 +28,7 @@ class AppleLoginAction extends BaseAuthAction
         try {
             $loginResponse = $this->oAuthService->authenticateWithApple(
                 idToken: $request->input('id_token'),
-                accountId: $request->input('account_id') ? (int)$request->input('account_id') : null,
+                accountId: $request->input('account_id') ? (int) $request->input('account_id') : null,
                 firstName: $request->input('first_name'),
                 lastName: $request->input('last_name'),
             );

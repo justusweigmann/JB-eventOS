@@ -14,8 +14,7 @@ class GetPosSessionSummaryAction extends BaseAction
 {
     public function __construct(
         private readonly PosSessionReconciliationService $reconciliationService,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $sessionId, Request $request): JsonResponse
     {

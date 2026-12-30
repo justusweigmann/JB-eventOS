@@ -14,8 +14,7 @@ class GetAccountVatSettingAction extends BaseAction
 {
     public function __construct(
         private readonly GetAccountVatSettingHandler $handler,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $accountId): JsonResponse
     {
@@ -27,7 +26,7 @@ class GetAccountVatSettingAction extends BaseAction
 
         $vatSetting = $this->handler->handle($accountId);
 
-        if (!$vatSetting) {
+        if (! $vatSetting) {
             return $this->jsonResponse(['data' => null]);
         }
 

@@ -28,6 +28,47 @@ msgstr "- 클릭하여 게시 취소"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'아직 표시할 내용이 없습니다'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "개인정보 처리방침 링크입니다. 이벤트 및 결제 완료 페이지의 바닥글에 표시됩니다"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "서비스 약관 링크입니다. 이벤트 및 결제 완료 페이지의 바닥글에 표시됩니다"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "모든 권리 보유."
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "법적 고지"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "법적 고지"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "개인정보 처리방침 URL"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "이벤트에 대한 서비스 약관 및 개인정보 처리방침의 사용자 지정 URL을 설정하세요"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "법적 설정이 성공적으로 업데이트되었습니다"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "서비스 약관 URL"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "Hi.Events App 서비스 제공자:"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "\"{eventTitle}\" 이벤트는 공지 전 확인이 아직 진행 중입니다. 확인이 끝나면 공지가 발송됩니다."

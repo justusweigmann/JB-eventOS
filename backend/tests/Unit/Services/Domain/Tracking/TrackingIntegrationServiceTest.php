@@ -13,7 +13,7 @@ class TrackingIntegrationServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new TrackingIntegrationService();
+        $this->service = new TrackingIntegrationService;
     }
 
     public function test_fires_ga4_event_when_enabled(): void

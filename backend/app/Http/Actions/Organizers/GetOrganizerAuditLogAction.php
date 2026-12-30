@@ -10,9 +10,7 @@ use Illuminate\Http\Request;
 
 class GetOrganizerAuditLogAction extends BaseAction
 {
-    public function __construct(private readonly DatabaseManager $db)
-    {
-    }
+    public function __construct(private readonly DatabaseManager $db) {}
 
     public function __invoke(Request $request, int $organizerId): JsonResponse
     {
@@ -23,7 +21,7 @@ class GetOrganizerAuditLogAction extends BaseAction
         $perPage = min(100, max(1, (int) $request->get('per_page', 25)));
         $offset = ($page - 1) * $perPage;
 
-        $logs = $this->db->select(<<<SQL
+        $logs = $this->db->select(<<<'SQL'
             SELECT
                 oal.id,
                 oal.action,
@@ -41,11 +39,11 @@ class GetOrganizerAuditLogAction extends BaseAction
             ORDER BY oal.created_at DESC
             LIMIT :limit OFFSET :offset
 SQL
-        , [
-            'account_id' => $accountId,
-            'limit' => $perPage,
-            'offset' => $offset,
-        ]);
+            , [
+                'account_id' => $accountId,
+                'limit' => $perPage,
+                'offset' => $offset,
+            ]);
 
         $total = $this->db->selectOne(
             'SELECT COUNT(*) as count FROM organizer_audit_logs WHERE account_id = :account_id',

@@ -19,6 +19,7 @@ class MembershipPlanDomainObject extends MembershipPlanDomainObjectAbstract
     public function setMemberships(?Collection $memberships): self
     {
         $this->memberships = $memberships;
+
         return $this;
     }
 }

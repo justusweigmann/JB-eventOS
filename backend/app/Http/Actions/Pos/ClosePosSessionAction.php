@@ -14,8 +14,7 @@ class ClosePosSessionAction extends BaseAction
 {
     public function __construct(
         private readonly PosSessionRepositoryInterface $posSessionRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $sessionId, Request $request): JsonResponse
     {

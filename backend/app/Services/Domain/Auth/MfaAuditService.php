@@ -11,12 +11,11 @@ use Illuminate\Http\Request;
 readonly class MfaAuditService
 {
     public function log(
-        int            $userId,
+        int $userId,
         MfaAuditAction $action,
-        ?Request       $request = null,
-        ?array         $metadata = null,
-    ): void
-    {
+        ?Request $request = null,
+        ?array $metadata = null,
+    ): void {
         MfaAuditLog::create([
             'user_id' => $userId,
             'action' => $action->value,

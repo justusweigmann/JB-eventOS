@@ -13,6 +13,5 @@ class GetStripeConnectAccountsResponseDTO extends BaseDataObject
         public readonly Collection $stripeConnectAccounts,
         public readonly ?string $primaryStripeAccountId = null,
         public readonly bool $hasCompletedSetup = false,
-    ) {
-    }
+    ) {}
 }

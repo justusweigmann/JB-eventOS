@@ -12,7 +12,7 @@ class BulkAttendeeImportServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new BulkAttendeeImportService();
+        $this->service = new BulkAttendeeImportService;
     }
 
     public function test_parse_valid_csv_returns_valid_rows(): void
@@ -40,7 +40,7 @@ class BulkAttendeeImportServiceTest extends TestCase
 
     public function test_parse_empty_csv_returns_error(): void
     {
-        $csv = "first_name,last_name,email";
+        $csv = 'first_name,last_name,email';
 
         $result = $this->service->parseAndValidate($csv, 1);
 

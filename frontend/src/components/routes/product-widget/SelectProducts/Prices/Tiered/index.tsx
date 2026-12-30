@@ -56,7 +56,7 @@ export const TieredPricing = ({
     }, []);
 
     const priceDisplayMode = event?.settings?.price_display_mode;
-    const isInclusive = priceDisplayMode === 'INCLUSIVE';
+    const isInclusive = priceDisplayMode === 'INCLUSIVE' || priceDisplayMode === 'TAX_INCLUSIVE';
 
     const getQuantityCap = (price: ProductPrice): number =>
         Math.min(price.quantity_remaining ?? 50, product.max_per_order ?? 50);

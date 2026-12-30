@@ -44,6 +44,21 @@
   }
 }
 
+@mixin auth-card {
+  background: white;
+  border-radius: var(--hi-radius-xl);
+  padding: 2rem;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--hi-color-gray-2);
+
+  @include mixins.respond-below(sm) {
+    padding: 1.5rem;
+    border-radius: var(--hi-radius-lg);
+  }
+}
+
 @mixin auth-inputs {
   :global(.mantine-TextInput-input),
   :global(.mantine-PasswordInput-input),

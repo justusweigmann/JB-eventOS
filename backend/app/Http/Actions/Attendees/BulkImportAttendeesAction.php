@@ -15,8 +15,7 @@ class BulkImportAttendeesAction extends BaseAction
 {
     public function __construct(
         private readonly BulkAttendeeImportService $importService,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $eventId, Request $request): JsonResponse
     {
@@ -36,7 +35,7 @@ class BulkImportAttendeesAction extends BaseAction
 
         $parsed = $this->importService->parseAndValidate($csvContent, $eventId);
 
-        if (!empty($parsed['errors']) && empty($parsed['valid'])) {
+        if (! empty($parsed['errors']) && empty($parsed['valid'])) {
             return $this->jsonResponse([
                 'message' => 'Validation failed. No rows imported.',
                 'errors' => $parsed['errors'],

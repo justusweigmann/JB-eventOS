@@ -12,9 +12,7 @@ class WebAuthnLoginOptionsAction extends BaseAuthAction
 {
     public function __construct(
         private readonly WebAuthnService $webAuthnService,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {

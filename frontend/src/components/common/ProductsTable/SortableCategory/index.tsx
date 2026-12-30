@@ -1,4 +1,5 @@
 import React from 'react';
+import {AxiosError} from 'axios';
 import {WriteAccess} from "../../WriteAccess";
 import {
     IconArrowDown,
@@ -56,8 +57,9 @@ export const SortableCategory: React.FC<SortableCategoryProps> = ({
                 editModal.close();
             },
             onError: (error) => {
-                if (error?.response?.status && error.response.status === 409 && error?.response?.data?.message) {
-                    showError(error?.response?.data.message);
+                const response = (error as AxiosError<{message?: string}> | null)?.response;
+                if (response?.status === 409 && response?.data?.message) {
+                    showError(response.data.message);
                     return;
                 } else {
                     showError(t`We couldn't delete the category. Please try again.`);

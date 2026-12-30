@@ -8,7 +8,7 @@ export const shortEventRedirectLoader = async ({params, request}: LoaderFunction
         const queryParams = new URLSearchParams(url.search);
         const searchString = queryParams.toString();
 
-        const eventQuery = getEventPublicQuery(params.eventId);
+        const eventQuery = getEventPublicQuery(params.eventId, null, false);
         const event = await getQueryClient().fetchQuery(eventQuery);
 
         if (event && event.slug) {

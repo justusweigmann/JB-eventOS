@@ -15,9 +15,7 @@ class GetSeatingChartAction extends BaseAction
     public function __construct(
         private readonly SeatingChartRepositoryInterface $seatingChartRepository,
         private readonly SeatRepositoryInterface $seatRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $seatingChartId): JsonResponse
     {
@@ -30,12 +28,11 @@ class GetSeatingChartAction extends BaseAction
 
         $seats = $this->seatRepository->findByChartId($seatingChartId);
 
-        $seatsBySection = $seats->groupBy(fn($seat) => $seat->getSectionId());
+        $seatsBySection = $seats->groupBy(fn ($seat) => $seat->getSectionId());
 
         $chartData = $chart->toArray();
-        $chartData['seats'] = $seats->map(fn($s) => $s->toArray())->values()->toArray();
-        $chartData['seats_by_section'] = $seatsBySection->map(fn($sectionSeats) =>
-            $sectionSeats->map(fn($s) => $s->toArray())->values()->toArray()
+        $chartData['seats'] = $seats->map(fn ($s) => $s->toArray())->values()->toArray();
+        $chartData['seats_by_section'] = $seatsBySection->map(fn ($sectionSeats) => $sectionSeats->map(fn ($s) => $s->toArray())->values()->toArray()
         )->toArray();
 
         return $this->jsonResponse($chartData);

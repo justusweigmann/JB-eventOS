@@ -14,8 +14,7 @@ class GetGiftCardsAction extends BaseAction
 {
     public function __construct(
         private readonly GiftCardRepositoryInterface $giftCardRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {
@@ -25,6 +24,6 @@ class GetGiftCardsAction extends BaseAction
             $this->getAuthenticatedAccountId()
         );
 
-        return $this->jsonResponse($cards->map(fn($c) => $c->toArray())->toArray());
+        return $this->jsonResponse($cards->map(fn ($c) => $c->toArray())->toArray());
     }
 }

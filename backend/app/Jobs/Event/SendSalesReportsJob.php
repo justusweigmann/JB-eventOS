@@ -3,7 +3,6 @@
 namespace HiEvents\Jobs\Event;
 
 use Carbon\Carbon;
-use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\EventSettingDomainObjectAbstract;
 use HiEvents\DomainObjects\Status\EventStatus;
@@ -27,11 +26,10 @@ class SendSalesReportsJob implements ShouldQueue
     public int $tries = 3;
 
     public function handle(
-        EventRepositoryInterface         $eventRepository,
-        EventSettingsRepositoryInterface  $eventSettingsRepository,
-        EventStatsFetchService            $statsFetchService,
-    ): void
-    {
+        EventRepositoryInterface $eventRepository,
+        EventSettingsRepositoryInterface $eventSettingsRepository,
+        EventStatsFetchService $statsFetchService,
+    ): void {
         $now = Carbon::now('UTC');
 
         // Find all event settings with sales report enabled
@@ -46,11 +44,11 @@ class SendSalesReportsJob implements ShouldQueue
             $frequency = $settings->getSalesReportFrequency();
             $recipients = $settings->getSalesReportRecipientEmails();
 
-            if (!$frequency || empty($recipients)) {
+            if (! $frequency || empty($recipients)) {
                 continue;
             }
 
-            if (!$this->shouldSendNow($frequency, $now)) {
+            if (! $this->shouldSendNow($frequency, $now)) {
                 continue;
             }
 
@@ -75,7 +73,7 @@ class SendSalesReportsJob implements ShouldQueue
                     Mail::to($email)->send(new SalesReportMail($event, $stats, $periodLabel));
                 }
             } catch (\Exception $e) {
-                Log::error('Failed to send sales report for event ' . $settings->getEventId(), [
+                Log::error('Failed to send sales report for event '.$settings->getEventId(), [
                     'error' => $e->getMessage(),
                 ]);
             }

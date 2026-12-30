@@ -164,16 +164,22 @@ use HiEvents\Http\Actions\Accounts\DeletionRequest\CancelAccountDeletionAction;
 use HiEvents\Http\Actions\Accounts\DeletionRequest\GetAccountDeletionStatusAction;
 use HiEvents\Http\Actions\Accounts\DeletionRequest\RequestAccountDeletionAction;
 use HiEvents\Http\Actions\Accounts\GetAccountAction;
+use HiEvents\Http\Actions\Accounts\Stripe\CreateStripeConnectAccountAction as CreateAccountStripeConnectAccountAction;
+use HiEvents\Http\Actions\Accounts\Stripe\GetStripeConnectAccountsAction as GetAccountStripeConnectAccountsAction;
 use HiEvents\Http\Actions\Accounts\Subscription\CreateSubscriptionCheckoutSessionAction;
 use HiEvents\Http\Actions\Accounts\Subscription\CreateSubscriptionPortalSessionAction;
 use HiEvents\Http\Actions\Accounts\Subscription\GetAccountSubscriptionAction;
 use HiEvents\Http\Actions\Accounts\UpdateAccountAction;
 use HiEvents\Http\Actions\Accounts\UpdateAccountTwoFactorRequirementAction;
+use HiEvents\Http\Actions\Accounts\Vat\GetAccountVatSettingAction;
+use HiEvents\Http\Actions\Accounts\Vat\UpsertAccountVatSettingAction;
+use HiEvents\Http\Actions\Admin\Accounts\AssignConfigurationAction;
 use HiEvents\Http\Actions\Admin\Accounts\GetAccountAction as GetAdminAccountAction;
 use HiEvents\Http\Actions\Admin\Accounts\GetAllAccountsAction as GetAllAdminAccountsAction;
 use HiEvents\Http\Actions\Admin\Accounts\SuspendAccountAction;
 use HiEvents\Http\Actions\Admin\Accounts\UnsuspendAccountAction;
 use HiEvents\Http\Actions\Admin\Accounts\UpdateAccountMessagingTierAction;
+use HiEvents\Http\Actions\Admin\Accounts\UpdateAccountVatSettingAction as UpdateAdminAccountVatSettingAction;
 use HiEvents\Http\Actions\Admin\Accounts\UpdateAccountVerificationAction;
 use HiEvents\Http\Actions\Admin\Announcements\CreateAnnouncementAction;
 use HiEvents\Http\Actions\Admin\Announcements\DeleteAnnouncementAction;
@@ -190,6 +196,7 @@ use HiEvents\Http\Actions\Admin\DeletionRequests\AdminRequestAccountDeletionActi
 use HiEvents\Http\Actions\Admin\DeletionRequests\GetAllAccountDeletionRequestsAction;
 use HiEvents\Http\Actions\Admin\EmailDeliveries\GetEmailDeliveryStatsAction;
 use HiEvents\Http\Actions\Admin\Events\GetAllEventsAction as GetAllAdminEventsAction;
+use HiEvents\Http\Actions\Admin\Events\GetUpcomingEventsAction;
 use HiEvents\Http\Actions\Admin\FailedJobs\DeleteAllFailedJobsAction;
 use HiEvents\Http\Actions\Admin\FailedJobs\DeleteFailedJobAction;
 use HiEvents\Http\Actions\Admin\FailedJobs\GetAllFailedJobsAction;
@@ -237,22 +244,38 @@ use HiEvents\Http\Actions\ApiKeys\CreateApiKeyAction;
 use HiEvents\Http\Actions\ApiKeys\DeleteApiKeyAction;
 use HiEvents\Http\Actions\ApiKeys\GetApiKeysAction;
 use HiEvents\Http\Actions\ApiReference\GetApiReferenceAction;
+use HiEvents\Http\Actions\Attendees\BulkImportAttendeesAction;
+use HiEvents\Http\Actions\Attendees\BulkUpdateAttendeesAction;
 use HiEvents\Http\Actions\Attendees\CheckInAttendeeAction;
 use HiEvents\Http\Actions\Attendees\CreateAttendeeAction;
 use HiEvents\Http\Actions\Attendees\EditAttendeeAction;
 use HiEvents\Http\Actions\Attendees\ExportAttendeesAction;
+use HiEvents\Http\Actions\Attendees\GenerateBadgesAction;
 use HiEvents\Http\Actions\Attendees\GetAttendeeAction;
 use HiEvents\Http\Actions\Attendees\GetAttendeeActionPublic;
 use HiEvents\Http\Actions\Attendees\GetAttendeeHistoryAction;
+use HiEvents\Http\Actions\Attendees\GetAttendeeJourneyAction;
 use HiEvents\Http\Actions\Attendees\GetAttendeesAction;
+use HiEvents\Http\Actions\Attendees\GetAttendeeWalletPassAction;
+use HiEvents\Http\Actions\Attendees\GetAttendeeWalletPassPublicAction;
 use HiEvents\Http\Actions\Attendees\PartialEditAttendeeAction;
+use HiEvents\Http\Actions\Attendees\PrintAttendeeQrCodesAction;
 use HiEvents\Http\Actions\Attendees\ResendAttendeeTicketAction;
 use HiEvents\Http\Actions\Auth\AcceptInvitationAction;
+use HiEvents\Http\Actions\Auth\AppleLoginAction;
 use HiEvents\Http\Actions\Auth\ForgotPasswordAction;
+use HiEvents\Http\Actions\Auth\GetAuthConfigAction;
 use HiEvents\Http\Actions\Auth\GetUserInvitationAction;
+use HiEvents\Http\Actions\Auth\GoogleLoginAction;
 use HiEvents\Http\Actions\Auth\JoinInvitationAction;
 use HiEvents\Http\Actions\Auth\LoginAction;
 use HiEvents\Http\Actions\Auth\LogoutAction;
+use HiEvents\Http\Actions\Auth\MfaConfirmAction;
+use HiEvents\Http\Actions\Auth\MfaDisableAction;
+use HiEvents\Http\Actions\Auth\MfaRecoveryCodesAction;
+use HiEvents\Http\Actions\Auth\MfaSetupAction;
+use HiEvents\Http\Actions\Auth\MfaStatusAction;
+use HiEvents\Http\Actions\Auth\MfaVerifyAction;
 use HiEvents\Http\Actions\Auth\RefreshTokenAction;
 use HiEvents\Http\Actions\Auth\ResetPasswordAction;
 use HiEvents\Http\Actions\Auth\Sso\CompleteSsoLoginAction;
@@ -268,11 +291,17 @@ use HiEvents\Http\Actions\Auth\Sso\StartSsoLinkAction;
 use HiEvents\Http\Actions\Auth\Sso\StartSsoReauthAction;
 use HiEvents\Http\Actions\Auth\TwoFactorLoginAction;
 use HiEvents\Http\Actions\Auth\ValidateResetPasswordTokenAction;
+use HiEvents\Http\Actions\Auth\WebAuthnLoginAction;
+use HiEvents\Http\Actions\Auth\WebAuthnLoginOptionsAction;
+use HiEvents\Http\Actions\Auth\WebAuthnRegisterAction;
+use HiEvents\Http\Actions\Auth\WebAuthnRegisterOptionsAction;
+use HiEvents\Http\Actions\Auth\WebAuthnRemoveAction;
 use HiEvents\Http\Actions\CapacityAssignments\CreateCapacityAssignmentAction;
 use HiEvents\Http\Actions\CapacityAssignments\DeleteCapacityAssignmentAction;
 use HiEvents\Http\Actions\CapacityAssignments\GetCapacityAssignmentAction;
 use HiEvents\Http\Actions\CapacityAssignments\GetCapacityAssignmentsAction;
 use HiEvents\Http\Actions\CapacityAssignments\UpdateCapacityAssignmentAction;
+use HiEvents\Http\Actions\Certificates\DownloadCertificateAction;
 use HiEvents\Http\Actions\CheckInLists\CreateCheckInListAction;
 use HiEvents\Http\Actions\CheckInLists\DeleteCheckInListAction;
 use HiEvents\Http\Actions\CheckInLists\GetCheckInListAction;
@@ -288,6 +317,11 @@ use HiEvents\Http\Actions\CheckInLists\UpdateCheckInListAction;
 use HiEvents\Http\Actions\Common\GetColorThemesAction;
 use HiEvents\Http\Actions\Common\Webhooks\HandleEmailDeliveryWebhookPublicAction;
 use HiEvents\Http\Actions\Common\Webhooks\StripeIncomingWebhookAction;
+use HiEvents\Http\Actions\DocumentTemplates\CreateDocumentTemplateAction;
+use HiEvents\Http\Actions\DocumentTemplates\DeleteDocumentTemplateAction;
+use HiEvents\Http\Actions\DocumentTemplates\GetDocumentTemplateAction;
+use HiEvents\Http\Actions\DocumentTemplates\GetDocumentTemplatesAction;
+use HiEvents\Http\Actions\DocumentTemplates\UpdateDocumentTemplateAction;
 use HiEvents\Http\Actions\EmailTemplates\CreateEventEmailTemplateAction;
 use HiEvents\Http\Actions\EmailTemplates\CreateOrganizerEmailTemplateAction;
 use HiEvents\Http\Actions\EmailTemplates\DeleteEventEmailTemplateAction;
@@ -317,31 +351,54 @@ use HiEvents\Http\Actions\EventOccurrences\ReactivateOccurrenceAction;
 use HiEvents\Http\Actions\EventOccurrences\UpdateEventOccurrenceAction;
 use HiEvents\Http\Actions\EventOccurrences\UpdateProductVisibilityAction;
 use HiEvents\Http\Actions\EventOccurrences\UpsertPriceOverrideAction;
+use HiEvents\Http\Actions\Events\BulkUpdateEventStatusAction;
 use HiEvents\Http\Actions\Events\CreateEventAction;
 use HiEvents\Http\Actions\Events\DeleteEventAction;
 use HiEvents\Http\Actions\Events\DuplicateEventAction;
 use HiEvents\Http\Actions\Events\GetEventAction;
+use HiEvents\Http\Actions\Events\GetEventConnectionDetailsPublicAction;
 use HiEvents\Http\Actions\Events\GetEventDeletionStatusAction;
+use HiEvents\Http\Actions\Events\GetEventIcsAction;
 use HiEvents\Http\Actions\Events\GetEventPublicAction;
 use HiEvents\Http\Actions\Events\GetEventsAction;
+use HiEvents\Http\Actions\Events\GetEventsByTagPublicAction;
+use HiEvents\Http\Actions\Events\GetEventsPublicAction;
+use HiEvents\Http\Actions\Events\GetOrganizerEventsIcsAction;
 use HiEvents\Http\Actions\Events\GetOrganizerEventsPublicAction;
 use HiEvents\Http\Actions\Events\Images\CreateEventImageAction;
 use HiEvents\Http\Actions\Events\Images\DeleteEventImageAction;
 use HiEvents\Http\Actions\Events\Images\GetEventImagesAction;
 use HiEvents\Http\Actions\Events\ShareSuggestions\GenerateEventShareSuggestionsAction;
 use HiEvents\Http\Actions\Events\ShareSuggestions\GetEventShareSuggestionsAction;
+use HiEvents\Http\Actions\Events\Stats\GetAttendeeEngagementAction;
+use HiEvents\Http\Actions\Events\Stats\GetCheckoutFunnelAction;
 use HiEvents\Http\Actions\Events\Stats\GetEventCountsAction;
 use HiEvents\Http\Actions\Events\Stats\GetEventStatsAction;
 use HiEvents\Http\Actions\Events\UpdateEventAction;
 use HiEvents\Http\Actions\Events\UpdateEventLocationAction;
+use HiEvents\Http\Actions\Events\UpdateEventSlugAction;
 use HiEvents\Http\Actions\Events\UpdateEventStatusAction;
 use HiEvents\Http\Actions\Events\UpdateEventTypeAction;
+use HiEvents\Http\Actions\Events\ValidatePrivateEventAccessAction;
+use HiEvents\Http\Actions\Events\VerifyEventPasswordAction;
+use HiEvents\Http\Actions\EventSeries\CreateEventSeriesAction;
+use HiEvents\Http\Actions\EventSeries\GetEventSeriesAction;
 use HiEvents\Http\Actions\EventSettings\EditEventSettingsAction;
+use HiEvents\Http\Actions\EventSettings\GetCheckoutConfigPublicAction;
 use HiEvents\Http\Actions\EventSettings\GetEventSettingsAction;
 use HiEvents\Http\Actions\EventSettings\GetPlatformFeePreviewAction;
 use HiEvents\Http\Actions\EventSettings\PartialEditEventSettingsAction;
 use HiEvents\Http\Actions\FeatureTips\DismissFeatureTipAction;
 use HiEvents\Http\Actions\FeatureTips\GetEventFeatureTipAction;
+use HiEvents\Http\Actions\Federation\GetFederatedOrganizerAction;
+use HiEvents\Http\Actions\Federation\GetFederatedOrganizerOutboxAction;
+use HiEvents\Http\Actions\Federation\WebFingerAction;
+use HiEvents\Http\Actions\GiftCards\CheckGiftCardBalancePublicAction;
+use HiEvents\Http\Actions\GiftCards\CreateGiftCardAction;
+use HiEvents\Http\Actions\GiftCards\GetGiftCardAction;
+use HiEvents\Http\Actions\GiftCards\GetGiftCardsAction;
+use HiEvents\Http\Actions\GiftCards\RedeemGiftCardPublicAction;
+use HiEvents\Http\Actions\GiftCards\UpdateGiftCardAction;
 use HiEvents\Http\Actions\Images\CreateImageAction;
 use HiEvents\Http\Actions\Images\DeleteImageAction;
 use HiEvents\Http\Actions\LifecycleEmails\UnsubscribeFromLifecycleEmailsAction;
@@ -371,6 +428,13 @@ use HiEvents\Http\Actions\Locations\GeoPlaceDetailsAction;
 use HiEvents\Http\Actions\Locations\GetGeoStatusAction;
 use HiEvents\Http\Actions\Locations\GetLocationsAction;
 use HiEvents\Http\Actions\Locations\UpdateLocationAction;
+use HiEvents\Http\Actions\Memberships\CreateMembershipAction;
+use HiEvents\Http\Actions\Memberships\CreateMembershipPlanAction;
+use HiEvents\Http\Actions\Memberships\GetMembershipPlansAction;
+use HiEvents\Http\Actions\Memberships\GetMembershipsAction;
+use HiEvents\Http\Actions\Memberships\UpdateMembershipAction;
+use HiEvents\Http\Actions\Memberships\UpdateMembershipPlanAction;
+use HiEvents\Http\Actions\Memberships\ValidateMembershipPublicAction;
 use HiEvents\Http\Actions\Messages\CancelMessageAction;
 use HiEvents\Http\Actions\Messages\GetMessageRecipientsAction;
 use HiEvents\Http\Actions\Messages\GetMessagesAction;
@@ -387,14 +451,21 @@ use HiEvents\Http\Actions\OAuth\GetOAuthProtectedResourceMetadataAction;
 use HiEvents\Http\Actions\OAuth\IssueOAuthTokenAction;
 use HiEvents\Http\Actions\OAuth\RegisterOAuthClientAction;
 use HiEvents\Http\Actions\OAuth\RevokeOAuthTokenAction;
+use HiEvents\Http\Actions\Orders\ApproveOrderAction;
 use HiEvents\Http\Actions\Orders\CancelOrderAction;
+use HiEvents\Http\Actions\Orders\CheckDuplicateOrderPublicAction;
+use HiEvents\Http\Actions\Orders\ConfirmProvisionalOrderAction;
+use HiEvents\Http\Actions\Orders\CreateManualOrderAction;
 use HiEvents\Http\Actions\Orders\DownloadOrderInvoiceAction;
 use HiEvents\Http\Actions\Orders\EditOrderAction;
 use HiEvents\Http\Actions\Orders\ExportOrdersAction;
+use HiEvents\Http\Actions\Orders\GetEventInvoicesAction;
 use HiEvents\Http\Actions\Orders\GetOrderAction;
 use HiEvents\Http\Actions\Orders\GetOrderHistoryAction;
 use HiEvents\Http\Actions\Orders\GetOrdersAction;
+use HiEvents\Http\Actions\Orders\GetProvisionalOrdersAction;
 use HiEvents\Http\Actions\Orders\MarkOrderAsPaidAction;
+use HiEvents\Http\Actions\Orders\MessageOrderAction;
 use HiEvents\Http\Actions\Orders\Payment\RefundOrderAction;
 use HiEvents\Http\Actions\Orders\Payment\Stripe\CreatePaymentIntentActionPublic;
 use HiEvents\Http\Actions\Orders\Payment\Stripe\GetPaymentIntentActionPublic;
@@ -406,11 +477,13 @@ use HiEvents\Http\Actions\Orders\Public\DownloadOrderInvoicePublicAction;
 use HiEvents\Http\Actions\Orders\Public\GetOrderActionPublic;
 use HiEvents\Http\Actions\Orders\Public\ReportOfflinePaymentActionPublic;
 use HiEvents\Http\Actions\Orders\Public\TransitionOrderToOfflinePaymentPublicAction;
+use HiEvents\Http\Actions\Orders\RejectOrderAction;
 use HiEvents\Http\Actions\Orders\ResendOrderConfirmationAction;
 use HiEvents\Http\Actions\Organizers\CreateOrganizerAction;
 use HiEvents\Http\Actions\Organizers\DeleteOrganizerAction;
 use HiEvents\Http\Actions\Organizers\EditOrganizerAction;
 use HiEvents\Http\Actions\Organizers\GetOrganizerAction;
+use HiEvents\Http\Actions\Organizers\GetOrganizerAuditLogAction;
 use HiEvents\Http\Actions\Organizers\GetOrganizerDeletionStatusAction;
 use HiEvents\Http\Actions\Organizers\GetOrganizerEventsAction;
 use HiEvents\Http\Actions\Organizers\GetOrganizersAction;
@@ -419,6 +492,7 @@ use HiEvents\Http\Actions\Organizers\Orders\GetOrganizerOrdersAction;
 use HiEvents\Http\Actions\Organizers\Public\SendOrganizerContactMessagePublicAction;
 use HiEvents\Http\Actions\Organizers\Settings\GetOrganizerSettingsAction;
 use HiEvents\Http\Actions\Organizers\Settings\PartialUpdateOrganizerSettingsAction;
+use HiEvents\Http\Actions\Organizers\Stats\GetOrganizerBenchmarkAction;
 use HiEvents\Http\Actions\Organizers\Stats\GetOrganizerStatsAction;
 use HiEvents\Http\Actions\Organizers\Stripe\CopyStripeConnectAccountAction;
 use HiEvents\Http\Actions\Organizers\Stripe\CreateStripeConnectAccountAction;
@@ -434,6 +508,17 @@ use HiEvents\Http\Actions\Organizers\Webhooks\EditOrganizerWebhookAction;
 use HiEvents\Http\Actions\Organizers\Webhooks\GetOrganizerWebhookAction;
 use HiEvents\Http\Actions\Organizers\Webhooks\GetOrganizerWebhookLogsAction;
 use HiEvents\Http\Actions\Organizers\Webhooks\GetOrganizerWebhooksAction;
+use HiEvents\Http\Actions\Pos\ClosePosSessionAction;
+use HiEvents\Http\Actions\Pos\CreatePosTransactionAction;
+use HiEvents\Http\Actions\Pos\CreateStripeTerminalConnectionTokenAction;
+use HiEvents\Http\Actions\Pos\GetPosSessionsAction;
+use HiEvents\Http\Actions\Pos\GetPosSessionSummaryAction;
+use HiEvents\Http\Actions\Pos\OpenPosSessionAction;
+use HiEvents\Http\Actions\ProductBundles\CreateProductBundleAction;
+use HiEvents\Http\Actions\ProductBundles\DeleteProductBundleAction;
+use HiEvents\Http\Actions\ProductBundles\GetProductBundlesAction;
+use HiEvents\Http\Actions\ProductBundles\GetProductBundlesPublicAction;
+use HiEvents\Http\Actions\ProductBundles\UpdateProductBundleAction;
 use HiEvents\Http\Actions\ProductCategories\CreateProductCategoryAction;
 use HiEvents\Http\Actions\ProductCategories\DeleteProductCategoryAction;
 use HiEvents\Http\Actions\ProductCategories\EditProductCategoryAction;
@@ -444,12 +529,14 @@ use HiEvents\Http\Actions\Products\DeleteProductAction;
 use HiEvents\Http\Actions\Products\EditProductAction;
 use HiEvents\Http\Actions\Products\GetProductAction;
 use HiEvents\Http\Actions\Products\GetProductsAction;
+use HiEvents\Http\Actions\Products\GetUpsellProductsPublicAction;
 use HiEvents\Http\Actions\Products\Purchases\ExportProductPurchasesAction;
 use HiEvents\Http\Actions\Products\Purchases\GetProductPurchasesAction;
 use HiEvents\Http\Actions\Products\Purchases\GetProductPurchaseSummaryAction;
 use HiEvents\Http\Actions\Products\SortProductsAction;
 use HiEvents\Http\Actions\PromoCodes\CreatePromoCodeAction;
 use HiEvents\Http\Actions\PromoCodes\DeletePromoCodeAction;
+use HiEvents\Http\Actions\PromoCodes\ExportPromoCodesAction;
 use HiEvents\Http\Actions\PromoCodes\GetPromoCodeAction;
 use HiEvents\Http\Actions\PromoCodes\GetPromoCodePublic;
 use HiEvents\Http\Actions\PromoCodes\GetPromoCodesAction;
@@ -463,9 +550,20 @@ use HiEvents\Http\Actions\Questions\GetQuestionAction;
 use HiEvents\Http\Actions\Questions\GetQuestionsAction;
 use HiEvents\Http\Actions\Questions\GetQuestionsPublicAction;
 use HiEvents\Http\Actions\Questions\SortQuestionsAction;
+use HiEvents\Http\Actions\ReportPresets\CreateReportPresetAction;
+use HiEvents\Http\Actions\ReportPresets\DeleteReportPresetAction;
+use HiEvents\Http\Actions\ReportPresets\GetReportPresetsAction;
+use HiEvents\Http\Actions\Reports\ExportEventReportAction;
 use HiEvents\Http\Actions\Reports\ExportOrganizerReportAction;
 use HiEvents\Http\Actions\Reports\GetOrganizerReportAction;
 use HiEvents\Http\Actions\Reports\GetReportAction;
+use HiEvents\Http\Actions\SeatingCharts\AssignSeatAction;
+use HiEvents\Http\Actions\SeatingCharts\CreateSeatingChartAction;
+use HiEvents\Http\Actions\SeatingCharts\GetSeatingChartAction;
+use HiEvents\Http\Actions\SeatingCharts\GetSeatingChartsAction;
+use HiEvents\Http\Actions\SeatingCharts\HoldSeatPublicAction;
+use HiEvents\Http\Actions\SeatingCharts\ReleaseSeatHoldPublicAction;
+use HiEvents\Http\Actions\SelfService\CancelOrderPublicAction;
 use HiEvents\Http\Actions\SelfService\EditAttendeePublicAction;
 use HiEvents\Http\Actions\SelfService\EditOrderPublicAction;
 use HiEvents\Http\Actions\SelfService\ResendAttendeeTicketPublicAction;
@@ -478,6 +576,9 @@ use HiEvents\Http\Actions\SelfService\Verification\StartSessionFromTicketLookupP
 use HiEvents\Http\Actions\Sitemap\GetSitemapEventsAction;
 use HiEvents\Http\Actions\Sitemap\GetSitemapIndexAction;
 use HiEvents\Http\Actions\Sitemap\GetSitemapOrganizersAction;
+use HiEvents\Http\Actions\Subscribers\GetOrganizerSubscribersAction;
+use HiEvents\Http\Actions\Subscribers\SubscribeToOrganizerPublicAction;
+use HiEvents\Http\Actions\Subscribers\UnsubscribeAction;
 use HiEvents\Http\Actions\TaxesAndFees\CreateTaxOrFeeAction;
 use HiEvents\Http\Actions\TaxesAndFees\DeleteTaxOrFeeAction;
 use HiEvents\Http\Actions\TaxesAndFees\EditTaxOrFeeAction;
@@ -500,6 +601,8 @@ use HiEvents\Http\Actions\TicketTransfer\DeclineTicketTransferPublicAction;
 use HiEvents\Http\Actions\TicketTransfer\GetTicketTransferClaimPublicAction;
 use HiEvents\Http\Actions\TicketTransfer\StartOrderTicketTransferPublicAction;
 use HiEvents\Http\Actions\TicketTransfer\StartTicketTransferPublicAction;
+use HiEvents\Http\Actions\Tracking\GetTrackingIntegrationsAction;
+use HiEvents\Http\Actions\Tracking\UpdateTrackingIntegrationsAction;
 use HiEvents\Http\Actions\Users\CancelEmailChangeAction;
 use HiEvents\Http\Actions\Users\ConfirmEmailAddressAction;
 use HiEvents\Http\Actions\Users\ConfirmEmailChangeAction;
@@ -521,6 +624,9 @@ use HiEvents\Http\Actions\Users\TwoFactor\RevokeTrustedDeviceAction;
 use HiEvents\Http\Actions\Users\TwoFactor\RevokeTrustedDevicesAction;
 use HiEvents\Http\Actions\Users\UpdateMeAction;
 use HiEvents\Http\Actions\Users\UpdateUserAction;
+use HiEvents\Http\Actions\Vouchers\CreateSiteWideVoucherAction;
+use HiEvents\Http\Actions\Vouchers\DeleteSiteWideVoucherAction;
+use HiEvents\Http\Actions\Vouchers\GetSiteWideVouchersAction;
 use HiEvents\Http\Actions\Waitlist\Organizer\CancelWaitlistEntryAction;
 use HiEvents\Http\Actions\Waitlist\Organizer\GetWaitlistEntriesAction;
 use HiEvents\Http\Actions\Waitlist\Organizer\GetWaitlistStatsAction;
@@ -574,6 +680,12 @@ $router->prefix('/auth')->group(
         $router->post('/logout', LogoutAction::class)->name('auth.logout');
         $router->post('/register', CreateAccountAction::class)->name('auth.register')->middleware('throttle:auth-register');
         $router->post('/forgot-password', ForgotPasswordAction::class)->name('auth.forgot-password')->middleware('throttle:auth-forgot-password');
+        $router->post('/google', GoogleLoginAction::class)->name('auth.google');
+        $router->post('/apple', AppleLoginAction::class)->name('auth.apple');
+        $router->post('/mfa/verify', MfaVerifyAction::class)->name('auth.mfa.verify');
+        $router->post('/webauthn/login-options', WebAuthnLoginOptionsAction::class)->name('auth.webauthn.login-options');
+        $router->post('/webauthn/login', WebAuthnLoginAction::class)->name('auth.webauthn.login');
+        $router->get('/config', GetAuthConfigAction::class)->name('auth.config');
 
         // Invitations
         $router->get('/invitation/{invite_token}', GetUserInvitationAction::class)->name('auth.invitation');
@@ -601,6 +713,14 @@ $router->middleware(['auth:api'])->group(
     function (Router $router): void {
         $router->get('/auth/logout', LogoutAction::class);
         $router->post('/auth/refresh', RefreshTokenAction::class);
+        $router->get('/auth/mfa/setup', MfaSetupAction::class);
+        $router->post('/auth/mfa/confirm', MfaConfirmAction::class);
+        $router->post('/auth/mfa/disable', MfaDisableAction::class);
+        $router->post('/auth/mfa/recovery-codes', MfaRecoveryCodesAction::class);
+        $router->get('/auth/mfa/status', MfaStatusAction::class);
+        $router->get('/auth/webauthn/register-options', WebAuthnRegisterOptionsAction::class);
+        $router->post('/auth/webauthn/register', WebAuthnRegisterAction::class);
+        $router->delete('/auth/webauthn/{credentialId}', WebAuthnRemoveAction::class);
         $router->post('/auth/invitation/{invite_token}/join', JoinInvitationAction::class);
         $router->put('/users/me', UpdateMeAction::class)->middleware('throttle:user-update-me');
         $router->get('/users/me/two-factor', GetTwoFactorStatusAction::class);
@@ -652,6 +772,10 @@ $router->middleware(['auth:api'])->group(
         $router->get('/accounts/{account_id}/subscription', GetAccountSubscriptionAction::class)->whereNumber('account_id')->middleware('throttle:60,1,account-subscription');
         $router->post('/accounts/{account_id}/subscription/checkout-session', CreateSubscriptionCheckoutSessionAction::class)->whereNumber('account_id')->middleware('throttle:10,1,account-subscription-checkout');
         $router->post('/accounts/{account_id}/subscription/portal-session', CreateSubscriptionPortalSessionAction::class)->whereNumber('account_id')->middleware('throttle:20,1,account-subscription-portal');
+        $router->get('/accounts/{account_id}/stripe/connect_accounts', GetAccountStripeConnectAccountsAction::class);
+        $router->post('/accounts/{account_id}/stripe/connect', CreateAccountStripeConnectAccountAction::class);
+        $router->get('/accounts/{account_id}/vat-settings', GetAccountVatSettingAction::class);
+        $router->post('/accounts/{account_id}/vat-settings', UpsertAccountVatSettingAction::class);
         $router->get('/organizers/{organizer_id}/team', GetOrganizerTeamAction::class);
         $router->get('/organizers/{organizerId}/stripe/connect_accounts', GetStripeConnectAccountsAction::class);
         $router->post('/organizers/{organizerId}/stripe/connect', CreateStripeConnectAccountAction::class);
@@ -783,6 +907,9 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->get('/organizers/{organizer_id}/events', GetOrganizerEventsAction::class);
         $router->get('/organizers/{organizer_id}/stats', GetOrganizerStatsAction::class);
         $router->get('/organizers/{organizer_id}/orders', GetOrganizerOrdersAction::class);
+        $router->get('/organizers/{organizer_id}/subscribers', GetOrganizerSubscribersAction::class);
+        $router->get('/organizers/{organizer_id}/benchmark', GetOrganizerBenchmarkAction::class);
+        $router->get('/organizers/{organizer_id}/audit-log', GetOrganizerAuditLogAction::class);
         $router->get('/organizers/{organizer_id}/settings', GetOrganizerSettingsAction::class);
         $router->patch('/organizers/{organizer_id}/settings', PartialUpdateOrganizerSettingsAction::class);
         $router->patch('/organizers/{organizer_id}/location', UpdateOrganizerLocationAction::class);
@@ -865,6 +992,7 @@ $router->middleware(['auth:api,sanctum'])->group(
 
         // Events
         $router->post('/events', CreateEventAction::class);
+        $router->post('/events/bulk-status', BulkUpdateEventStatusAction::class);
         $router->get('/events', GetEventsAction::class);
         $router->get('/events/{event_id}', GetEventAction::class);
         $router->put('/events/{event_id}', UpdateEventAction::class);
@@ -874,6 +1002,25 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->delete('/events/{event_id}', DeleteEventAction::class);
         $router->get('/events/{event_id}/deletion-status', GetEventDeletionStatusAction::class);
         $router->post('/events/{event_id}/duplicate', DuplicateEventAction::class);
+        $router->put('/events/{event_id}/slug', UpdateEventSlugAction::class);
+        $router->post('/events/{event_id}/badges/generate', GenerateBadgesAction::class);
+        $router->post('/events/{event_id}/series', CreateEventSeriesAction::class);
+        $router->get('/events/{event_id}/series', GetEventSeriesAction::class);
+        $router->put('/events/{event_id}/tracking-integrations', UpdateTrackingIntegrationsAction::class);
+        $router->get('/events/{event_id}/tracking-integrations', GetTrackingIntegrationsAction::class);
+        $router->post('/events/{event_id}/seating-charts', CreateSeatingChartAction::class);
+        $router->get('/events/{event_id}/seating-charts', GetSeatingChartsAction::class);
+        $router->get('/events/{event_id}/seating-charts/{seating_chart_id}', GetSeatingChartAction::class);
+        $router->post('/events/{event_id}/seating-charts/{seating_chart_id}/seats/{seat_id}/assign', AssignSeatAction::class);
+        $router->post('/events/{event_id}/pos-sessions', OpenPosSessionAction::class);
+        $router->get('/events/{event_id}/pos-sessions', GetPosSessionsAction::class);
+        $router->post('/events/{event_id}/pos-sessions/{session_id}/close', ClosePosSessionAction::class);
+        $router->get('/events/{event_id}/pos-sessions/{session_id}/summary', GetPosSessionSummaryAction::class);
+        $router->post('/events/{event_id}/pos-sessions/{session_id}/transactions', CreatePosTransactionAction::class);
+        $router->post('/events/{event_id}/pos/stripe-terminal-token', CreateStripeTerminalConnectionTokenAction::class);
+        $router->post('/events/{event_id}/report-presets', CreateReportPresetAction::class);
+        $router->get('/events/{event_id}/report-presets', GetReportPresetsAction::class);
+        $router->delete('/events/{event_id}/report-presets/{preset_id}', DeleteReportPresetAction::class);
         $router->get('/events/{event_id}/share-suggestions', GetEventShareSuggestionsAction::class);
         $router->post('/events/{event_id}/share-suggestions', GenerateEventShareSuggestionsAction::class)->middleware('throttle:6,1,event-share-suggestions');
 
@@ -897,6 +1044,8 @@ $router->middleware(['auth:api,sanctum'])->group(
 
         // Stats
         $router->get('/events/{event_id}/stats', GetEventStatsAction::class);
+        $router->get('/events/{event_id}/stats/engagement', GetAttendeeEngagementAction::class);
+        $router->get('/events/{event_id}/stats/checkout-funnel', GetCheckoutFunnelAction::class);
         $router->get('/events/{event_id}/counts', GetEventCountsAction::class);
 
         // Email Templates - Event level
@@ -916,22 +1065,34 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->post('/events/{event_id}/attendees/export', ExportAttendeesAction::class);
         $router->post('/events/{event_id}/attendees/{attendee_public_id}/resend-ticket', ResendAttendeeTicketAction::class);
         $router->post('/events/{event_id}/attendees/{attendee_public_id}/check_in', CheckInAttendeeAction::class);
+        $router->get('/events/{event_id}/attendees/{attendee_id}/wallet-pass', GetAttendeeWalletPassAction::class);
+        $router->post('/events/{event_id}/attendees/print-qr-codes', PrintAttendeeQrCodesAction::class);
+        $router->post('/events/{event_id}/attendees/bulk-update', BulkUpdateAttendeesAction::class);
+        $router->post('/events/{event_id}/attendees/bulk-import', BulkImportAttendeesAction::class);
+        $router->get('/events/{event_id}/attendees/{attendee_id}/journey', GetAttendeeJourneyAction::class);
 
         $router->get('/events/{event_id}/resale-listings', GetTicketResaleListingsAction::class);
         $router->post('/events/{event_id}/resale-listings/{listing_id}/close', CloseTicketResaleListingAction::class);
         $router->post('/events/{event_id}/resale-listings/{listing_id}/retry-refund', RetryTicketResaleRefundAction::class);
 
         // Orders
+        $router->post('/events/{event_id}/orders', CreateManualOrderAction::class);
         $router->get('/events/{event_id}/orders', GetOrdersAction::class);
+        $router->get('/events/{event_id}/orders/provisional', GetProvisionalOrdersAction::class);
         $router->get('/events/{event_id}/orders/{order_id}', GetOrderAction::class);
         $router->put('/events/{event_id}/orders/{order_id}', EditOrderAction::class);
         $router->get('/events/{event_id}/orders/{order_id}/history', GetOrderHistoryAction::class);
+        $router->post('/events/{event_id}/orders/{order_id}/message', MessageOrderAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/refund', RefundOrderAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/resend_confirmation', ResendOrderConfirmationAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/cancel', CancelOrderAction::class);
         $router->post('/events/{event_id}/orders/{order_id}/mark-as-paid', MarkOrderAsPaidAction::class);
+        $router->post('/events/{event_id}/orders/{order_id}/approve', ApproveOrderAction::class);
+        $router->post('/events/{event_id}/orders/{order_id}/reject', RejectOrderAction::class);
+        $router->post('/events/{event_id}/orders/{order_id}/provisional/confirm', ConfirmProvisionalOrderAction::class);
         $router->post('/events/{event_id}/orders/export', ExportOrdersAction::class);
         $router->get('/events/{event_id}/orders/{order_id}/invoice', DownloadOrderInvoiceAction::class);
+        $router->get('/events/{event_id}/invoices', GetEventInvoicesAction::class);
 
         // Questions
         $router->post('/events/{event_id}/questions', CreateQuestionAction::class);
@@ -954,6 +1115,20 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->get('/events/{event_id}/promo-codes', GetPromoCodesAction::class);
         $router->get('/events/{event_id}/promo-codes/{promo_code_id}', GetPromoCodeAction::class);
         $router->delete('/events/{event_id}/promo-codes/{promo_code_id}', DeletePromoCodeAction::class);
+        $router->post('/events/{event_id}/promo-codes/export', ExportPromoCodesAction::class);
+
+        $router->post('/vouchers', CreateSiteWideVoucherAction::class);
+        $router->get('/vouchers', GetSiteWideVouchersAction::class);
+        $router->delete('/vouchers/{voucher_id}', DeleteSiteWideVoucherAction::class);
+        $router->post('/events/{event_id}/bundles', CreateProductBundleAction::class);
+        $router->get('/events/{event_id}/bundles', GetProductBundlesAction::class);
+        $router->put('/events/{event_id}/bundles/{bundle_id}', UpdateProductBundleAction::class);
+        $router->delete('/events/{event_id}/bundles/{bundle_id}', DeleteProductBundleAction::class);
+        $router->post('/document-templates', CreateDocumentTemplateAction::class);
+        $router->get('/document-templates', GetDocumentTemplatesAction::class);
+        $router->get('/document-templates/{template_id}', GetDocumentTemplateAction::class);
+        $router->put('/document-templates/{template_id}', UpdateDocumentTemplateAction::class);
+        $router->delete('/document-templates/{template_id}', DeleteDocumentTemplateAction::class);
 
         // Affiliates
         $router->post('/events/{event_id}/affiliates', CreateAffiliateAction::class);
@@ -1031,6 +1206,7 @@ $router->middleware(['auth:api,sanctum'])->group(
 
         // Reports
         $router->get('/events/{event_id}/reports/{report_type}', GetReportAction::class);
+        $router->get('/events/{event_id}/reports/{report_type}/export', ExportEventReportAction::class);
 
         // Waitlist
         $router->get('/events/{event_id}/waitlist', GetWaitlistEntriesAction::class);
@@ -1056,6 +1232,17 @@ $router->middleware(['auth:api,sanctum'])->group(
         $router->get('/events/{event_id}/occurrences/{occurrence_id}/product-availability', GetOccurrenceProductAvailabilityAction::class);
         $router->put('/events/{event_id}/occurrences/{occurrence_id}/product-visibility', UpdateProductVisibilityAction::class);
 
+        $router->post('/gift-cards', CreateGiftCardAction::class);
+        $router->get('/gift-cards', GetGiftCardsAction::class);
+        $router->get('/gift-cards/{gift_card_id}', GetGiftCardAction::class);
+        $router->put('/gift-cards/{gift_card_id}', UpdateGiftCardAction::class);
+        $router->post('/organizers/{organizer_id}/membership-plans', CreateMembershipPlanAction::class);
+        $router->get('/organizers/{organizer_id}/membership-plans', GetMembershipPlansAction::class);
+        $router->put('/organizers/{organizer_id}/membership-plans/{plan_id}', UpdateMembershipPlanAction::class);
+        $router->post('/organizers/{organizer_id}/membership-plans/{plan_id}/memberships', CreateMembershipAction::class);
+        $router->get('/organizers/{organizer_id}/membership-plans/{plan_id}/memberships', GetMembershipsAction::class);
+        $router->put('/organizers/{organizer_id}/membership-plans/{plan_id}/memberships/{membership_id}', UpdateMembershipAction::class);
+
         // Images
         $router->post('/images', CreateImageAction::class);
         $router->delete('/images/{image_id}', DeleteImageAction::class);
@@ -1069,6 +1256,8 @@ $router->prefix('/admin')->middleware(['auth:api'])->group(
         $router->get('/attribution/stats', GetUtmAttributionStatsAction::class);
         $router->get('/accounts', GetAllAdminAccountsAction::class);
         $router->get('/accounts/{account_id}', GetAdminAccountAction::class);
+        $router->put('/accounts/{account_id}/vat-settings', UpdateAdminAccountVatSettingAction::class);
+        $router->put('/accounts/{account_id}/configuration', AssignConfigurationAction::class);
         $router->put('/organizers/{organizerId}/vat-settings', UpdateOrganizerVatSettingAction::class);
         $router->patch('/organizers/{organizerId}/configuration', UpdateOrganizerConfigurationAction::class);
         $router->put('/organizers/{organizerId}/configuration', AssignOrganizerConfigurationAction::class);
@@ -1078,6 +1267,7 @@ $router->prefix('/admin')->middleware(['auth:api'])->group(
         $router->delete('/configurations/{configuration_id}', DeleteConfigurationAction::class);
         $router->get('/users', GetAllUsersAction::class);
         $router->get('/events', GetAllAdminEventsAction::class);
+        $router->get('/events/upcoming', GetUpcomingEventsAction::class);
         $router->get('/orders', GetAllOrdersAction::class);
         $router->post('/impersonate/{user_id}', StartImpersonationAction::class);
         $router->post('/stop-impersonation', StopImpersonationAction::class);
@@ -1173,7 +1363,12 @@ $router->prefix('/public')->group(
             ->middleware(['cache.headers:public;max_age=300', 'throttle:60,1,public-compliance']);
 
         // Events
+        $router->get('/events', GetEventsPublicAction::class);
+        $router->get('/events/discover', GetEventsByTagPublicAction::class);
         $router->get('/events/{event_id}', GetEventPublicAction::class);
+        $router->post('/events/{event_id}/verify-password', VerifyEventPasswordAction::class);
+        $router->post('/events/{event_id}/verify-access', ValidatePrivateEventAccessAction::class);
+        $router->get('/events/{event_id}/event.ics', GetEventIcsAction::class);
         $router->get('/events/{event_id}/occurrences', GetEventOccurrencesPublicAction::class)
             ->middleware('throttle:60,1,public-occurrences');
         $router->get('/events/{event_id}/lineup', GetEventLineupPublicAction::class);
@@ -1189,6 +1384,11 @@ $router->prefix('/public')->group(
         $router->get('/organizers/{organizer_id}', GetPublicOrganizerAction::class);
         $router->get('/organizers/{organizer_id}/events', GetOrganizerEventsPublicAction::class)
             ->middleware('cache.guest:10,page,per_page,sort_by,sort_direction,query,filter_fields,eventsStatus');
+        $router->get('/organizers/{organizer_id}/events.ics', GetOrganizerEventsIcsAction::class);
+        $router->post('/organizers/{organizer_id}/subscribe', SubscribeToOrganizerPublicAction::class)
+            ->middleware('throttle:10,1,public-organizer-subscribe');
+        $router->post('/unsubscribe/{token}', UnsubscribeAction::class)
+            ->middleware('throttle:10,1,public-unsubscribe');
         $router->post('/organizers/{organizer_id}/contact', SendOrganizerContactMessagePublicAction::class)
             ->middleware('throttle:5,1,organizer-contact');
 
@@ -1198,10 +1398,13 @@ $router->prefix('/public')->group(
 
         // Products
         $router->get('/events/{event_id}/products', GetEventPublicAction::class);
+        $router->get('/events/{event_id}/products/upsells', GetUpsellProductsPublicAction::class);
+        $router->get('/events/{event_id}/products/{product_id}/connection-details', GetEventConnectionDetailsPublicAction::class);
 
         // Orders
         $router->post('/events/{event_id}/order', CreateOrderActionPublic::class)
             ->middleware('throttle:public-order-create');
+        $router->get('/events/{event_id}/order/check-duplicate', CheckDuplicateOrderPublicAction::class);
         $router->middleware('order.event')->group(function (Router $router): void {
             $router->put('/events/{event_id}/order/{order_short_id}', CompleteOrderActionPublic::class);
             $router->get('/events/{event_id}/order/{order_short_id}', GetOrderActionPublic::class);
@@ -1216,6 +1419,10 @@ $router->prefix('/public')->group(
 
         // Attendees
         $router->get('/events/{event_id}/attendees/{attendee_short_id}', GetAttendeeActionPublic::class);
+        $router->get('/events/{event_id}/attendees/{attendee_short_id}/certificate', DownloadCertificateAction::class);
+        $router->get('/events/{event_id}/attendees/{attendee_short_id}/wallet-pass', GetAttendeeWalletPassPublicAction::class);
+
+        $router->get('/events/{event_id}/bundles', GetProductBundlesPublicAction::class);
 
         // Waitlist
         $router->post('/events/{event_id}/waitlist', CreateWaitlistEntryActionPublic::class)
@@ -1320,6 +1527,7 @@ $router->prefix('/public')->group(
         // Self-service order and attendee edits
         $router->prefix('/events/{event_id}/order/{order_short_id}')->group(function (Router $router): void {
             $router->patch('/', EditOrderPublicAction::class)->middleware('throttle:self-service-edit');
+            $router->post('/cancel', CancelOrderPublicAction::class)->middleware('throttle:self-service-edit');
             $router->post('/verification', RequestOrderVerificationPublicAction::class)->middleware(['throttle:self-service-verify-request', 'throttle:60,60,self-service-verify-ip']);
             $router->post('/verification/confirm', ConfirmOrderVerificationPublicAction::class)->middleware(['throttle:self-service-verify-confirm', 'throttle:180,60,self-service-verify-confirm-ip']);
             $router->post('/resend-confirmation', ResendOrderConfirmationPublicAction::class)->middleware('throttle:self-service-email');
@@ -1345,12 +1553,24 @@ $router->prefix('/public')->group(
         $router->post('/ticket-transfers/{token}/accept', AcceptTicketTransferPublicAction::class)->middleware('throttle:20,1,ticket-transfer-claim-write');
         $router->post('/ticket-transfers/{token}/decline', DeclineTicketTransferPublicAction::class)->middleware('throttle:20,1,ticket-transfer-claim-write');
 
+        $router->get('/events/{event_id}/seating-charts/{seating_chart_id}/availability', HiEvents\Http\Actions\SeatingCharts\GetSeatAvailabilityPublicAction::class);
+        $router->post('/events/{event_id}/seating-charts/{seating_chart_id}/seats/{seat_id}/hold', HoldSeatPublicAction::class);
+        $router->delete('/events/{event_id}/seating-charts/{seating_chart_id}/seats/{seat_id}/hold', ReleaseSeatHoldPublicAction::class);
+        $router->post('/gift-cards/redeem', RedeemGiftCardPublicAction::class);
+        $router->post('/gift-cards/check-balance', CheckGiftCardBalancePublicAction::class);
+        $router->post('/memberships/validate', ValidateMembershipPublicAction::class);
+        $router->get('/events/{event_id}/checkout-config', GetCheckoutConfigPublicAction::class);
+        $router->get('/federation/actors/organizers/{organizer_id}', GetFederatedOrganizerAction::class);
+        $router->get('/federation/actors/organizers/{organizer_id}/outbox', GetFederatedOrganizerOutboxAction::class);
+
         // Sitemap
         $router->get('/sitemap.xml', GetSitemapIndexAction::class);
         $router->get('/sitemap-events-{page}.xml', GetSitemapEventsAction::class)->where('page', '[0-9]+');
         $router->get('/sitemap-organizers-{page}.xml', GetSitemapOrganizersAction::class)->where('page', '[0-9]+');
     }
 );
+
+$router->get('/.well-known/webfinger', WebFingerAction::class);
 
 if (app()->environment('local', 'development')) {
     include_once __DIR__.'/mail.php';

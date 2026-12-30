@@ -28,6 +28,47 @@ msgstr "- Nhấp để gỡ bỏ"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'Chưa có gì để hiển thị'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "Liên kết đến Chính sách quyền riêng tư của bạn. Liên kết này sẽ hiển thị ở chân trang sự kiện và thanh toán"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "Liên kết đến Điều khoản dịch vụ của bạn. Liên kết này sẽ hiển thị ở chân trang sự kiện và thanh toán"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "Bảo lưu mọi quyền."
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "Pháp lý"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "Thông báo pháp lý"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "URL Chính sách quyền riêng tư"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "Đặt URL tùy chỉnh cho Điều khoản dịch vụ và Chính sách quyền riêng tư cho các sự kiện của bạn"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "Đã cập nhật cài đặt pháp lý thành công"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "URL Điều khoản dịch vụ"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "Dịch vụ Hi.Events App được cung cấp bởi"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "\"{eventTitle}\" vẫn đang được kiểm tra trước khi có thể công bố. Thông báo sẽ được gửi ngay khi kiểm tra xong."

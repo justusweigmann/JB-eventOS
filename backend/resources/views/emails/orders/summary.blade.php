@@ -9,9 +9,6 @@
 @php /** @see \HiEvents\Mail\Order\OrderSummary */ @endphp
 
 @php /** @var \HiEvents\DomainObjects\OrganizerDomainObject $organizer */ @endphp
-@php /** @var ?string $mailOrganizerLogoUrl */ @endphp
-@php /** @var ?string $mailOrganizerName */ @endphp
-@php /** @var ?string $mailOrganizerWebsite */ @endphp
 
 @php
     $displayStart = $occurrence?->getStartDate() ?? $event->getStartDate();

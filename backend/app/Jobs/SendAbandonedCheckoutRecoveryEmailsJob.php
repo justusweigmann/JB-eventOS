@@ -2,7 +2,6 @@
 
 namespace HiEvents\Jobs;
 
-use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\Status\OrderStatus;
@@ -26,8 +25,7 @@ class SendAbandonedCheckoutRecoveryEmailsJob implements ShouldQueue
     public function handle(
         OrderRepositoryInterface $orderRepository,
         EventRepositoryInterface $eventRepository,
-    ): void
-    {
+    ): void {
         // Find abandoned orders with recovery-enabled event settings that haven't
         // received the max number of recovery emails
         $abandonedOrders = DB::table('orders')
@@ -68,13 +66,12 @@ class SendAbandonedCheckoutRecoveryEmailsJob implements ShouldQueue
     }
 
     private function sendRecoveryEmail(
-        int                      $orderId,
-        int                      $eventId,
-        string                   $email,
+        int $orderId,
+        int $eventId,
+        string $email,
         OrderRepositoryInterface $orderRepository,
         EventRepositoryInterface $eventRepository,
-    ): void
-    {
+    ): void {
         $order = $orderRepository->findById($orderId);
 
         $event = $eventRepository

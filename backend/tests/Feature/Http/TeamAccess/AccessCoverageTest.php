@@ -11,6 +11,8 @@ use HiEvents\Http\Actions\Accounts\DeletionRequest\GetAccountDeletionStatusActio
 use HiEvents\Http\Actions\Accounts\DeletionRequest\RequestAccountDeletionAction;
 use HiEvents\Http\Actions\Accounts\GetAccountAction;
 use HiEvents\Http\Actions\Accounts\UpdateAccountAction;
+use HiEvents\Http\Actions\Accounts\Vat\GetAccountVatSettingAction;
+use HiEvents\Http\Actions\Accounts\Vat\UpsertAccountVatSettingAction;
 use HiEvents\Http\Actions\Affiliates\ExportAffiliatesAction;
 use HiEvents\Http\Actions\Announcements\DismissAnnouncementAction;
 use HiEvents\Http\Actions\Announcements\GetActiveAnnouncementsAction;
@@ -21,12 +23,25 @@ use HiEvents\Http\Actions\ApiReference\GetApiReferenceAction;
 use HiEvents\Http\Actions\Attendees\ExportAttendeesAction;
 use HiEvents\Http\Actions\Auth\JoinInvitationAction;
 use HiEvents\Http\Actions\Auth\LogoutAction;
+use HiEvents\Http\Actions\Auth\MfaConfirmAction;
+use HiEvents\Http\Actions\Auth\MfaDisableAction;
+use HiEvents\Http\Actions\Auth\MfaRecoveryCodesAction;
+use HiEvents\Http\Actions\Auth\MfaSetupAction;
+use HiEvents\Http\Actions\Auth\MfaStatusAction;
 use HiEvents\Http\Actions\Auth\RefreshTokenAction;
 use HiEvents\Http\Actions\Auth\Sso\DeleteSsoIdentityAction;
 use HiEvents\Http\Actions\Auth\Sso\ExchangeAuthenticatedSsoCodeAction;
 use HiEvents\Http\Actions\Auth\Sso\GetSsoIdentitiesAction;
 use HiEvents\Http\Actions\Auth\Sso\StartSsoLinkAction;
 use HiEvents\Http\Actions\Auth\Sso\StartSsoReauthAction;
+use HiEvents\Http\Actions\Auth\WebAuthnRegisterAction;
+use HiEvents\Http\Actions\Auth\WebAuthnRegisterOptionsAction;
+use HiEvents\Http\Actions\Auth\WebAuthnRemoveAction;
+use HiEvents\Http\Actions\DocumentTemplates\CreateDocumentTemplateAction;
+use HiEvents\Http\Actions\DocumentTemplates\DeleteDocumentTemplateAction;
+use HiEvents\Http\Actions\DocumentTemplates\GetDocumentTemplateAction;
+use HiEvents\Http\Actions\DocumentTemplates\GetDocumentTemplatesAction;
+use HiEvents\Http\Actions\DocumentTemplates\UpdateDocumentTemplateAction;
 use HiEvents\Http\Actions\EmailTemplates\GetAvailableTokensAction;
 use HiEvents\Http\Actions\EmailTemplates\GetDefaultEmailTemplateAction;
 use HiEvents\Http\Actions\EmailTemplates\PreviewEventEmailTemplateAction;
@@ -82,6 +97,9 @@ use HiEvents\Http\Actions\Users\TwoFactor\RevokeTrustedDeviceAction;
 use HiEvents\Http\Actions\Users\TwoFactor\RevokeTrustedDevicesAction;
 use HiEvents\Http\Actions\Users\UpdateMeAction;
 use HiEvents\Http\Actions\Users\UpdateUserAction;
+use HiEvents\Http\Actions\Vouchers\CreateSiteWideVoucherAction;
+use HiEvents\Http\Actions\Vouchers\DeleteSiteWideVoucherAction;
+use HiEvents\Http\Actions\Vouchers\GetSiteWideVouchersAction;
 use HiEvents\Http\Actions\Webhooks\CreateWebhookAction;
 use HiEvents\Http\Actions\Webhooks\DeleteWebhookAction;
 use HiEvents\Http\Actions\Webhooks\EditWebhookAction;
@@ -134,6 +152,24 @@ class AccessCoverageTest extends TestCase
         GetOAuthConnectionsAction::class,
         DeleteOAuthConnectionAction::class,
         GetApiReferenceAction::class,
+        GetAccountVatSettingAction::class,
+        UpsertAccountVatSettingAction::class,
+        MfaSetupAction::class,
+        MfaConfirmAction::class,
+        MfaDisableAction::class,
+        MfaRecoveryCodesAction::class,
+        MfaStatusAction::class,
+        WebAuthnRegisterOptionsAction::class,
+        WebAuthnRegisterAction::class,
+        WebAuthnRemoveAction::class,
+        CreateSiteWideVoucherAction::class,
+        GetSiteWideVouchersAction::class,
+        DeleteSiteWideVoucherAction::class,
+        CreateDocumentTemplateAction::class,
+        GetDocumentTemplatesAction::class,
+        GetDocumentTemplateAction::class,
+        UpdateDocumentTemplateAction::class,
+        DeleteDocumentTemplateAction::class,
     ];
 
     private const SCOPE_FILTERED_OR_CHECKED_INLINE = [

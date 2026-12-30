@@ -28,6 +28,47 @@ msgstr "- Kliknij, aby cofnąć publikację"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'Na razie nic tu nie ma'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "Link do Twojej Polityki prywatności. Będzie wyświetlany w stopkach wydarzenia i płatności"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "Link do Twoich Warunków korzystania z usługi. Będzie wyświetlany w stopkach wydarzenia i płatności"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "Wszelkie prawa zastrzeżone."
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "Prawne"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "Informacje prawne"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "URL Polityki prywatności"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "Ustaw niestandardowe adresy URL Warunków korzystania z usługi i Polityki prywatności dla swoich wydarzeń"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "Ustawienia prawne zostały pomyślnie zaktualizowane"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "URL Warunków korzystania z usługi"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "Usługa Hi.Events App jest świadczona przez"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "Wydarzenie „{eventTitle}” jest jeszcze sprawdzane, zanim będzie można je ogłosić. Ogłoszenie zostanie wysłane, gdy wydarzenie przejdzie weryfikację."

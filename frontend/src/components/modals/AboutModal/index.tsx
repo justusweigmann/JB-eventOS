@@ -2,7 +2,6 @@ import {Modal} from "../../common/Modal";
 import {t} from "@lingui/macro";
 import {GenericModalProps} from "../../../types.ts";
 import classes from "./AboutModal.module.scss";
-import {t} from "@lingui/macro";
 
 declare const __APP_VERSION__: string;
 

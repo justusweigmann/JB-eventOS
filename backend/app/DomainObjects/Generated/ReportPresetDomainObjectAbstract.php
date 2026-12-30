@@ -34,53 +34,169 @@ abstract class ReportPresetDomainObjectAbstract extends \HiEvents\DomainObjects\
     protected array|string|null $columns = null;
     protected ?string $sort_by = null;
     protected string $sort_direction = 'asc';
-    protected string $created_at;
+    protected ?string $created_at = null;
     protected ?string $updated_at = null;
     protected ?string $deleted_at = null;
 
     public function toArray(): array
     {
         return [
-            'id' => $this->id ?? null,
-            'account_id' => $this->account_id ?? null,
-            'event_id' => $this->event_id ?? null,
-            'created_by_user_id' => $this->created_by_user_id ?? null,
-            'name' => $this->name ?? null,
-            'report_type' => $this->report_type ?? null,
-            'filters' => $this->filters ?? null,
-            'columns' => $this->columns ?? null,
-            'sort_by' => $this->sort_by ?? null,
-            'sort_direction' => $this->sort_direction ?? null,
-            'created_at' => $this->created_at ?? null,
-            'updated_at' => $this->updated_at ?? null,
-            'deleted_at' => $this->deleted_at ?? null,
-        ];
+                    'id' => $this->id ?? null,
+                    'account_id' => $this->account_id ?? null,
+                    'event_id' => $this->event_id ?? null,
+                    'created_by_user_id' => $this->created_by_user_id ?? null,
+                    'name' => $this->name ?? null,
+                    'report_type' => $this->report_type ?? null,
+                    'filters' => $this->filters ?? null,
+                    'columns' => $this->columns ?? null,
+                    'sort_by' => $this->sort_by ?? null,
+                    'sort_direction' => $this->sort_direction ?? null,
+                    'created_at' => $this->created_at ?? null,
+                    'updated_at' => $this->updated_at ?? null,
+                    'deleted_at' => $this->deleted_at ?? null,
+                ];
     }
 
-    public function getId(): int { return $this->id; }
-    public function setId(int $id): void { $this->id = $id; }
-    public function getAccountId(): int { return $this->account_id; }
-    public function setAccountId(int $account_id): void { $this->account_id = $account_id; }
-    public function getEventId(): ?int { return $this->event_id; }
-    public function setEventId(?int $event_id): void { $this->event_id = $event_id; }
-    public function getCreatedByUserId(): int { return $this->created_by_user_id; }
-    public function setCreatedByUserId(int $created_by_user_id): void { $this->created_by_user_id = $created_by_user_id; }
-    public function getName(): string { return $this->name; }
-    public function setName(string $name): void { $this->name = $name; }
-    public function getReportType(): string { return $this->report_type; }
-    public function setReportType(string $report_type): void { $this->report_type = $report_type; }
-    public function getFilters(): array|string|null { return $this->filters; }
-    public function setFilters(array|string|null $filters): void { $this->filters = $filters; }
-    public function getColumns(): array|string|null { return $this->columns; }
-    public function setColumns(array|string|null $columns): void { $this->columns = $columns; }
-    public function getSortBy(): ?string { return $this->sort_by; }
-    public function setSortBy(?string $sort_by): void { $this->sort_by = $sort_by; }
-    public function getSortDirection(): string { return $this->sort_direction; }
-    public function setSortDirection(string $sort_direction): void { $this->sort_direction = $sort_direction; }
-    public function getCreatedAt(): string { return $this->created_at; }
-    public function setCreatedAt(string $created_at): void { $this->created_at = $created_at; }
-    public function getUpdatedAt(): ?string { return $this->updated_at; }
-    public function setUpdatedAt(?string $updated_at): void { $this->updated_at = $updated_at; }
-    public function getDeletedAt(): ?string { return $this->deleted_at; }
-    public function setDeletedAt(?string $deleted_at): void { $this->deleted_at = $deleted_at; }
+    public function setId(int $id): self
+    {
+        $this->id = $id;
+        return $this;
+    }
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public function setAccountId(int $account_id): self
+    {
+        $this->account_id = $account_id;
+        return $this;
+    }
+
+    public function getAccountId(): int
+    {
+        return $this->account_id;
+    }
+
+    public function setEventId(?int $event_id): self
+    {
+        $this->event_id = $event_id;
+        return $this;
+    }
+
+    public function getEventId(): ?int
+    {
+        return $this->event_id;
+    }
+
+    public function setCreatedByUserId(int $created_by_user_id): self
+    {
+        $this->created_by_user_id = $created_by_user_id;
+        return $this;
+    }
+
+    public function getCreatedByUserId(): int
+    {
+        return $this->created_by_user_id;
+    }
+
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+        return $this;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    public function setReportType(string $report_type): self
+    {
+        $this->report_type = $report_type;
+        return $this;
+    }
+
+    public function getReportType(): string
+    {
+        return $this->report_type;
+    }
+
+    public function setFilters(array|string|null $filters): self
+    {
+        $this->filters = $filters;
+        return $this;
+    }
+
+    public function getFilters(): array|string|null
+    {
+        return $this->filters;
+    }
+
+    public function setColumns(array|string|null $columns): self
+    {
+        $this->columns = $columns;
+        return $this;
+    }
+
+    public function getColumns(): array|string|null
+    {
+        return $this->columns;
+    }
+
+    public function setSortBy(?string $sort_by): self
+    {
+        $this->sort_by = $sort_by;
+        return $this;
+    }
+
+    public function getSortBy(): ?string
+    {
+        return $this->sort_by;
+    }
+
+    public function setSortDirection(string $sort_direction): self
+    {
+        $this->sort_direction = $sort_direction;
+        return $this;
+    }
+
+    public function getSortDirection(): string
+    {
+        return $this->sort_direction;
+    }
+
+    public function setCreatedAt(?string $created_at): self
+    {
+        $this->created_at = $created_at;
+        return $this;
+    }
+
+    public function getCreatedAt(): ?string
+    {
+        return $this->created_at;
+    }
+
+    public function setUpdatedAt(?string $updated_at): self
+    {
+        $this->updated_at = $updated_at;
+        return $this;
+    }
+
+    public function getUpdatedAt(): ?string
+    {
+        return $this->updated_at;
+    }
+
+    public function setDeletedAt(?string $deleted_at): self
+    {
+        $this->deleted_at = $deleted_at;
+        return $this;
+    }
+
+    public function getDeletedAt(): ?string
+    {
+        return $this->deleted_at;
+    }
 }

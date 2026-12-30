@@ -1,11 +1,9 @@
 @php /** @var \HiEvents\DomainObjects\OrderDomainObject $order */ @endphp
 @php /** @var \HiEvents\DomainObjects\EventDomainObject $event */ @endphp
 @php /** @var \HiEvents\DomainObjects\OrganizerDomainObject $organizer */ @endphp
-@php /** @var ?string $mailOrganizerLogoUrl */ @endphp
-@php /** @var ?string $mailOrganizerName */ @endphp
-@php /** @var ?string $mailOrganizerWebsite */ @endphp
 @php /** @var \HiEvents\DomainObjects\EventSettingDomainObject $eventSettings */ @endphp
-@php /** @var string $paymentExpiryDate */ @endphp
+@php /** @var string $paymentDueDate */ @endphp
+@php /** @var string $paymentUrl */ @endphp
 @php /** @var int $hoursUntilExpiry */ @endphp
 
 <x-mail::message>
@@ -17,7 +15,7 @@
     </p>
 
     <p>
-    {{ __('To complete your purchase, please proceed with the payment before') }} <strong>{{ $paymentExpiryDate }}</strong>. {{ __('After this time, your order will expire and the reserved tickets will be released.') }}
+    {{ __('To complete your purchase, please proceed with the payment before') }} <strong>{{ $paymentDueDate }}</strong>. {{ __('After this time, your order will expire and the reserved tickets will be released.') }}
     </p>
 @else
     <p>
@@ -25,7 +23,7 @@
     </p>
 
     <p>
-    {{ __('Your payment is due within the next 24 hours. To secure your tickets, please complete the payment before') }} <strong>{{ $paymentExpiryDate }}</strong>.
+    {{ __('Your payment is due within the next 24 hours. To secure your tickets, please complete the payment before') }} <strong>{{ $paymentDueDate }}</strong>.
     </p>
 
     <p>
@@ -33,7 +31,7 @@
     </p>
 @endif
 
-<x-mail::button :url="$order->getCheckoutUrl()">
+<x-mail::button :url="$paymentUrl">
 {{ __('Complete Payment Now') }}
 </x-mail::button>
 

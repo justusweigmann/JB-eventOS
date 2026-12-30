@@ -7,6 +7,5 @@ class CancelOrderResultDTO
     public function __construct(
         public readonly bool $success,
         public readonly bool $refunded,
-    ) {
-    }
+    ) {}
 }

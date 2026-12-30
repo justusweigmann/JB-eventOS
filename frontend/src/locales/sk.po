@@ -28,6 +28,47 @@ msgstr "- Kliknite pre zrušenie zverejnenia"
 msgid "'There\\'s nothing to show yet'"
 msgstr "'Zatiaľ nie je čo zobraziť'"
 
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:64
+msgid "A link to your Privacy Policy. This will be shown in event and checkout footers"
+msgstr "Odkaz na vaše zásady ochrany osobných údajov. Zobrazí sa v pätkách podujatia a pokladne"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:58
+msgid "A link to your Terms of Service. This will be shown in event and checkout footers"
+msgstr "Odkaz na vaše podmienky služby. Zobrazí sa v pätkách podujatia a pokladne"
+
+#: src/components/layouts/HomepageFrame/index.tsx:84
+#: src/components/layouts/HomepageFrame/index.tsx:90
+msgid "All rights reserved."
+msgstr "Všetky práva vyhradené."
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:51
+msgid "Legal"
+msgstr "Právne"
+
+#: src/components/layouts/HomepageFrame/index.tsx:66
+msgid "Legal Notice"
+msgstr "Právne informácie"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:65
+msgid "Privacy Policy URL"
+msgstr "Adresa URL zásad ochrany osobných údajov"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:52
+msgid "Set custom Terms of Service and Privacy Policy URLs for your events"
+msgstr "Nastavte vlastné adresy URL podmienok služby a zásad ochrany osobných údajov pre svoje podujatia"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:40
+msgid "Successfully Updated Legal Settings"
+msgstr "Právne nastavenia boli úspešne aktualizované"
+
+#: src/components/routes/organizer/Settings/Sections/LegalSettings/index.tsx:59
+msgid "Terms of Service URL"
+msgstr "Adresa URL podmienok služby"
+
+#: src/components/layouts/HomepageFrame/index.tsx:87
+msgid "The Hi.Events App service is provided by"
+msgstr "Službu Hi.Events App poskytuje"
+
 #: src/ee/crm/components/routes/AudienceAutomations/failureReason.ts:40
 msgid "\"{eventTitle}\" is still being checked before it can be announced. The announcement goes out once the check passes."
 msgstr "„{eventTitle}“ sa pred oznámením ešte kontroluje. Oznámenie odíde, hneď ako kontrolou prejde."

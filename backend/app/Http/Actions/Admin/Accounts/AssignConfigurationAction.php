@@ -14,8 +14,7 @@ class AssignConfigurationAction extends BaseAction
 {
     public function __construct(
         private readonly AssignConfigurationHandler $handler,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Request $request, int $accountId): JsonResponse
     {

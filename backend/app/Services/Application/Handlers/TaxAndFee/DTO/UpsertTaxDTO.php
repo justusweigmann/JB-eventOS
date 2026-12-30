@@ -3,6 +3,7 @@
 namespace HiEvents\Services\Application\Handlers\TaxAndFee\DTO;
 
 use HiEvents\DataTransferObjects\BaseDTO;
+use HiEvents\DomainObjects\Enums\TaxAndFeeApplicationType;
 use HiEvents\DomainObjects\Enums\TaxCalculationType;
 use HiEvents\DomainObjects\Enums\TaxType;
 
@@ -18,5 +19,8 @@ class UpsertTaxDTO extends BaseDTO
         public readonly int $account_id,
         public readonly ?string $description = null,
         public readonly ?int $id = null,
+        public readonly bool $is_online_only = false,
+        public readonly TaxAndFeeApplicationType $application_type = TaxAndFeeApplicationType::PER_PRODUCT,
+        public readonly bool $is_tax_inclusive = false,
     ) {}
 }

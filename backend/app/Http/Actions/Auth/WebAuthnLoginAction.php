@@ -14,10 +14,8 @@ class WebAuthnLoginAction extends BaseAuthAction
 {
     public function __construct(
         private readonly WebAuthnService $webAuthnService,
-        private readonly LoginService    $loginService,
-    )
-    {
-    }
+        private readonly LoginService $loginService,
+    ) {}
 
     public function __invoke(Request $request): JsonResponse
     {
@@ -40,7 +38,7 @@ class WebAuthnLoginAction extends BaseAuthAction
 
             $loginResponse = $this->loginService->authenticateOAuthUser(
                 $user,
-                $request->input('account_id') ? (int)$request->input('account_id') : null,
+                $request->input('account_id') ? (int) $request->input('account_id') : null,
             );
 
             return $this->respondWithToken($loginResponse->token, $loginResponse->accounts);

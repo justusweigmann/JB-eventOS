@@ -17,6 +17,7 @@ class EventSeriesDomainObject extends EventSeriesDomainObjectAbstract
     public function setOccurrences(?Collection $occurrences): self
     {
         $this->occurrences = $occurrences;
+
         return $this;
     }
 }

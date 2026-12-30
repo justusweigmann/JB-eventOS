@@ -11,6 +11,7 @@ use Tests\TestCase;
 class GetAccountVatSettingHandlerTest extends TestCase
 {
     private AccountVatSettingRepositoryInterface $repository;
+
     private GetAccountVatSettingHandler $handler;
 
     protected function setUp(): void
@@ -20,7 +21,7 @@ class GetAccountVatSettingHandlerTest extends TestCase
         $this->handler = new GetAccountVatSettingHandler($this->repository);
     }
 
-    public function testHandleReturnsVatSetting(): void
+    public function test_handle_returns_vat_setting(): void
     {
         $accountId = 123;
         $vatSetting = Mockery::mock(AccountVatSettingDomainObject::class);
@@ -36,7 +37,7 @@ class GetAccountVatSettingHandlerTest extends TestCase
         $this->assertSame($vatSetting, $result);
     }
 
-    public function testHandleReturnsNullWhenNotFound(): void
+    public function test_handle_returns_null_when_not_found(): void
     {
         $accountId = 456;
 

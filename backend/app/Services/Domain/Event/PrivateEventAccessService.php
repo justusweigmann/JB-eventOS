@@ -6,7 +6,6 @@ namespace HiEvents\Services\Domain\Event;
 
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\Exceptions\UnauthorizedException;
-use Illuminate\Support\Facades\Hash;
 
 readonly class PrivateEventAccessService
 {
@@ -17,7 +16,7 @@ readonly class PrivateEventAccessService
      */
     public function validateAccess(EventSettingDomainObject $settings, ?string $accessCode): bool
     {
-        if (!$settings->getIsPrivateEvent()) {
+        if (! $settings->getIsPrivateEvent()) {
             return true;
         }
 
@@ -32,7 +31,7 @@ readonly class PrivateEventAccessService
         }
 
         // Constant-time comparison to prevent timing attacks
-        if (!hash_equals($storedCode, $accessCode)) {
+        if (! hash_equals($storedCode, $accessCode)) {
             throw new UnauthorizedException(__('Invalid access code'));
         }
 
@@ -44,13 +43,14 @@ readonly class PrivateEventAccessService
      */
     public function filterEventData(array $eventData, EventSettingDomainObject $settings, bool $hasAccess): array
     {
-        if (!$settings->getIsPrivateEvent()) {
+        if (! $settings->getIsPrivateEvent()) {
             return $eventData;
         }
 
-        if ($settings->getHideEventDetailsUntilAccess() && !$hasAccess) {
+        if ($settings->getHideEventDetailsUntilAccess() && ! $hasAccess) {
             // Strip sensitive fields - only show title, date, and basic info
             $allowedFields = ['id', 'title', 'start_date', 'end_date', 'status', 'currency', 'timezone', 'short_id'];
+
             return array_intersect_key($eventData, array_flip($allowedFields));
         }
 
@@ -62,6 +62,6 @@ readonly class PrivateEventAccessService
      */
     public function shouldHideLocation(EventSettingDomainObject $settings, bool $hasPurchased): bool
     {
-        return $settings->getHideLocationUntilPurchase() && !$hasPurchased;
+        return $settings->getHideLocationUntilPurchase() && ! $hasPurchased;
     }
 }

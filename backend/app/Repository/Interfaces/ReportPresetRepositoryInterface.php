@@ -7,6 +7,4 @@ use HiEvents\DomainObjects\ReportPresetDomainObject;
 /**
  * @extends RepositoryInterface<ReportPresetDomainObject>
  */
-interface ReportPresetRepositoryInterface extends RepositoryInterface
-{
-}
+interface ReportPresetRepositoryInterface extends RepositoryInterface {}

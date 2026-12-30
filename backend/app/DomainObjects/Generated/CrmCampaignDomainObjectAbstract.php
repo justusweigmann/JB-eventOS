@@ -16,31 +16,31 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
     final public const CREATED_BY_USER_ID = 'created_by_user_id';
     final public const NAME = 'name';
     final public const SUBJECT = 'subject';
+    final public const PREHEADER = 'preheader';
     final public const BODY = 'body';
     final public const STATUS = 'status';
     final public const STATUS_REASON = 'status_reason';
+    final public const REVIEW_NOTE = 'review_note';
     final public const SEGMENT_ID = 'segment_id';
     final public const PRESET_SEGMENT = 'preset_segment';
     final public const SEGMENT_DEFINITION = 'segment_definition';
-    final public const EVENT_ID = 'event_id';
-    final public const PROMO_CODE_ID = 'promo_code_id';
-    final public const ATTRIBUTION_WINDOW_DAYS = 'attribution_window_days';
-    final public const RECIPIENTS_COUNT = 'recipients_count';
-    final public const SCHEDULED_AT = 'scheduled_at';
-    final public const SENT_AT = 'sent_at';
-    final public const CREATED_AT = 'created_at';
-    final public const UPDATED_AT = 'updated_at';
-    final public const AUTOMATION_ID = 'automation_id';
-    final public const AUTOMATION_RUN_KEY = 'automation_run_key';
-    final public const LAUNCHED_AT = 'launched_at';
-    final public const APPROVED_AT = 'approved_at';
-    final public const EVENT_OCCURRENCE_ID = 'event_occurrence_id';
-    final public const REVIEW_NOTE = 'review_note';
     final public const AUDIENCE_IS_EXPLICIT = 'audience_is_explicit';
     final public const EXCLUDES_OCCURRENCE_HOLDERS = 'excludes_occurrence_holders';
     final public const SKIPS_BUYERS = 'skips_buyers';
-    final public const PREHEADER = 'preheader';
+    final public const EVENT_ID = 'event_id';
+    final public const EVENT_OCCURRENCE_ID = 'event_occurrence_id';
+    final public const PROMO_CODE_ID = 'promo_code_id';
     final public const EARLY_ACCESS_PRODUCT_IDS = 'early_access_product_ids';
+    final public const AUTOMATION_ID = 'automation_id';
+    final public const AUTOMATION_RUN_KEY = 'automation_run_key';
+    final public const ATTRIBUTION_WINDOW_DAYS = 'attribution_window_days';
+    final public const RECIPIENTS_COUNT = 'recipients_count';
+    final public const SCHEDULED_AT = 'scheduled_at';
+    final public const LAUNCHED_AT = 'launched_at';
+    final public const APPROVED_AT = 'approved_at';
+    final public const SENT_AT = 'sent_at';
+    final public const CREATED_AT = 'created_at';
+    final public const UPDATED_AT = 'updated_at';
     final public const CHANNEL = 'channel';
     final public const AI_REVIEW = 'ai_review';
     final public const EARLY_ACCESS_HIDDEN_PRODUCT_IDS = 'early_access_hidden_product_ids';
@@ -51,31 +51,31 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
     protected ?int $created_by_user_id = null;
     protected string $name;
     protected ?string $subject = null;
+    protected ?string $preheader = null;
     protected ?string $body = null;
     protected string $status = 'DRAFT';
     protected ?string $status_reason = null;
+    protected ?string $review_note = null;
     protected ?int $segment_id = null;
     protected ?string $preset_segment = null;
     protected array|string|null $segment_definition = null;
-    protected ?int $event_id = null;
-    protected ?int $promo_code_id = null;
-    protected int $attribution_window_days = 7;
-    protected int $recipients_count = 0;
-    protected ?string $scheduled_at = null;
-    protected ?string $sent_at = null;
-    protected ?string $created_at = null;
-    protected ?string $updated_at = null;
-    protected ?int $automation_id = null;
-    protected ?string $automation_run_key = null;
-    protected ?string $launched_at = null;
-    protected ?string $approved_at = null;
-    protected ?int $event_occurrence_id = null;
-    protected ?string $review_note = null;
     protected bool $audience_is_explicit = false;
     protected bool $excludes_occurrence_holders = false;
     protected bool $skips_buyers = false;
-    protected ?string $preheader = null;
+    protected ?int $event_id = null;
+    protected ?int $event_occurrence_id = null;
+    protected ?int $promo_code_id = null;
     protected array|string|null $early_access_product_ids = null;
+    protected ?int $automation_id = null;
+    protected ?string $automation_run_key = null;
+    protected int $attribution_window_days = 7;
+    protected int $recipients_count = 0;
+    protected ?string $scheduled_at = null;
+    protected ?string $launched_at = null;
+    protected ?string $approved_at = null;
+    protected ?string $sent_at = null;
+    protected ?string $created_at = null;
+    protected ?string $updated_at = null;
     protected string $channel = 'EMAIL';
     protected array|string|null $ai_review = null;
     protected array|string|null $early_access_hidden_product_ids = null;
@@ -89,31 +89,31 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
                     'created_by_user_id' => $this->created_by_user_id ?? null,
                     'name' => $this->name ?? null,
                     'subject' => $this->subject ?? null,
+                    'preheader' => $this->preheader ?? null,
                     'body' => $this->body ?? null,
                     'status' => $this->status ?? null,
                     'status_reason' => $this->status_reason ?? null,
+                    'review_note' => $this->review_note ?? null,
                     'segment_id' => $this->segment_id ?? null,
                     'preset_segment' => $this->preset_segment ?? null,
                     'segment_definition' => $this->segment_definition ?? null,
-                    'event_id' => $this->event_id ?? null,
-                    'promo_code_id' => $this->promo_code_id ?? null,
-                    'attribution_window_days' => $this->attribution_window_days ?? null,
-                    'recipients_count' => $this->recipients_count ?? null,
-                    'scheduled_at' => $this->scheduled_at ?? null,
-                    'sent_at' => $this->sent_at ?? null,
-                    'created_at' => $this->created_at ?? null,
-                    'updated_at' => $this->updated_at ?? null,
-                    'automation_id' => $this->automation_id ?? null,
-                    'automation_run_key' => $this->automation_run_key ?? null,
-                    'launched_at' => $this->launched_at ?? null,
-                    'approved_at' => $this->approved_at ?? null,
-                    'event_occurrence_id' => $this->event_occurrence_id ?? null,
-                    'review_note' => $this->review_note ?? null,
                     'audience_is_explicit' => $this->audience_is_explicit ?? null,
                     'excludes_occurrence_holders' => $this->excludes_occurrence_holders ?? null,
                     'skips_buyers' => $this->skips_buyers ?? null,
-                    'preheader' => $this->preheader ?? null,
+                    'event_id' => $this->event_id ?? null,
+                    'event_occurrence_id' => $this->event_occurrence_id ?? null,
+                    'promo_code_id' => $this->promo_code_id ?? null,
                     'early_access_product_ids' => $this->early_access_product_ids ?? null,
+                    'automation_id' => $this->automation_id ?? null,
+                    'automation_run_key' => $this->automation_run_key ?? null,
+                    'attribution_window_days' => $this->attribution_window_days ?? null,
+                    'recipients_count' => $this->recipients_count ?? null,
+                    'scheduled_at' => $this->scheduled_at ?? null,
+                    'launched_at' => $this->launched_at ?? null,
+                    'approved_at' => $this->approved_at ?? null,
+                    'sent_at' => $this->sent_at ?? null,
+                    'created_at' => $this->created_at ?? null,
+                    'updated_at' => $this->updated_at ?? null,
                     'channel' => $this->channel ?? null,
                     'ai_review' => $this->ai_review ?? null,
                     'early_access_hidden_product_ids' => $this->early_access_hidden_product_ids ?? null,
@@ -186,6 +186,17 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
         return $this->subject;
     }
 
+    public function setPreheader(?string $preheader): self
+    {
+        $this->preheader = $preheader;
+        return $this;
+    }
+
+    public function getPreheader(): ?string
+    {
+        return $this->preheader;
+    }
+
     public function setBody(?string $body): self
     {
         $this->body = $body;
@@ -217,6 +228,17 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
     public function getStatusReason(): ?string
     {
         return $this->status_reason;
+    }
+
+    public function setReviewNote(?string $review_note): self
+    {
+        $this->review_note = $review_note;
+        return $this;
+    }
+
+    public function getReviewNote(): ?string
+    {
+        return $this->review_note;
     }
 
     public function setSegmentId(?int $segment_id): self
@@ -252,6 +274,39 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
         return $this->segment_definition;
     }
 
+    public function setAudienceIsExplicit(bool $audience_is_explicit): self
+    {
+        $this->audience_is_explicit = $audience_is_explicit;
+        return $this;
+    }
+
+    public function getAudienceIsExplicit(): bool
+    {
+        return $this->audience_is_explicit;
+    }
+
+    public function setExcludesOccurrenceHolders(bool $excludes_occurrence_holders): self
+    {
+        $this->excludes_occurrence_holders = $excludes_occurrence_holders;
+        return $this;
+    }
+
+    public function getExcludesOccurrenceHolders(): bool
+    {
+        return $this->excludes_occurrence_holders;
+    }
+
+    public function setSkipsBuyers(bool $skips_buyers): self
+    {
+        $this->skips_buyers = $skips_buyers;
+        return $this;
+    }
+
+    public function getSkipsBuyers(): bool
+    {
+        return $this->skips_buyers;
+    }
+
     public function setEventId(?int $event_id): self
     {
         $this->event_id = $event_id;
@@ -263,6 +318,17 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
         return $this->event_id;
     }
 
+    public function setEventOccurrenceId(?int $event_occurrence_id): self
+    {
+        $this->event_occurrence_id = $event_occurrence_id;
+        return $this;
+    }
+
+    public function getEventOccurrenceId(): ?int
+    {
+        return $this->event_occurrence_id;
+    }
+
     public function setPromoCodeId(?int $promo_code_id): self
     {
         $this->promo_code_id = $promo_code_id;
@@ -272,6 +338,39 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
     public function getPromoCodeId(): ?int
     {
         return $this->promo_code_id;
+    }
+
+    public function setEarlyAccessProductIds(array|string|null $early_access_product_ids): self
+    {
+        $this->early_access_product_ids = $early_access_product_ids;
+        return $this;
+    }
+
+    public function getEarlyAccessProductIds(): array|string|null
+    {
+        return $this->early_access_product_ids;
+    }
+
+    public function setAutomationId(?int $automation_id): self
+    {
+        $this->automation_id = $automation_id;
+        return $this;
+    }
+
+    public function getAutomationId(): ?int
+    {
+        return $this->automation_id;
+    }
+
+    public function setAutomationRunKey(?string $automation_run_key): self
+    {
+        $this->automation_run_key = $automation_run_key;
+        return $this;
+    }
+
+    public function getAutomationRunKey(): ?string
+    {
+        return $this->automation_run_key;
     }
 
     public function setAttributionWindowDays(int $attribution_window_days): self
@@ -307,6 +406,28 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
         return $this->scheduled_at;
     }
 
+    public function setLaunchedAt(?string $launched_at): self
+    {
+        $this->launched_at = $launched_at;
+        return $this;
+    }
+
+    public function getLaunchedAt(): ?string
+    {
+        return $this->launched_at;
+    }
+
+    public function setApprovedAt(?string $approved_at): self
+    {
+        $this->approved_at = $approved_at;
+        return $this;
+    }
+
+    public function getApprovedAt(): ?string
+    {
+        return $this->approved_at;
+    }
+
     public function setSentAt(?string $sent_at): self
     {
         $this->sent_at = $sent_at;
@@ -338,127 +459,6 @@ abstract class CrmCampaignDomainObjectAbstract extends \HiEvents\DomainObjects\A
     public function getUpdatedAt(): ?string
     {
         return $this->updated_at;
-    }
-
-    public function setAutomationId(?int $automation_id): self
-    {
-        $this->automation_id = $automation_id;
-        return $this;
-    }
-
-    public function getAutomationId(): ?int
-    {
-        return $this->automation_id;
-    }
-
-    public function setAutomationRunKey(?string $automation_run_key): self
-    {
-        $this->automation_run_key = $automation_run_key;
-        return $this;
-    }
-
-    public function getAutomationRunKey(): ?string
-    {
-        return $this->automation_run_key;
-    }
-
-    public function setLaunchedAt(?string $launched_at): self
-    {
-        $this->launched_at = $launched_at;
-        return $this;
-    }
-
-    public function getLaunchedAt(): ?string
-    {
-        return $this->launched_at;
-    }
-
-    public function setApprovedAt(?string $approved_at): self
-    {
-        $this->approved_at = $approved_at;
-        return $this;
-    }
-
-    public function getApprovedAt(): ?string
-    {
-        return $this->approved_at;
-    }
-
-    public function setEventOccurrenceId(?int $event_occurrence_id): self
-    {
-        $this->event_occurrence_id = $event_occurrence_id;
-        return $this;
-    }
-
-    public function getEventOccurrenceId(): ?int
-    {
-        return $this->event_occurrence_id;
-    }
-
-    public function setReviewNote(?string $review_note): self
-    {
-        $this->review_note = $review_note;
-        return $this;
-    }
-
-    public function getReviewNote(): ?string
-    {
-        return $this->review_note;
-    }
-
-    public function setAudienceIsExplicit(bool $audience_is_explicit): self
-    {
-        $this->audience_is_explicit = $audience_is_explicit;
-        return $this;
-    }
-
-    public function getAudienceIsExplicit(): bool
-    {
-        return $this->audience_is_explicit;
-    }
-
-    public function setExcludesOccurrenceHolders(bool $excludes_occurrence_holders): self
-    {
-        $this->excludes_occurrence_holders = $excludes_occurrence_holders;
-        return $this;
-    }
-
-    public function getExcludesOccurrenceHolders(): bool
-    {
-        return $this->excludes_occurrence_holders;
-    }
-
-    public function setSkipsBuyers(bool $skips_buyers): self
-    {
-        $this->skips_buyers = $skips_buyers;
-        return $this;
-    }
-
-    public function getSkipsBuyers(): bool
-    {
-        return $this->skips_buyers;
-    }
-
-    public function setPreheader(?string $preheader): self
-    {
-        $this->preheader = $preheader;
-        return $this;
-    }
-
-    public function getPreheader(): ?string
-    {
-        return $this->preheader;
-    }
-
-    public function setEarlyAccessProductIds(array|string|null $early_access_product_ids): self
-    {
-        $this->early_access_product_ids = $early_access_product_ids;
-        return $this;
-    }
-
-    public function getEarlyAccessProductIds(): array|string|null
-    {
-        return $this->early_access_product_ids;
     }
 
     public function setChannel(string $channel): self

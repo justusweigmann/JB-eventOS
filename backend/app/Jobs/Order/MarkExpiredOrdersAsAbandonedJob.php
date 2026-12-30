@@ -4,7 +4,6 @@ namespace HiEvents\Jobs\Order;
 
 use Carbon\Carbon;
 use HiEvents\DomainObjects\Status\OrderStatus;
-use HiEvents\Exceptions\EventStatisticsVersionMismatchException;
 use HiEvents\Repository\Interfaces\EventDailyStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
@@ -24,12 +23,11 @@ class MarkExpiredOrdersAsAbandonedJob implements ShouldQueue, ShouldBeUnique
     public int $uniqueFor = 300;
 
     public function handle(
-        OrderRepositoryInterface               $orderRepository,
-        EventStatisticRepositoryInterface      $eventStatisticsRepository,
+        OrderRepositoryInterface $orderRepository,
+        EventStatisticRepositoryInterface $eventStatisticsRepository,
         EventDailyStatisticRepositoryInterface $eventDailyStatisticRepository,
-        LoggerInterface                        $logger,
-    ): void
-    {
+        LoggerInterface $logger,
+    ): void {
         // Find all RESERVED orders whose reservation has expired
         $expiredOrders = $orderRepository->findWhere([
             'status' => OrderStatus::RESERVED->name,
@@ -92,19 +90,18 @@ class MarkExpiredOrdersAsAbandonedJob implements ShouldQueue, ShouldBeUnique
             }
         }
 
-        if (!empty($abandonedByEvent)) {
+        if (! empty($abandonedByEvent)) {
             $total = array_sum($abandonedByEvent);
-            $logger->info("Marked {$total} expired orders as abandoned across " . count($abandonedByEvent) . ' events');
+            $logger->info("Marked {$total} expired orders as abandoned across ".count($abandonedByEvent).' events');
         }
     }
 
     private function incrementAbandonedStats(
-        int                                    $eventId,
-        int                                    $count,
-        EventStatisticRepositoryInterface      $eventStatisticsRepository,
+        int $eventId,
+        int $count,
+        EventStatisticRepositoryInterface $eventStatisticsRepository,
         EventDailyStatisticRepositoryInterface $eventDailyStatisticRepository,
-    ): void
-    {
+    ): void {
         // Update aggregate statistics
         $stats = $eventStatisticsRepository->findFirstWhere(['event_id' => $eventId]);
         if ($stats !== null) {

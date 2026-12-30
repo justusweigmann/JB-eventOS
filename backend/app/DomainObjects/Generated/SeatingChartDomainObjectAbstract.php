@@ -25,7 +25,7 @@ abstract class SeatingChartDomainObjectAbstract extends \HiEvents\DomainObjects\
     protected int $event_id;
     protected string $name;
     protected ?string $description = null;
-    protected ?array $layout = null;
+    protected array|string|null $layout = null;
     protected int $total_seats = 0;
     protected bool $is_active = true;
     protected ?string $created_at = null;
@@ -35,17 +35,17 @@ abstract class SeatingChartDomainObjectAbstract extends \HiEvents\DomainObjects\
     public function toArray(): array
     {
         return [
-            'id' => $this->id ?? null,
-            'event_id' => $this->event_id ?? null,
-            'name' => $this->name ?? null,
-            'description' => $this->description ?? null,
-            'layout' => $this->layout ?? null,
-            'total_seats' => $this->total_seats ?? null,
-            'is_active' => $this->is_active ?? null,
-            'created_at' => $this->created_at ?? null,
-            'updated_at' => $this->updated_at ?? null,
-            'deleted_at' => $this->deleted_at ?? null,
-        ];
+                    'id' => $this->id ?? null,
+                    'event_id' => $this->event_id ?? null,
+                    'name' => $this->name ?? null,
+                    'description' => $this->description ?? null,
+                    'layout' => $this->layout ?? null,
+                    'total_seats' => $this->total_seats ?? null,
+                    'is_active' => $this->is_active ?? null,
+                    'created_at' => $this->created_at ?? null,
+                    'updated_at' => $this->updated_at ?? null,
+                    'deleted_at' => $this->deleted_at ?? null,
+                ];
     }
 
     public function setId(int $id): self
@@ -92,13 +92,13 @@ abstract class SeatingChartDomainObjectAbstract extends \HiEvents\DomainObjects\
         return $this->description;
     }
 
-    public function setLayout(?array $layout): self
+    public function setLayout(array|string|null $layout): self
     {
         $this->layout = $layout;
         return $this;
     }
 
-    public function getLayout(): ?array
+    public function getLayout(): array|string|null
     {
         return $this->layout;
     }

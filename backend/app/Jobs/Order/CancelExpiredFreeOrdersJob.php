@@ -28,11 +28,10 @@ class CancelExpiredFreeOrdersJob implements ShouldQueue
 
     public function handle(
         EventSettingsRepositoryInterface $eventSettingsRepository,
-        OrderRepositoryInterface         $orderRepository,
-        AttendeeRepositoryInterface      $attendeeRepository,
-        OrderCancelService               $orderCancelService,
-    ): void
-    {
+        OrderRepositoryInterface $orderRepository,
+        AttendeeRepositoryInterface $attendeeRepository,
+        OrderCancelService $orderCancelService,
+    ): void {
         $eventSettings = $eventSettingsRepository->findWhere([
             [EventSettingDomainObjectAbstract::FREE_TICKET_EXPIRATION_MINUTES, '!=', null],
         ]);
